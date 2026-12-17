@@ -178,12 +178,14 @@ main {
 }
 .poem-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 28px;
   align-items: start;
 }
 .poem-col-en {
   font-family: var(--font-serif);
+}
+.poem-col-zh {
   border-left: 1px solid var(--line);
   padding-left: 24px;
 }
@@ -196,7 +198,7 @@ main {
 }
 @media (max-width: 720px) {
   .poem-grid { grid-template-columns: 1fr; gap: 18px; }
-  .poem-col-en { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+  .poem-col-zh { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
 }
 .poem-title {
   font-size: 14.5px;
