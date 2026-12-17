@@ -2,12 +2,14 @@ name: Daily Literature Radar Update
 
 on:
   schedule:
-    # 13:00 Beijing Time (UTC+8) = 05:00 UTC every day
+    # 01:00 Beijing Time (UTC+8) = 17:00 UTC -> silent website update (queues Tier-1 for 13:00 email)
+    - cron: "0 17 * * *"
+    # 13:00 Beijing Time (UTC+8) = 05:00 UTC -> website update + single daily email digest
     - cron: "0 5 * * *"
   workflow_dispatch:
     inputs:
       send_test_email:
-        description: "Send a test digest email to verify Gmail SMTP setup"
+        description: "Send a test digest email only (no crawl)"
         required: false
         default: false
         type: boolean
@@ -27,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run incremental daily update (29 journals + 20 scholars)
+      - name: Run incremental update (29 journals + 24 scholars)
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
@@ -35,6 +37,8 @@ jobs:
         run: |
           if [ "${{ inputs.send_test_email }}" = "true" ]; then
             python3 scripts/daily_update.py --test-email
+          elif [ "${{ github.event.schedule }}" = "0 17 * * *" ]; then
+            python3 scripts/daily_update.py --no-email
           else
             python3 scripts/daily_update.py
           fi
@@ -45,7 +49,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --cached --quiet; then
-            git commit -m "radar: daily literature update ($(date -u +%Y-%m-%d))"
+            git commit -m "radar: literature update ($(date -u +%Y-%m-%dT%H:%MZ))"
             git push
           else
             echo "No changes to commit."

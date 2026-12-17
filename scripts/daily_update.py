@@ -447,6 +447,22 @@ def main() -> None:
 
     if not all_new:
         print(f"[{TODAY_CST}] No new candidates. {health}")
+        # Still flush any pending Tier-1 items queued from the 01:00 CST run at 13:00 CST
+        pending_file = DATA_DIR / "pending_email.json"
+        if "--no-email" not in sys.argv and pending_file.exists():
+            pending_list = json.loads(pending_file.read_text(encoding="utf-8"))
+            if pending_list:
+                try:
+                    send_email_digest(
+                        TODAY_CST,
+                        pending_list,
+                        total_new=len(pending_list),
+                        health=health,
+                        ris_bytes=build_ris_text(pending_list[:5]).encode("utf-8"),
+                    )
+                    pending_file.write_text("[]", encoding="utf-8")
+                except Exception as e:
+                    print(f"[EMAIL] Error flushing pending digest: {e}", flush=True)
         return
 
     # Write daily Markdown digest
@@ -489,20 +505,34 @@ def main() -> None:
     ris_text = build_ris_text(all_new)
     (DAILY_DIR / f"{TODAY_CST}.ris").write_text(ris_text, encoding="utf-8")
 
-    # Send concise email digest ONLY when Tier 1 (followed scholars or A-tier core methods) has new items
-    if tier1:
+    # Queue Tier-1 items so 01:00 CST silent crawl discoveries are included in the 13:00 CST email
+    pending_file = DATA_DIR / "pending_email.json"
+    pending_list = json.loads(pending_file.read_text(encoding="utf-8")) if pending_file.exists() else []
+    seen_pending = {(r.get("doi") or r.get("t", "")).lower() for r in pending_list}
+    for r in tier1:
+        k = (r.get("doi") or r.get("t", "")).lower()
+        if k and k not in seen_pending:
+            pending_list.append(r)
+            seen_pending.add(k)
+
+    no_email = "--no-email" in sys.argv
+    if no_email:
+        pending_file.write_text(json.dumps(pending_list, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[{TODAY_CST}] Silent crawl (--no-email): queued {len(pending_list)} Tier-1 items for 13:00 CST email.", flush=True)
+    elif pending_list:
         try:
             send_email_digest(
                 TODAY_CST,
-                tier1,
-                total_new=len(all_new),
+                pending_list,
+                total_new=max(len(all_new), len(pending_list)),
                 health=health,
-                ris_bytes=build_ris_text(tier1[:5]).encode("utf-8"),
+                ris_bytes=build_ris_text(pending_list[:5]).encode("utf-8"),
             )
+            pending_file.write_text("[]", encoding="utf-8")
         except Exception as e:
             print(f"[EMAIL] Error sending digest: {e}", flush=True)
     else:
-        print(f"[{TODAY_CST}] No Tier-1 items today; email suppressed to avoid noise.", flush=True)
+        print(f"[{TODAY_CST}] No Tier-1 items to email; email suppressed.", flush=True)
 
     # Update daily/index.json
     idx_file = DAILY_DIR / "index.json"
