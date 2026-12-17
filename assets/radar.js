@@ -952,15 +952,15 @@ $("prev").addEventListener("click", () => { if (page > 0) { page--; renderList()
 $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderList(); window.scrollTo(0, 0); } });
 
 const loaders = [
-  fetch("./data/profile.json?v=4").then(r => r.json()),
-  fetch("./data/radar.json?v=9").then(r => r.json()),
-  fetch("./data/daily/index.json?v=2").then(r => r.json()).catch(() => []),
-  fetch("./data/code_data.json?v=4").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
+  fetch("./data/profile.json?v=4", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/radar.json", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/daily/index.json", { cache: "no-cache" }).then(r => r.json()).catch(() => []),
+  fetch("./data/code_data.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];
 if (WATCHLIST_MODE) {
-  loaders.push(fetch("./config/scholars.json").then(r => r.json()).catch(() => ({ scholars: [] })));
-  loaders.push(fetch("./config/journals.json?v=1").then(r => r.json()).catch(() => ({ journals: [] })));
-  loaders.push(fetch("./data/zh_radar.json?v=2").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] })));
+  loaders.push(fetch("./config/scholars.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ scholars: [] })));
+  loaders.push(fetch("./config/journals.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ journals: [] })));
+  loaders.push(fetch("./data/zh_radar.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ updated_at: "", rows: [] })));
 }
 
 Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg, journalsCfg, zhData]) => {
