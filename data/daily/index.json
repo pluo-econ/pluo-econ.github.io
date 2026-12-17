@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "date": "2026-12-17",
+    "tier1_count": 2,
+    "tier2_count": 22,
+    "health": "检查完成：29/29 刊、24/24 学者",
+    "highlights": [
+      {
+        "title": "A HARQ-based framework for forecasting large covariance matrices using high-frequency data",
+        "authors": "Jinyu Kang; Cheng Liu; Jiarao Li",
+        "journal": "Economics Letters",
+        "url": "https://doi.org/10.1016/j.econlet.2026.113363"
+      },
+      {
+        "title": "High-dimensional portfolio optimization with weight constraints: Forecasting models utilizing GARCH-EVT, R-vine copula, and SCAD penalty",
+        "authors": "Jian Lv; Chenxu Wang; Wenyong Yuan",
+        "journal": "International Journal of Forecasting",
+        "url": "https://doi.org/10.1016/j.ijforecast.2026.08.007"
+      }
+    ]
+  }
+]

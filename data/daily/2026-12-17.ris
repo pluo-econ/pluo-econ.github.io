@@ -1,0 +1,390 @@
+TY  - JOUR
+TI  - Ordering-invariant multivariate stochastic volatility with applications to TVP-VARs
+JO  - Journal of Econometrics
+PY  - 2027
+DO  - 10.1016/j.jeconom.2026.106367
+UR  - https://doi.org/10.1016/j.jeconom.2026.106367
+AU  - Chang-Jin Kim
+KW  - multivariate stochastic volatility
+KW  - time-varying parameter vector autoregression
+KW  - out-of-sample forecasting
+KW  - mixture of normals
+KW  - MCMC estimation
+ER  - 
+
+TY  - JOUR
+TI  - Clustered network connectedness: A new measurement framework with application to global equity markets
+JO  - Journal of Econometrics
+PY  - 2027
+DO  - 10.1016/j.jeconom.2026.106243
+UR  - https://doi.org/10.1016/j.jeconom.2026.106243
+L1  - https://doi.org/10.1016/j.jeconom.2026.106243
+AB  - Network connections, both across and within markets, are central in countless economic contexts. In recent decades, a large literature has developed and applied flexible methods for measuring network connectedness and its evolution, based on variance decompositions from vector autoregressions (VARs), as in Diebold and Yilmaz (2014). Those VARs are, however, typically identified using full orthogonalization (Sims, 1980), or no orthogonalization (Koop et al., 1996; Pesaran and Shin, 1998), which, although useful, are special and extreme cases of a more general framework that we develop in this paper. In particular, we allow network nodes to be connected in “clusters”, such as asset classes, industries, regions, etc., where shocks are orthogonal across clusters (Sims style orthogonalized identification) but correlated within clusters (Koop-Pesaran-Potter-Shin style generalized identificatio
+AU  - Bastien Buchwalter
+AU  - Francis X. Diebold
+AU  - Kamil Yilmaz
+KW  - network connectivity
+KW  - cross-market linkages
+KW  - stock market
+KW  - shock spillovers
+KW  - orthogonalization
+ER  - 
+
+TY  - JOUR
+TI  - Long-term volatility shapes the stock market’s sensitivity to news
+JO  - Journal of Econometrics
+PY  - 2027
+DO  - 10.1016/j.jeconom.2025.106148
+UR  - https://doi.org/10.1016/j.jeconom.2025.106148
+L1  - https://doi.org/10.1016/j.jeconom.2025.106148
+AB  - We show that the S&P 500’s instantaneous response to surprises in U.S. macroeconomic announcements depends on the level of long-term stock market volatility. When long-term volatility is high, stock returns are more sensitive to news, and there is a pronounced asymmetry in the response to good and bad news. We explain this by combining the Campbell–Shiller log-linear present value framework with a two-component volatility model for the conditional variance of cash flow news and allowing for volatility feedback. In our model, innovations to the long-term volatility component are the most important driver of discount rate news. Large announcement surprises lead to upward revisions in future required returns, which dampen/amplify the effect of good/bad news.
+AU  - Christian Conrad
+AU  - Julius Theodor Schoelkopf
+AU  - Nikoleta Tushteva
+KW  - long-term volatility
+KW  - S&P 500
+KW  - news sensitivity
+KW  - macroeconomic announcements
+KW  - volatility feedback
+ER  - 
+
+TY  - JOUR
+TI  - What drives the volatility of professional stock return forecasts? Causal evidence from macro shocks
+JO  - Journal of Econometrics
+PY  - 2027
+DO  - 10.1016/j.jeconom.2026.106318
+UR  - https://doi.org/10.1016/j.jeconom.2026.106318
+L1  - https://doi.org/10.2139/ssrn.4537181
+AU  - Martijn Boons
+AU  - Giorgio Ottonello
+AU  - Rossen Valkanov
+KW  - expectations formation
+KW  - professional forecasters
+KW  - volatility forecasting
+KW  - discount rate
+KW  - macroeconomic shocks
+ER  - 
+
+TY  - JOUR
+TI  - Investor sentiment and corporate downside risk: evidence from machine-learning analysis of chinese listed firms
+JO  - Finance Research Letters
+PY  - 2027
+DO  - 10.1016/j.frl.2026.111132
+UR  - https://doi.org/10.1016/j.frl.2026.111132
+AU  - Yi Hao Lin
+AU  - Yiyi Ma
+AU  - Shen Chen
+KW  - investor sentiment
+KW  - information transparency
+KW  - tail risk
+KW  - state-owned enterprises
+KW  - corporate governance
+ER  - 
+
+TY  - JOUR
+TI  - The expected worst of 56: A sampling rule for expected shortfall
+JO  - Finance Research Letters
+PY  - 2026
+DO  - 10.1016/j.frl.2026.111225
+UR  - https://doi.org/10.1016/j.frl.2026.111225
+AU  - Kemal Guler
+KW  - VaR / ES / 尾部风险
+ER  - 
+
+TY  - JOUR
+TI  - A HARQ-based framework for forecasting large covariance matrices using high-frequency data
+JO  - Economics Letters
+PY  - 2027
+DO  - 10.1016/j.econlet.2026.113363
+UR  - https://doi.org/10.1016/j.econlet.2026.113363
+L1  - https://doi.org/10.2139/ssrn.6595777
+AU  - Jinyu Kang
+AU  - Cheng Liu
+AU  - Jiarao Li
+KW  - transaction costs
+KW  - correlation forecasting
+KW  - high-frequency data
+KW  - nonlinear shrinkage
+KW  - Sharpe ratio
+ER  - 
+
+TY  - JOUR
+TI  - Nonparametric systemic risk-driven portfolio selection
+JO  - Economics Letters
+PY  - 2027
+DO  - 10.1016/j.econlet.2026.113349
+UR  - https://doi.org/10.1016/j.econlet.2026.113349
+AU  - Wenjing Xia
+AU  - Yi Zhou
+AU  - Wuyi Ye
+KW  - conditional expected shortfall
+KW  - sample average approximation
+KW  - risk-adjusted returns
+KW  - market decline
+KW  - systemic risk
+ER  - 
+
+TY  - JOUR
+TI  - Combining value-at-risk and expected-shortfall forecasts via the model confidence set
+JO  - International Journal of Forecasting
+PY  - 2027
+DO  - 10.1016/j.ijforecast.2026.09.011
+UR  - https://doi.org/10.1016/j.ijforecast.2026.09.011
+L1  - https://www.sciencedirect.com/science/article/pii/S0169207026001032/pdf
+AB  - To comply with increasingly stringent international standards in risk management and regulation, several approaches have been developed in the literature for forecasting tail-risk measures such as value at risk (VaR) and expected shortfall (ES). However, the accuracy of these measures can be significantly affected by multiple sources of uncertainty, including model misspecification, data limitations, and estimation procedures. To address these challenges and enhance the predictive performance of individual models, this study introduces novel forecast combination strategies based on the model confidence set (MCS) methodology. Specifically, a strictly consistent joint VaR-ES loss function is employed to identify the best-performing models, which constitute the set of superior models (SSM). Subsequently, the VaR and ES forecasts of the models included in the SSM are combined using various w
+AU  - A. Amendola
+AU  - V. Candila
+AU  - A. Naimoli
+AU  - G. Storti
+KW  - conditional value at risk
+KW  - forecast combination
+KW  - value at risk
+KW  - model confidence set
+KW  - stock market indices
+ER  - 
+
+TY  - JOUR
+TI  - High-dimensional portfolio optimization with weight constraints: Forecasting models utilizing GARCH-EVT, R-vine copula, and SCAD penalty
+JO  - International Journal of Forecasting
+PY  - 2027
+DO  - 10.1016/j.ijforecast.2026.08.007
+UR  - https://doi.org/10.1016/j.ijforecast.2026.08.007
+L1  - https://doi.org/10.2139/ssrn.6292962
+AU  - Jian Lv
+AU  - Chenxu Wang
+AU  - Wenyong Yuan
+KW  - extreme value theory
+KW  - penalized quantile regression
+KW  - conditional value at risk
+KW  - R-vine copula
+KW  - high-dimensional portfolio optimization
+ER  - 
+
+TY  - JOUR
+TI  - Modeling uncertainty in the covariance matrix for probabilistic forecast reconciliation
+JO  - International Journal of Forecasting
+PY  - 2027
+DO  - 10.1016/j.ijforecast.2026.07.003
+UR  - https://doi.org/10.1016/j.ijforecast.2026.07.003
+L1  - https://doi.org/10.1016/j.ijforecast.2026.07.003
+AB  - In minimum trace (MinT) forecast reconciliation, the covariance matrix of the base forecast errors plays a crucial role. Typically, this matrix is estimated and then treated as known. This can lead to an underestimation of the variance of the predictive distribution. To address the problem, we propose a Bayesian reconciliation model that accounts for uncertainty in the estimation of the covariance matrix. By adopting an Inverse-Wishart prior and assuming Gaussian residuals, the reconciled predictive distribution follows a multivariate t -distribution, obtained in closed form, rather than a multivariate Gaussian distribution. We evaluate our method on three tourism-related datasets, including a new publicly available dataset. Empirical results show that our approach consistently improves prediction intervals compared to MinT reconciliation.
+AU  - Chiara Carrara
+AU  - Dario Azzimonti
+AU  - Giorgio Corani
+AU  - Lorenzo Zambon
+KW  - multivariate t distribution
+KW  - forecast reconciliation
+KW  - inverse Wishart prior
+KW  - prediction intervals
+KW  - tourism forecasting
+ER  - 
+
+TY  - JOUR
+TI  - Quantile forecast combination: An application to forecasting US GDP growth
+JO  - International Journal of Forecasting
+PY  - 2027
+DO  - 10.1016/j.ijforecast.2026.06.003
+UR  - https://doi.org/10.1016/j.ijforecast.2026.06.003
+AU  - Knut Are Aastveit
+AU  - Saskia ter Ellen
+AU  - Giulia Mantoan
+KW  - forecast combination weights
+KW  - GDP growth forecasting
+KW  - quantile regression
+KW  - leading economic indicators
+ER  - 
+
+TY  - JOUR
+TI  - A penalized least-squares estimator for extreme-value models with multiple extreme directions
+JO  - Computational Statistics & Data Analysis
+PY  - 2027
+DO  - 10.1016/j.csda.2026.108460
+UR  - https://doi.org/10.1016/j.csda.2026.108460
+L1  - https://doi.org/10.1016/j.csda.2026.108460
+AB  - Estimating the parameters of max-stable parametric models poses significant challenges, particularly when some parameters lie on the boundary of the parameter space. This situation arises when a subset of variables exhibits extreme values simultaneously, while the remaining variables do not—a phenomenon commonly referred to as an extreme direction. A novel estimator is proposed for the parameters of a general parametric mixture model, incorporating a threshold exceedances approach based on a pseudo-norm penalization. The latter plays a crucial role in accurately identifying parameters at the boundary of the parameter space. Additionally, the estimator comes with a data-driven algorithm to detect groups of variables corresponding to extreme directions. The performance of the estimator is assessed in terms of both parameter estimation and the identification of extreme directions through ex
+AU  - Anas Mourahib
+AU  - Anna Kiriliouk
+AU  - Johan Segers
+KW  - threshold exceedance
+KW  - penalized least squares
+KW  - parametric mixture models
+KW  - extreme value models
+KW  - river discharge
+ER  - 
+
+TY  - JOUR
+TI  - A Bayesian multivariate extreme value mixture model
+JO  - Computational Statistics & Data Analysis
+PY  - 2027
+DO  - 10.1016/j.csda.2026.108497
+UR  - https://doi.org/10.1016/j.csda.2026.108497
+L1  - https://doi.org/10.1016/j.csda.2026.108497
+AB  - Accurate characterisation of joint risk in multivariate systems requires models that adequately capture both typical behaviour and rare extremes, yet existing approaches either sacrifice theoretical guarantees or entangle bulk and tail inference. A Bayesian multivariate extreme value mixture framework is introduced that resolves this limitation by decoupling bulk and tail modelling on disjoint supports, thereby preserving the exact asymptotic properties of extreme value theory while enabling full-distribution inference. The proposed model treats the threshold as a learnable parameter and embeds it within a unified probabilistic framework that delivers coherent uncertainty quantification for all components, including extremal dependence. This separation ensures that tail behaviour is governed solely by the multivariate generalised Pareto distribution, eliminating the instability induced b
+AU  - Chenglei Hu
+AU  - Ben Swallow
+AU  - Daniela Castro-Camilo
+KW  - environmental risk assessment
+KW  - multivariate extreme value theory
+KW  - uncertainty quantification
+KW  - extremal dependence
+KW  - mixture models
+ER  - 
+
+TY  - JOUR
+TI  - Chronicle of a death foretold: Does higher volatility anticipate corporate default?
+JO  - Journal of Empirical Finance
+PY  - 2027
+DO  - 10.1016/j.jempfin.2026.101811
+UR  - https://doi.org/10.1016/j.jempfin.2026.101811
+AU  - M. Ampudia
+AU  - F. Busetto
+AU  - F. Fornari
+KW  - expected default frequency
+KW  - COVID-19 pandemic
+KW  - Pandemic Emergency Purchase Programme
+KW  - corporate default prediction
+KW  - stock market volatility
+ER  - 
+
+TY  - JOUR
+TI  - Forecasting state-level realized covariance with economic uncertainty
+JO  - Journal of Empirical Finance
+PY  - 2027
+DO  - 10.1016/j.jempfin.2026.101812
+UR  - https://doi.org/10.1016/j.jempfin.2026.101812
+AU  - Jiawen Luo
+AU  - Shengjie Fu
+AU  - Oguzhan Cepni
+AU  - Rangan Gupta
+KW  - economic uncertainty
+KW  - heterogeneous autoregressive model
+KW  - mixed data sampling
+KW  - portfolio performance
+KW  - realized variance
+ER  - 
+
+TY  - JOUR
+TI  - Enhancing portfolio resilience to systemic risk: A neural network approach
+JO  - Journal of Empirical Finance
+PY  - 2027
+DO  - 10.1016/j.jempfin.2026.101798
+UR  - https://doi.org/10.1016/j.jempfin.2026.101798
+L1  - https://www.sciencedirect.com/science/article/pii/S092753982600112X/pdf
+AB  - This paper aims to enhance the classical mean–variance portfolio selection model by using machine learning techniques and accounting for systemic risk. The optimal portfolio is obtained through a three-step supervised learning model. Firstly, the Smooth Pinball Neural Network is employed to predict return distributions of individual assets and the market. Secondly, we use a copula to model dependence between assets and the market, based on which we simulate return scenarios. Lastly, we maximize an ex-ante Sharpe ratio conditioning on systemic events. We train our models using a comprehensive dataset of nearly 600 U.S. individual stocks over 37 years; however, the portfolio analysis and backtesting are conducted on several representative portfolio sets with sizes up to 50 assets. This design allows the models to learn from a broad cross-section of firms while focusing the evaluation on co
+AU  - Weidong Lin
+AU  - Abderrahim Taamouti
+KW  - systemic risk
+KW  - mean-variance optimization
+KW  - transaction costs
+KW  - macroeconomic factors
+KW  - backtesting
+ER  - 
+
+TY  - JOUR
+TI  - Beyond conditional second moments: Does nonparametric density modelling matter to portfolio allocation?
+JO  - Journal of Empirical Finance
+PY  - 2027
+DO  - 10.1016/j.jempfin.2026.101785
+UR  - https://doi.org/10.1016/j.jempfin.2026.101785
+L1  - https://mpra.ub.uni-muenchen.de/123199/1/MPRA_paper_123199.pdf
+AU  - Chenxing Li
+AU  - John M. Maheu
+KW  - infinite hidden Markov model
+KW  - CRRA utility
+KW  - Dirichlet process mixture model
+KW  - multivariate GARCH
+KW  - asset allocation
+ER  - 
+
+TY  - JOUR
+TI  - Structural changes in energy commodity correlations and macroeconomic fundamentals: Advancing risk management in turbulent times
+JO  - Journal of Banking & Finance
+PY  - 2027
+DO  - 10.1016/j.jbankfin.2026.107866
+UR  - https://doi.org/10.1016/j.jbankfin.2026.107866
+L1  - https://doi.org/10.1016/j.jbankfin.2026.107866
+AB  - Effective forecasts of energy commodity correlations are key inputs in risk management and asset allocation. In light of recent and significant turmoils in energy markets, this paper re-examines the relationship between parameter instability in energy commodity correlations and macroeconomic fundamentals. To this end, we introduce a new correlation component model, the Regime-Switching DCC-MIDAS (RSDCC-MIDAS), which incorporates breaks of different type in the short- and long-run correlations. Breaks in the secular component are associated with low-frequency macroeconomic fundamentals via a Smooth Transition mixed-data sampling regression, while short-run correlations are characterized by abrupt regime switches driven by market shocks. Following a discussion of estimation and simulation-based evaluations, the model is applied to predict the co-movements of crude oil, gasoline, and heatin
+AU  - Malvina Marchese
+AU  - Ioannis Kyriakou
+AU  - Michael Tamvakis
+AU  - Francesca Di Iorio
+KW  - heating oil
+KW  - gasoline
+KW  - conditional value at risk
+KW  - value at risk
+KW  - macroeconomic fundamentals
+ER  - 
+
+TY  - JOUR
+TI  - Safe distance to systemic risk
+JO  - Journal of Banking & Finance
+PY  - 2027
+DO  - 10.1016/j.jbankfin.2026.107865
+UR  - https://doi.org/10.1016/j.jbankfin.2026.107865
+L1  - https://doi.org/10.2139/ssrn.5040766
+AU  - Sylvain Benoit
+AU  - Renzhi Liu
+KW  - COVID-19 pandemic
+KW  - systemic risk
+KW  - industrial production growth
+KW  - tail risk
+KW  - out-of-sample forecasting
+ER  - 
+
+TY  - JOUR
+TI  - Robust portfolio choice under a continuum of downside risk preferences
+JO  - Journal of Banking & Finance
+PY  - 2027
+DO  - 10.1016/j.jbankfin.2026.107845
+UR  - https://doi.org/10.1016/j.jbankfin.2026.107845
+AU  - Chenling Huang
+AU  - Jonathan Yu-Meng Li
+AU  - Tiantian Mao
+KW  - downside risk
+KW  - analytical solution
+KW  - stochastic dominance
+KW  - risk-seeking investors
+KW  - worst-case risk
+ER  - 
+
+TY  - JOUR
+TI  - Beyond aggregate connectedness: Macro-financial shocks and the structural reorganization of cross-market tail spillover networks in China
+JO  - International Review of Financial Analysis
+PY  - 2027
+DO  - 10.1016/j.irfa.2026.105544
+UR  - https://doi.org/10.1016/j.irfa.2026.105544
+AU  - Jinyu Li
+KW  - interbank liquidity
+KW  - core-periphery structure
+KW  - Chinese financial market
+KW  - systemic importance
+KW  - frequency decomposition
+ER  - 
+
+TY  - JOUR
+TI  - SERIAL DEPENDENCE AND PERSISTENCE ROBUST INFERENCE IN PREDICTIVE REGRESSIONS
+JO  - Econometric Theory
+PY  - 2026
+DO  - 10.1017/s0266466626100747
+UR  - https://doi.org/10.1017/s0266466626100747
+AB  - This article introduces a new method for testing the statistical significance of estimated parameters in predictive regressions. The proposed test statistics are robust to the degree of persistence of the predictors and accommodate serial correlation, conditional heteroskedasticity, and endogeneity under stated residual-consistency rate conditions, without HAC corrections, bootstrap, or instruments, through an external randomization embedded in their construction. Their limiting null distributions are standard chi-square or Gaussian, and their asymptotic local power is derived. Simulations and an equity-premium application illustrate the method.
+AU  - Jean-Yves Pitarakis
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Cognitive biases generate endogenous volatility in welfare
+JO  - Journal of Economic Dynamics and Control
+PY  - 2027
+DO  - 10.1016/j.jedc.2026.105475
+UR  - https://doi.org/10.1016/j.jedc.2026.105475
+L1  - https://doi.org/10.1016/j.jedc.2026.105475
+AB  - We develop a computational representative-agent framework comparing Expected Utility Theory, Prospect Theory, and Cumulative Prospect Theory in models of intertemporal choice, solved by value iteration and analysed through a systematic sensitivity analysis over model parameterisation. Using the dynamics between human and financial capital as our core domain, agents make repeated decisions balancing upfront maintenance costs against probabilistic future benefits. This captures the central dilemma of development economics: whether to preserve current resources or incur sure costs to enhance future productive capacity. Our results reveal that resources supporting stable prosperity under rationality can trigger endogenous oscillatory dynamics under behavioural decision-making even without the influence of exogenous shocks. Specifically, we identify a bifurcation threshold where the interacti
+AU  - Charles Dupont
+AU  - Debraj Roy
+KW  - cumulative prospect theory
+KW  - limit cycles
+KW  - probability weighting
+KW  - reframing
+KW  - infrastructure investment
+ER  - 
