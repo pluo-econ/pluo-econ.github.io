@@ -229,7 +229,7 @@ main {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 10px;
 }
 .interests-label {
   font-size: 12.5px;
