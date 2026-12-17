@@ -990,7 +990,7 @@ function loadFullArchive() {
 
 // Fast first paint: ONLY block on profile.json + lightweight radar_recent.json (~38 KB gzipped)
 Promise.all([
-  fetch("./data/profile.json?v=7", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/profile.json?v=8", { cache: "no-cache" }).then(r => r.json()),
   fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json()))
 ]).then(([profileData, radarData]) => {
   PROFILE = profileData;
