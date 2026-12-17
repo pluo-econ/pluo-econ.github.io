@@ -269,6 +269,13 @@
       "tier": 2,
       "print_issn": "1572-3097",
       "electronic_issn": "1573-692X"
+    },
+    {
+      "code": "MS",
+      "name": "Management Science",
+      "tier": 1,
+      "print_issn": "0025-1909",
+      "electronic_issn": "1526-5501"
     }
   ]
 }

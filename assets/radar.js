@@ -21,7 +21,7 @@ const UI = {
   en: {
     lang_btn: "中文",
     lbl_interests: "Research Interests",
-    lbl_total: "38-Journal Records",
+    lbl_total: "39-Journal Records",
     lbl_sel: "Screened Candidates",
     lbl_core: "Core Method (A)",
     lbl_gas: "GAS / ISD Hits",
@@ -88,7 +88,7 @@ const UI = {
   zh: {
     lang_btn: "EN",
     lbl_interests: "研究兴趣",
-    lbl_total: "38 刊去重题录",
+    lbl_total: "39 刊去重题录",
     lbl_sel: "筛选文献总数",
     lbl_core: "核心方法 (A)",
     lbl_gas: "GAS / ISD 命中",
@@ -135,7 +135,7 @@ const UI = {
     publisher: "出版社 ↗",
     free_pdf: "免费 PDF ↗",
     gscholar: "谷歌学术 ↗",
-    daily_empty: "暂无增量日报记录。每日北京时间 13:00（UTC 05:00）云端自动检查 29 刊与关注学者的新增论文，有新增时自动发布到此页面。",
+    daily_empty: "暂无增量日报记录。每日北京时间 13:00（UTC 05:00）云端自动检查 39 刊的新增论文，有新增时自动发布到此页面。",
     filter_papers: "查看论文 →",
     updated: d => `更新于 ${d || "—"}`,
     v_eyebrow: "访客记录",
@@ -711,7 +711,7 @@ $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtere
 
 const loaders = [
   fetch("./data/profile.json?v=3").then(r => r.json()),
-  fetch("./data/radar.json?v=7").then(r => r.json()),
+  fetch("./data/radar.json?v=8").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => []),
   fetch("./data/code_data.json?v=4").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];
