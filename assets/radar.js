@@ -173,6 +173,7 @@ const UI = {
 let lang = localStorage.getItem("pluo_lang") || "en";
 let PROFILE = null;
 let DATA = null;
+let FULL_ARCHIVE_LOADED = false;
 let SCHOLARS = [];
 let JOURNALS = [];
 let ZH_DATA = null;
@@ -448,7 +449,8 @@ function renderList() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   if (page >= totalPages) page = totalPages - 1;
-  $("match-count").textContent = t.matched(filtered.length);
+  const archiveNote = FULL_ARCHIVE_LOADED ? "" : (lang === "zh" ? " · 正在后台加载完整历史库…" : " · loading full archive…");
+  $("match-count").textContent = t.matched(filtered.length) + archiveNote;
   $("page-info").textContent = `${page + 1} / ${totalPages}`;
   $("prev").disabled = page === 0;
   $("next").disabled = (page + 1) * PAGE_SIZE >= filtered.length;
@@ -953,7 +955,7 @@ $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtere
 
 const loaders = [
   fetch("./data/profile.json?v=4", { cache: "no-cache" }).then(r => r.json()),
-  fetch("./data/radar.json", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json())),
   fetch("./data/daily/index.json", { cache: "no-cache" }).then(r => r.json()).catch(() => []),
   fetch("./data/code_data.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];
@@ -966,6 +968,7 @@ if (WATCHLIST_MODE) {
 Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg, journalsCfg, zhData]) => {
   PROFILE = profileData;
   DATA = radarData;
+  FULL_ARCHIVE_LOADED = !radarData.is_recent_slice;
   DAILY_INDEX = dailyIdx || [];
   CODE_DATA = codeData || { updated_at: "", rows: [] };
   SCHOLARS = (scholarsCfg && scholarsCfg.scholars) || [];
@@ -980,13 +983,39 @@ Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholars
     if ($("tab-zh")) $("tab-zh").style.display = "";
   }
 
-  $("st-total").textContent = (DATA.stats.retrieved_unique || 0).toLocaleString();
-  $("st-sel").textContent = DATA.rows.length.toLocaleString();
-  $("st-core").textContent = DATA.rows.filter(r => (r.p || "").startsWith("A")).length.toLocaleString();
-  $("st-gas").textContent = DATA.rows.filter(r => (r.tp || []).some(t => t.startsWith("GAS /") || t.startsWith("ISD"))).length.toLocaleString();
+  const st = DATA.stats || {};
+  $("st-total").textContent = (st.retrieved_unique || 0).toLocaleString();
+  $("st-sel").textContent = (st.selected || DATA.rows.length).toLocaleString();
+  $("st-core").textContent = (st.core_count != null ? st.core_count : DATA.rows.filter(r => (r.p || "").startsWith("A")).length).toLocaleString();
+  $("st-gas").textContent = (st.gas_count != null ? st.gas_count : DATA.rows.filter(r => (r.tp || []).some(t => t.startsWith("GAS /") || t.startsWith("ISD"))).length).toLocaleString();
 
   populateCodeFilters();
   populateZhFilters();
   applyLang();
   initVisitors();
+
+  // Silently hydrate full 1982-2026 archive in the background after instant first paint
+  if (!FULL_ARCHIVE_LOADED) {
+    fetch("./data/radar.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(full => {
+        if (!full || !Array.isArray(full.rows)) return;
+        const prevTopic = $("f-topic").value;
+        const prevYear = $("f-year").value;
+        const prevPrio = $("f-priority").value;
+        const prevSch = $("f-scholar") ? $("f-scholar").value : "";
+        const prevJ = $("f-journal") ? $("f-journal").value : "";
+        DATA = full;
+        FULL_ARCHIVE_LOADED = true;
+        populateFilters();
+        if (prevTopic) $("f-topic").value = prevTopic;
+        if (prevYear) $("f-year").value = prevYear;
+        if (prevPrio) $("f-priority").value = prevPrio;
+        if (prevSch && $("f-scholar")) $("f-scholar").value = prevSch;
+        if (prevJ && $("f-journal")) $("f-journal").value = prevJ;
+        renderJournals();
+        renderList();
+      })
+      .catch(() => {});
+  }
 });

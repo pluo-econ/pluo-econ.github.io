@@ -672,7 +672,19 @@ def main() -> None:
         radar["rows"] = all_new + radar["rows"]
         radar["stats"]["selected"] = len(radar["rows"])
         radar["stats"]["retrieved_unique"] = len(seen_dois)
+    radar["stats"]["core_count"] = sum(1 for r in radar["rows"] if (r.get("p") or "").startswith("A"))
+    radar["stats"]["gas_count"]  = sum(1 for r in radar["rows"] if any(t.startswith("GAS /") or t.startswith("ISD") for t in (r.get("tp") or [])))
     (DATA_DIR / "radar.json").write_text(json.dumps(radar, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # Write lightweight first-paint slice (~400 newest rows) for fast loading in mainland China
+    recent_rows = sorted(radar["rows"], key=lambda r: r.get("d") or "", reverse=True)[:400]
+    radar_recent = {
+        "updated_at": radar["updated_at"],
+        "is_recent_slice": True,
+        "stats": radar["stats"],
+        "rows": recent_rows,
+    }
+    (DATA_DIR / "radar_recent.json").write_text(json.dumps(radar_recent, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     health = f"检查完成：{j_ok}/{len(journals_cfg)} 刊、{s_ok}/{len(scholars_cfg)} 学者、{wp_ok}/4 工作论文源"
     if errors:
