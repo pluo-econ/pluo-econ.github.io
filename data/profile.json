@@ -13,6 +13,10 @@
     "en": "Open to research collaboration — feel free to reach out by email if our research interests align.",
     "zh": "欢迎研究兴趣相近的学者与同行交流合作，随时邮件联系。"
   },
+  "motto": {
+    "en": "Own your time · Embrace uncertainty · Work hard, enjoy life.",
+    "zh": "做时间的主人 · 顺应不确定性 · 努力工作 · 享受生活"
+  },
   "visitor_api": "https://pluo-econ-github-io.netlify.app",
   "title": {
     "en": "Financial Econometrics & Risk Research",
