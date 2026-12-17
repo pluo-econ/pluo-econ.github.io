@@ -328,13 +328,18 @@ def enrich_detail_page(rec: dict) -> None:
         )
         return [clean_text(v) for v in vals if clean_text(v)]
 
-    ti_meta = meta("citation_title")
-    if ti_meta and len(ti_meta[0]) > len(rec["t"]):
+    ti_meta = [v for v in (meta("citation_title") + meta("DC.Title")) if has_chinese(v)]
+    if ti_meta and (len(ti_meta[0]) > len(rec["t"]) or rec["t"].endswith("...")):
         rec["t"] = ti_meta[0]
-    au_meta = meta("citation_author")
-    if au_meta:
-        rec["a"] = "; ".join(dict.fromkeys(au_meta))
-    dt_meta = meta("citation_publication_date") or meta("citation_online_date")
+    au_raw = meta("citation_authors") + meta("citation_author") + meta("DC.Creator")
+    au_zh = [v for v in au_raw if has_chinese(v)]
+    au_pick = au_zh if au_zh else au_raw
+    if au_pick:
+        names = []
+        for v in au_pick[:1] if len(au_pick) > 1 and ("," in au_pick[0] or "，" in au_pick[0]) else au_pick:
+            names.extend([x.strip() for x in re.split(r"[;；,，、]", v) if x.strip()])
+        rec["a"] = "; ".join(dict.fromkeys(names))
+    dt_meta = meta("citation_publication_date") or meta("citation_date") or meta("DC.Date") or meta("citation_online_date")
     if dt_meta:
         dstr = dt_meta[0].replace("/", "-")
         rec["d"] = dstr[:10]
@@ -449,6 +454,10 @@ def main() -> None:
     by_key: dict[str, dict] = {}
     for r in existing.get("rows", []):
         if not has_chinese(r.get("t", "")):
+            continue
+        if r.get("src") == "期刊官网" and not (r.get("a") or "").strip() and r.get("u"):
+            enrich_detail_page(r)
+        if r.get("t", "").endswith("...") and not (r.get("a") or "").strip():
             continue
         k = (r.get("doi") or r.get("t") or "").strip().lower()
         if k:
