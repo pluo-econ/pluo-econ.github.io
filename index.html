@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/style.css?v=5">
+  <link rel="stylesheet" href="./assets/style.css?v=6">
 </head>
 <body>
   <main>
@@ -94,6 +94,41 @@
         <tbody id="scholars-tbody"></tbody>
       </table>
     </div>
+
+    <!-- Minimalist Visitor Log (shown automatically once visitor_api is configured) -->
+    <section id="visitor-section" class="visitor-wrap" style="display:none">
+      <div class="visitor-head">
+        <div>
+          <div class="visitor-eyebrow" id="v-eyebrow">Visitor Log</div>
+          <h2 id="v-heading">Visitors by Region</h2>
+        </div>
+        <div class="visitor-switch">
+          <button type="button" class="v-tab active" data-vrange="all_time" id="v-all">All time</button>
+          <button type="button" class="v-tab" data-vrange="last_30d" id="v-30d">Last 30 days</button>
+        </div>
+      </div>
+      <div class="visitor-grid">
+        <div class="visitor-metrics">
+          <div class="v-metric"><strong id="v-visitors">—</strong><span id="v-lbl-visitors">visitors</span></div>
+          <div class="v-metric"><strong id="v-visits">—</strong><span id="v-lbl-visits">visits</span></div>
+          <div class="v-metric"><strong id="v-countries">—</strong><span id="v-lbl-countries">countries &amp; regions</span></div>
+          <div class="v-since" id="v-since"></div>
+        </div>
+        <div class="visitor-table-wrap">
+          <table class="v-table">
+            <thead>
+              <tr>
+                <th id="v-th-region">Country or region</th>
+                <th id="v-th-visitors" style="text-align:right">Visitors</th>
+                <th id="v-th-visits" style="text-align:right">Visits</th>
+              </tr>
+            </thead>
+            <tbody id="v-tbody"></tbody>
+          </table>
+          <button type="button" id="v-more" class="act-btn" style="margin-top:8px;color:var(--accent);display:none"></button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -101,6 +136,6 @@
     <span id="footer-updated">Updated —</span>
   </footer>
 
-  <script src="./assets/radar.js?v=15"></script>
+  <script src="./assets/radar.js?v=16"></script>
 </body>
 </html>

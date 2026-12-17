@@ -60,7 +60,20 @@ const UI = {
     gscholar: "Google Scholar ↗",
     daily_empty: "No incremental daily digests yet. The automated GitHub Action runs daily at 13:00 CST (05:00 UTC) and publishes new papers here whenever detected.",
     filter_papers: "Filter papers →",
-    updated: d => `Updated ${d || "—"}`
+    updated: d => `Updated ${d || "—"}`,
+    v_eyebrow: "Visitor Log",
+    v_heading: "Visitors by Region",
+    v_all: "All time",
+    v_30d: "Last 30 days",
+    v_visitors: "visitors",
+    v_visits: "visits",
+    v_countries: "countries & regions",
+    v_th_region: "Country or region",
+    v_th_visitors: "Visitors",
+    v_th_visits: "Visits",
+    v_since: s => `Since ${s}`,
+    v_more: n => `Show ${n} more`,
+    v_less: "Show less"
   },
   zh: {
     lang_btn: "EN",
@@ -104,7 +117,20 @@ const UI = {
     gscholar: "谷歌学术 ↗",
     daily_empty: "暂无增量日报记录。每日北京时间 13:00（UTC 05:00）云端自动检查 29 刊与关注学者的新增论文，有新增时自动发布到此页面。",
     filter_papers: "查看论文 →",
-    updated: d => `更新于 ${d || "—"}`
+    updated: d => `更新于 ${d || "—"}`,
+    v_eyebrow: "访客记录",
+    v_heading: "按国家与地区统计",
+    v_all: "累计全部",
+    v_30d: "近 30 天",
+    v_visitors: "位访客",
+    v_visits: "次访问",
+    v_countries: "个国家与地区",
+    v_th_region: "国家或地区",
+    v_th_visitors: "访客数",
+    v_th_visits: "访问次数",
+    v_since: s => `统计自 ${s}`,
+    v_more: n => `展开其余 ${n} 个地区`,
+    v_less: "收起"
   }
 };
 
@@ -113,6 +139,9 @@ let PROFILE = null;
 let DATA = null;
 let SCHOLARS = [];
 let DAILY_INDEX = [];
+let VISITOR_DATA = null;
+let visitorRange = "all_time";
+let visitorExpanded = false;
 let filtered = [];
 let page = 0;
 let showSavedOnly = false;
@@ -289,6 +318,7 @@ function applyLang() {
     populateFilters();
     renderScholars();
     renderDaily();
+    renderVisitors();
     renderList();
   }
 }
@@ -397,6 +427,83 @@ window.jumpScholar = function (name) {
   window.scrollTo(0, 0);
 };
 
+function regionName(code) {
+  if (!code || code === "XX") return lang === "zh" ? "未知地区" : "Other / Unknown";
+  try {
+    return new Intl.DisplayNames([lang === "zh" ? "zh-CN" : "en"], { type: "region" }).of(code) || code;
+  } catch {
+    return code;
+  }
+}
+
+function renderVisitors() {
+  if (!VISITOR_DATA) return;
+  const t = UI[lang];
+  $("visitor-section").style.display = "";
+  $("v-eyebrow").textContent = t.v_eyebrow;
+  $("v-heading").textContent = t.v_heading;
+  $("v-all").textContent = t.v_all;
+  $("v-30d").textContent = t.v_30d;
+  $("v-lbl-visitors").textContent = t.v_visitors;
+  $("v-lbl-visits").textContent = t.v_visits;
+  $("v-lbl-countries").textContent = t.v_countries;
+  $("v-th-region").textContent = t.v_th_region;
+  $("v-th-visitors").textContent = t.v_th_visitors;
+  $("v-th-visits").textContent = t.v_th_visits;
+  $("v-since").textContent = VISITOR_DATA.since ? t.v_since(VISITOR_DATA.since) : "";
+
+  const bucket = VISITOR_DATA[visitorRange] || { visitors: 0, visits: 0, country_count: 0, countries: [] };
+  $("v-visitors").textContent = (bucket.visitors || 0).toLocaleString();
+  $("v-visits").textContent = (bucket.visits || 0).toLocaleString();
+  $("v-countries").textContent = (bucket.country_count || 0).toLocaleString();
+
+  const rows = bucket.countries || [];
+  const limit = visitorExpanded ? rows.length : 6;
+  $("v-tbody").innerHTML = rows.slice(0, limit).map(r => `
+    <tr>
+      <td><strong>${esc(regionName(r.code))}</strong></td>
+      <td class="num">${(r.visitors || 0).toLocaleString()}</td>
+      <td class="num">${(r.visits || 0).toLocaleString()}</td>
+    </tr>
+  `).join("");
+
+  const moreBtn = $("v-more");
+  if (rows.length > 6) {
+    moreBtn.style.display = "";
+    moreBtn.textContent = visitorExpanded ? t.v_less : t.v_more(rows.length - 6);
+  } else {
+    moreBtn.style.display = "none";
+  }
+}
+
+document.querySelectorAll(".v-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    visitorRange = btn.dataset.vrange;
+    visitorExpanded = false;
+    document.querySelectorAll(".v-tab").forEach(b => b.classList.toggle("active", b === btn));
+    renderVisitors();
+  });
+});
+
+$("v-more")?.addEventListener("click", () => {
+  visitorExpanded = !visitorExpanded;
+  renderVisitors();
+});
+
+function initVisitors() {
+  const api = (PROFILE && PROFILE.visitor_api || "").replace(/\/+$/, "");
+  if (!api) return;
+  fetch(`${api}/hit`, { method: "POST" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && d.all_time) {
+        VISITOR_DATA = d;
+        renderVisitors();
+      }
+    })
+    .catch(() => {});
+}
+
 function renderDaily() {
   const box = $("daily-container");
   if (!DAILY_INDEX.length) {
@@ -416,6 +523,7 @@ $("lang-btn").addEventListener("click", () => {
   lang = lang === "en" ? "zh" : "en";
   localStorage.setItem("pluo_lang", lang);
   applyLang();
+  initVisitors();
 });
 
 $("lit-list").addEventListener("click", e => {
@@ -530,4 +638,5 @@ Promise.all(loaders).then(([profileData, radarData, dailyIdx, scholarsCfg]) => {
   $("st-gas").textContent = DATA.rows.filter(r => (r.tp || []).some(t => t.startsWith("GAS /") || t.startsWith("ISD"))).length.toLocaleString();
 
   applyLang();
+  initVisitors();
 });
