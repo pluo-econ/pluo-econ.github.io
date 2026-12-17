@@ -441,15 +441,240 @@ def harvest_scholar_code_pages() -> list[dict]:
     return out
 
 
+def harvest_zbw_datacite() -> list[dict]:
+    """Fetches official JAE / ZBW Journal Data Archive replication packages via DataCite API."""
+    out = []
+    queries = [
+        'publisher:*ZBW* AND (GARCH OR MGARCH OR "realized volatility" OR "stochastic volatility")',
+        'publisher:*ZBW* AND ("score-driven" OR "correlation matrix" OR "covariance matrix" OR Wishart OR copula)',
+        'publisher:*ZBW* AND ("Value-at-Risk" OR "expected shortfall" OR "tail risk" OR connectedness OR spillover)',
+    ]
+    for q in queries:
+        url = "https://api.datacite.org/dois?" + urllib.parse.urlencode(
+            {"query": q, "page[size]": 40, "sort": "-created"}
+        )
+        data = fetch_json(url)
+        if not isinstance(data, dict):
+            continue
+        for item in data.get("data", []):
+            attr = item.get("attributes") or {}
+            doi  = (attr.get("doi") or "").strip().lower()
+            titles = attr.get("titles") or []
+            title = (titles[0].get("title") if titles else "") or ""
+            title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", title))).strip()
+            if not title or not doi or NOISE_RE.search(title):
+                continue
+            descs = attr.get("descriptions") or []
+            desc_raw = (descs[0].get("description") if descs else "") or ""
+            desc_raw = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", desc_raw))).strip()
+            blob = f"{title} {desc_raw}"
+            if not RELEVANT_RE.search(blob):
+                continue
+            creators = "; ".join(c.get("name", "") for c in (attr.get("creators") or [])[:5] if c.get("name"))
+            pub_year = str(attr.get("publicationYear") or "")
+            created  = (attr.get("created") or pub_year)[:10]
+            lang = "Multi / Data"
+            if re.search(r"\bmatlab\b", blob, re.I):
+                lang = "MATLAB"
+            elif re.search(r"\bpython\b", blob, re.I):
+                lang = "Python"
+            elif re.search(r"\bjulia\b", blob, re.I):
+                lang = "Julia"
+            elif re.search(r"\bR\b|RStudio", blob):
+                lang = "R"
+            elif re.search(r"\box\b|oxmetrics", blob, re.I):
+                lang = "Ox / C++"
+            out.append({
+                "id": f"zbw:{doi}",
+                "title": title,
+                "desc": (f"{creators} · {desc_raw}" if desc_raw else creators)[:280],
+                "url": f"https://doi.org/{doi}",
+                "paper_url": "",
+                "author": creators.split(";")[0].strip(),
+                "category": "Paper Replication",
+                "lang": lang,
+                "stars": None,
+                "updated": created,
+                "topics": detect_topics(blob),
+                "source": "ZBW / JAE Data Archive",
+            })
+        time.sleep(0.35)
+    return out
+
+
+def harvest_harvard_dataverse() -> list[dict]:
+    """Fetches official REStat / JBES / Econ replication datasets via Harvard Dataverse Search API."""
+    out = []
+    queries = [
+        'GARCH OR "realized volatility" OR "stochastic volatility"',
+        '"score-driven" OR "correlation matrix" OR "covariance matrix" OR "expected shortfall"',
+        '"Value-at-Risk" OR "tail risk" OR "tail connectedness" OR "volatility spillover"',
+    ]
+    for q in queries:
+        url = "https://dataverse.harvard.edu/api/search?" + urllib.parse.urlencode(
+            {"q": q, "type": "dataset", "per_page": 25, "sort": "date", "order": "desc"}
+        )
+        data = fetch_json(url)
+        if not isinstance(data, dict):
+            continue
+        for it in (data.get("data") or {}).get("items", []):
+            title = (it.get("name") or "").strip()
+            link  = (it.get("url") or "").strip()
+            desc  = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", it.get("description") or ""))).strip()
+            blob  = f"{title} {desc}"
+            if not title or not link or NOISE_RE.search(blob) or not RELEVANT_RE.search(blob):
+                continue
+            authors = "; ".join((it.get("authors") or [])[:5])
+            pub = (it.get("published_at") or "")[:10]
+            dv_name = it.get("name_of_dataverse") or "Harvard Dataverse"
+            lang = "Multi / Data"
+            if re.search(r"\bmatlab\b", blob, re.I):
+                lang = "MATLAB"
+            elif re.search(r"\bpython\b", blob, re.I):
+                lang = "Python"
+            elif re.search(r"\bR\b", blob):
+                lang = "R"
+            elif re.search(r"\bstata\b", blob, re.I):
+                lang = "Stata"
+            out.append({
+                "id": f"dv:{it.get('global_id') or link}",
+                "title": title,
+                "desc": (f"{authors} · {desc}" if desc else f"{authors} · {dv_name}")[:280],
+                "url": link,
+                "paper_url": "",
+                "author": authors.split(";")[0].strip(),
+                "category": "Paper Replication",
+                "lang": lang,
+                "stars": None,
+                "updated": pub,
+                "topics": detect_topics(blob),
+                "source": dv_name[:28],
+            })
+        time.sleep(0.35)
+    return out
+
+
+def harvest_zenodo() -> list[dict]:
+    """Fetches econometric replication packages & software from Zenodo REST API."""
+    out = []
+    queries = [
+        '("score-driven" OR "GARCH" OR "realized volatility" OR "expected shortfall") AND (replication OR econometrics)',
+        '("correlation matrix" OR "covariance matrix" OR "tail connectedness") AND (replication OR econometrics)',
+    ]
+    for q in queries:
+        url = "https://zenodo.org/api/records?" + urllib.parse.urlencode(
+            {"q": q, "size": 20, "sort": "mostrecent"}
+        )
+        data = fetch_json(url, timeout=20)
+        if not isinstance(data, dict):
+            continue
+        for hit in (data.get("hits") or {}).get("hits", []):
+            meta = hit.get("metadata") or {}
+            rtype = (meta.get("resource_type") or {}).get("type") or ""
+            if rtype not in {"software", "dataset"}:
+                continue
+            title = (meta.get("title") or "").strip()
+            desc  = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", meta.get("description") or ""))).strip()
+            blob  = f"{title} {desc}"
+            if not title or NOISE_RE.search(blob) or not RELEVANT_RE.search(blob):
+                continue
+            link = (hit.get("links") or {}).get("self_html") or (f"https://doi.org/{meta['doi']}" if meta.get("doi") else "")
+            if not link:
+                continue
+            creators = "; ".join(c.get("name", "") for c in (meta.get("creators") or [])[:5] if c.get("name"))
+            pub = (meta.get("publication_date") or "")[:10]
+            lang = "Multi / Data"
+            if re.search(r"\bmatlab\b", blob, re.I):
+                lang = "MATLAB"
+            elif re.search(r"\bpython\b", blob, re.I):
+                lang = "Python"
+            elif re.search(r"\bjulia\b", blob, re.I):
+                lang = "Julia"
+            elif re.search(r"\bR\b", blob):
+                lang = "R"
+            out.append({
+                "id": f"zenodo:{hit.get('id')}",
+                "title": title,
+                "desc": (f"{creators} · {desc}" if desc else creators)[:280],
+                "url": link,
+                "paper_url": "",
+                "author": creators.split(";")[0].strip(),
+                "category": "Model Package" if rtype == "software" and not REPLICATION_RE.search(blob) else "Paper Replication",
+                "lang": lang,
+                "stars": None,
+                "updated": pub,
+                "topics": detect_topics(blob),
+                "source": "Zenodo",
+            })
+        time.sleep(0.35)
+    return out
+
+
+def harvest_jss() -> list[dict]:
+    """Fetches statistical & econometric model packages published in Journal of Statistical Software (ISSN 1548-7660)."""
+    out = []
+    queries = [
+        "GARCH volatility realized ARCH",
+        "score-driven GAS copula tail risk",
+        "covariance correlation matrix factor time series",
+    ]
+    for q in queries:
+        url = "https://api.crossref.org/journals/1548-7660/works?" + urllib.parse.urlencode(
+            {"query": q, "rows": 20, "select": "DOI,title,author,issued,published,abstract"}
+        )
+        data = fetch_json(url)
+        if not isinstance(data, dict):
+            continue
+        for x in (data.get("message") or {}).get("items", []):
+            doi = (x.get("DOI") or "").strip().lower()
+            title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", " ".join(x.get("title", []))))).strip()
+            ab = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x.get("abstract", "")))).strip()
+            blob = f"{title} {ab}"
+            if not title or not doi or NOISE_RE.search(blob):
+                continue
+            if not re.search(r"garch|volatilit|score[\s-]*driven|\bgas\b|copula|tail\s+risk|value[\s-]*at[\s-]*risk|expected\s+shortfall|covariance|correlation|wishart|stochastic\s+volatilit|connectedness|extreme\s+value", blob, re.I):
+                continue
+            authors = "; ".join(" ".join(filter(None, [a.get("given"), a.get("family")])) for a in x.get("author", [])[:5])
+            parts = (x.get("issued") or x.get("published") or {}).get("date-parts", [[]])[0]
+            dt = "-".join(str(v).zfill(4 if i == 0 else 2) for i, v in enumerate(parts))
+            lang = "R"
+            if re.search(r"\bmatlab\b", blob, re.I):
+                lang = "MATLAB"
+            elif re.search(r"\bpython\b", blob, re.I):
+                lang = "Python"
+            elif re.search(r"\bjulia\b", blob, re.I):
+                lang = "Julia"
+            out.append({
+                "id": f"jss:{doi}",
+                "title": title,
+                "desc": (f"{authors} · Journal of Statistical Software" + (f" — {ab[:180]}" if ab else ""))[:280],
+                "url": f"https://doi.org/{doi}",
+                "paper_url": f"https://doi.org/{doi}",
+                "author": authors.split(";")[0].strip(),
+                "category": "Model Package",
+                "lang": lang,
+                "stars": None,
+                "updated": dt,
+                "topics": detect_topics(blob),
+                "source": "J. Stat. Software",
+            })
+        time.sleep(0.35)
+    return out
+
+
 def main() -> None:
     gh_items   = harvest_github()
+    page_items = harvest_scholar_code_pages()
+    zbw_items  = harvest_zbw_datacite()
+    dv_items   = harvest_harvard_dataverse()
+    zen_items  = harvest_zenodo()
+    jss_items  = harvest_jss()
     rep_items  = harvest_radar_replications()
     gas_items  = harvest_gasmodel_code()
-    page_items = harvest_scholar_code_pages()
 
     merged_url = {}
     seen_titles = set()
-    for item in gh_items + page_items + rep_items + gas_items:
+    for item in gh_items + page_items + zbw_items + dv_items + zen_items + jss_items + rep_items + gas_items:
         ukey = (item.get("url") or item["id"]).strip().lower().rstrip("/")
         tkey = norm_title(item.get("title", ""))
         if ukey in merged_url or (len(tkey) > 16 and tkey in seen_titles):

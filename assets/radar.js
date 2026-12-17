@@ -713,7 +713,7 @@ const loaders = [
   fetch("./data/profile.json?v=3").then(r => r.json()),
   fetch("./data/radar.json?v=6").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => []),
-  fetch("./data/code_data.json?v=3").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
+  fetch("./data/code_data.json?v=4").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];
 if (WATCHLIST_MODE) {
   loaders.push(fetch("./config/scholars.json").then(r => r.json()).catch(() => ({ scholars: [] })));
