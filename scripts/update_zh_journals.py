@@ -355,7 +355,7 @@ def enrich_detail_page(rec: dict) -> None:
     if kw_meta:
         kws = []
         for k in kw_meta:
-            kws.extend([x.strip() for x in re.split(r"[;；,，]", k) if x.strip()])
+            kws.extend([x.strip() for x in re.split(r"[;；,，]", k) if x.strip() and has_chinese(x)])
         rec["kw"] = list(dict.fromkeys(kws))[:6]
     ab_meta = meta("description") or meta("citation_abstract")
     if ab_meta:
@@ -407,7 +407,7 @@ def harvest_openalex_journal(j: dict) -> tuple[int, list[dict]]:
             kws = [
                 k.get("display_name", "").strip()
                 for k in sorted(w.get("keywords") or [], key=lambda x: x.get("score") or 0, reverse=True)
-                if k.get("display_name")
+                if k.get("display_name") and has_chinese(k.get("display_name"))
             ][:5]
             pub_date = w.get("publication_date") or str(w.get("publication_year") or "")
             matched.append(

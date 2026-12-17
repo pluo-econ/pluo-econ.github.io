@@ -602,7 +602,8 @@ function renderZh() {
   const slice = zhFiltered.slice(zhPage * PAGE_SIZE, (zhPage + 1) * PAGE_SIZE);
   $("zh-list").innerHTML = slice.map((r, idx) => {
     const gidx = zhPage * PAGE_SIZE + idx;
-    const chips = (r.kw && r.kw.length) ? r.kw.slice(0, 5) : (r.tp || []);
+    const zhKws = (r.kw || []).filter(k => /[\u4e00-\u9fff]/.test(k));
+    const chips = zhKws.length ? zhKws.slice(0, 5) : (r.tp || []);
     return `
     <article class="lit-card">
       <a class="lit-title" href="${esc(r.u || `https://scholar.google.com/scholar?q=${encodeURIComponent(r.t)}`)}" target="_blank" rel="noopener">${esc(r.t)}</a>
