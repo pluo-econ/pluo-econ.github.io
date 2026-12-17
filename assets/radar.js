@@ -291,7 +291,7 @@ function renderHeader() {
   const ints = Array.isArray(PROFILE.interests) ? PROFILE.interests : (PROFILE.interests[lang] || []);
 
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.title = `${name} · ${title}`;
+  document.title = "Pan Luo (罗攀)";
   $("radar-title").textContent = title;
   const byline = $("author-byline");
   if (byline) {
