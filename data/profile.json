@@ -1,0 +1,15 @@
+{
+  "site_domain": "luopan.com",
+  "name": "Pan Luo",
+  "affiliation": "Postdoctoral Researcher, College of Economics, Shenzhen University",
+  "email": "pluoszu@gmail.com",
+  "title": "Financial Econometrics & Risk Research",
+  "subtitle": "",
+  "interests": [
+    "GARCH / MGARCH",
+    "Correlation & Block Correlation Matrices",
+    "Score-Driven (GAS) & Implicit Score-Driven (ISD) Models",
+    "Heavy Tails & Tail Risk (VaR / ES)",
+    "Risk Networks & Tail Connectedness"
+  ]
+}

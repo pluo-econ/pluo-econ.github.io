@@ -1,0 +1,211 @@
+{
+  "date_range": {
+    "start": "2010-01-01",
+    "end": "2026-12-17"
+  },
+  "journals": [
+    {
+      "code": "JoE",
+      "name": "Journal of Econometrics",
+      "tier": 1,
+      "print_issn": "0304-4076",
+      "electronic_issn": "1872-6895"
+    },
+    {
+      "code": "JFEC",
+      "name": "Journal of Financial Econometrics",
+      "tier": 1,
+      "print_issn": "1479-8409",
+      "electronic_issn": "1479-8417"
+    },
+    {
+      "code": "JAE",
+      "name": "Journal of Applied Econometrics",
+      "tier": 1,
+      "print_issn": "0883-7252",
+      "electronic_issn": "1099-1255"
+    },
+    {
+      "code": "JBES",
+      "name": "Journal of Business & Economic Statistics",
+      "tier": 1,
+      "print_issn": "0735-0015",
+      "electronic_issn": "1537-2707"
+    },
+    {
+      "code": "FRL",
+      "name": "Finance Research Letters",
+      "tier": 2,
+      "print_issn": "1544-6123",
+      "electronic_issn": null
+    },
+    {
+      "code": "EL",
+      "name": "Economics Letters",
+      "tier": 2,
+      "print_issn": "0165-1765",
+      "electronic_issn": null
+    },
+    {
+      "code": "IRF",
+      "name": "International Review of Finance",
+      "tier": 2,
+      "print_issn": "1369-412X",
+      "electronic_issn": "1468-2443"
+    },
+    {
+      "code": "AE",
+      "name": "Applied Economics",
+      "tier": 2,
+      "print_issn": "0003-6846",
+      "electronic_issn": "1466-4283"
+    },
+    {
+      "code": "IJF",
+      "name": "International Journal of Forecasting",
+      "tier": 1,
+      "print_issn": "0169-2070",
+      "electronic_issn": null
+    },
+    {
+      "code": "CSDA",
+      "name": "Computational Statistics & Data Analysis",
+      "tier": 1,
+      "print_issn": "0167-9473",
+      "electronic_issn": null
+    },
+    {
+      "code": "EcoSta",
+      "name": "Econometrics and Statistics",
+      "tier": 1,
+      "print_issn": "2452-3062",
+      "electronic_issn": null
+    },
+    {
+      "code": "JTSA",
+      "name": "Journal of Time Series Analysis",
+      "tier": 1,
+      "print_issn": "0143-9782",
+      "electronic_issn": "1467-9892"
+    },
+    {
+      "code": "ER",
+      "name": "Econometric Reviews",
+      "tier": 1,
+      "print_issn": "0747-4938",
+      "electronic_issn": "1532-4168"
+    },
+    {
+      "code": "Biometrika",
+      "name": "Biometrika",
+      "tier": 1,
+      "print_issn": "0006-3444",
+      "electronic_issn": "1464-3510"
+    },
+    {
+      "code": "JEF",
+      "name": "Journal of Empirical Finance",
+      "tier": 1,
+      "print_issn": "0927-5398",
+      "electronic_issn": null
+    },
+    {
+      "code": "JBF",
+      "name": "Journal of Banking & Finance",
+      "tier": 2,
+      "print_issn": "0378-4266",
+      "electronic_issn": null
+    },
+    {
+      "code": "IRFA",
+      "name": "International Review of Financial Analysis",
+      "tier": 2,
+      "print_issn": "1057-5219",
+      "electronic_issn": null
+    },
+    {
+      "code": "SNDE",
+      "name": "Studies in Nonlinear Dynamics & Econometrics",
+      "tier": 2,
+      "print_issn": "1081-1826",
+      "electronic_issn": "1558-3708"
+    },
+    {
+      "code": "JASA",
+      "name": "Journal of the American Statistical Association",
+      "tier": 1,
+      "print_issn": "0162-1459",
+      "electronic_issn": "1537-274X"
+    },
+    {
+      "code": "ECMA",
+      "name": "Econometrica",
+      "tier": 1,
+      "print_issn": "0012-9682",
+      "electronic_issn": "1468-0262"
+    },
+    {
+      "code": "REStat",
+      "name": "The Review of Economics and Statistics",
+      "tier": 1,
+      "print_issn": "0034-6535",
+      "electronic_issn": "1530-9142"
+    },
+    {
+      "code": "ECTJ",
+      "name": "The Econometrics Journal",
+      "tier": 1,
+      "print_issn": "1368-4221",
+      "electronic_issn": "1368-423X"
+    },
+    {
+      "code": "ET",
+      "name": "Econometric Theory",
+      "tier": 1,
+      "print_issn": "0266-4666",
+      "electronic_issn": "1469-4360"
+    },
+    {
+      "code": "JEDC",
+      "name": "Journal of Economic Dynamics and Control",
+      "tier": 1,
+      "print_issn": "0165-1889",
+      "electronic_issn": null
+    },
+    {
+      "code": "StatComp",
+      "name": "Statistics and Computing",
+      "tier": 1,
+      "print_issn": "0960-3174",
+      "electronic_issn": "1573-1375"
+    },
+    {
+      "code": "JoF",
+      "name": "Journal of Forecasting",
+      "tier": 1,
+      "print_issn": "0277-6693",
+      "electronic_issn": "1099-131X"
+    },
+    {
+      "code": "OBES",
+      "name": "Oxford Bulletin of Economics and Statistics",
+      "tier": 2,
+      "print_issn": "0305-9049",
+      "electronic_issn": "1468-0084"
+    },
+    {
+      "code": "JFM",
+      "name": "Journal of Futures Markets",
+      "tier": 2,
+      "print_issn": "0270-7314",
+      "electronic_issn": "1096-9934"
+    },
+    {
+      "code": "QF",
+      "name": "Quantitative Finance",
+      "tier": 2,
+      "print_issn": "1469-7688",
+      "electronic_issn": "1469-7696"
+    }
+  ]
+}

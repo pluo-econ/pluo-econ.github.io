@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pan Luo · Financial Econometrics &amp; Risk Research</title>
+  <meta name="description" content="Automated Financial Econometrics & Risk Modeling Literature Radar curated by Pan Luo — 29 Journals & 20 Scholars.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css?v=4">
+</head>
+<body>
+  <main>
+    <div class="radar-hero">
+      <h1 id="radar-title" style="margin-bottom:8px">Financial Econometrics &amp; Risk Research</h1>
+      <p id="author-byline" style="margin:0 0 20px;font-size:14.5px;color:var(--muted)"></p>
+
+      <div class="interests-row">
+        <span class="interests-label">Research Interests</span>
+        <ul class="pill-list" id="interests-list"></ul>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><strong id="st-total">—</strong><span id="lbl-total">29-Journal Records</span></div>
+        <div class="stat-box"><strong id="st-sel">—</strong><span id="lbl-sel">Screened Candidates</span></div>
+        <div class="stat-box"><strong id="st-core">—</strong><span id="lbl-core">Core Method (A)</span></div>
+        <div class="stat-box"><strong id="st-gas">—</strong><span id="lbl-gas">GAS / ISD Hits</span></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="catalog" id="tab-catalog">Catalog</button>
+      <button class="tab-btn" data-tab="daily" id="tab-daily">Daily Digests</button>
+      <button class="tab-btn" data-tab="scholars" id="tab-scholars" style="display:none">20 Scholars</button>
+    </div>
+
+    <!-- Tab 1: Catalog -->
+    <div class="tab-panel active" id="panel-catalog">
+      <div class="controls">
+        <input id="q" placeholder="Search title, authors, DOI, GAS, ISD...">
+        <select id="f-scholar" style="display:none"><option value="">All Scholars</option><option value="__ANY__">★ Watchlist Only</option><option value="__EXT__">Working Papers &amp; External</option></select>
+        <select id="f-topic"><option value="">All Topics</option></select>
+        <select id="f-year"><option value="">All Years</option></select>
+        <select id="f-priority"><option value="">All Priorities</option></select>
+        <select id="f-sort">
+          <option value="new">Newest First</option>
+          <option value="old">Oldest First</option>
+          <option value="priority">Core Method First</option>
+          <option value="cited">Most Cited</option>
+        </select>
+        <label style="font-size:13.5px;display:flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="f-rec"> <span id="lbl-rec">Priority Reading</span>
+        </label>
+      </div>
+
+      <div class="toolbar-row">
+        <div id="match-count">Loading dataset...</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="small-btn" id="btn-toggle-saved" type="button" style="border-color:var(--accent);color:var(--accent);font-weight:600">Reading List (0)</button>
+          <button class="small-btn" id="btn-copy-dois" type="button" title="Paste directly into Zotero Add Item by Identifier (magic wand)">Copy DOIs (Zotero)</button>
+          <button class="small-btn" id="btn-export-ris" type="button">Export RIS</button>
+          <div class="pager">
+            <button id="prev" type="button">Prev</button>
+            <span id="page-info">1 / 1</span>
+            <button id="next" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="lit-list"></div>
+    </div>
+
+    <!-- Tab 2: Daily Digests -->
+    <div class="tab-panel" id="panel-daily">
+      <div id="daily-container"></div>
+    </div>
+
+    <!-- Private Tab (only revealed via ?watchlist=1) -->
+    <div class="tab-panel" id="panel-scholars">
+      <table>
+        <thead>
+          <tr>
+            <th>Scholar</th>
+            <th>Affiliation</th>
+            <th>OpenAlex</th>
+            <th>Works (2010+)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="scholars-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <span>Pan Luo · Crossref + OpenAlex + GAS Index</span>
+    <span id="footer-updated">Updated —</span>
+  </footer>
+
+  <script src="./assets/radar.js?v=11"></script>
+</body>
+</html>

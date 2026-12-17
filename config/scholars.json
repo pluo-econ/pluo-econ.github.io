@@ -1,0 +1,188 @@
+{
+  "date_range": {
+    "start": "2010-01-01",
+    "end": "2026-12-17"
+  },
+  "scholars": [
+    {
+      "id": "chen_tong",
+      "name": "Chen Tong",
+      "cn_name": "童晨",
+      "affiliation": "Xiamen University",
+      "openalex_id": "A5042456419",
+      "orcid": "0000-0002-3065-5978",
+      "homepage": "https://tongchen-volatility.github.io/"
+    },
+    {
+      "id": "dick_van_dijk",
+      "name": "Dick van Dijk",
+      "cn_name": null,
+      "affiliation": "Erasmus University Rotterdam / Tinbergen Institute",
+      "openalex_id": "A5060028090",
+      "orcid": "0000-0002-1880-204X",
+      "homepage": "https://scholar.google.com.hk/citations?hl=en&user=ogxQxIEAAAAJ&view_op=list_works&sortby=pubdate"
+    },
+    {
+      "id": "andre_lucas",
+      "name": "André Lucas",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5055435986",
+      "orcid": "0000-0003-2807-1102",
+      "homepage": "https://research.vu.nl/en/persons/andre-lucas/"
+    },
+    {
+      "id": "anne_opschoor",
+      "name": "Anne Opschoor",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5041348567",
+      "orcid": "0000-0002-2908-2260",
+      "homepage": "https://opschooranne.com/research/"
+    },
+    {
+      "id": "francisco_blasques",
+      "name": "Francisco Blasques",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5008575413",
+      "orcid": "0000-0001-5035-1990",
+      "homepage": "https://www.fblasques.com/research"
+    },
+    {
+      "id": "siem_jan_koopman",
+      "name": "Siem Jan Koopman",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5056085635",
+      "orcid": "0000-0002-4440-9524",
+      "homepage": "https://sjkoopman.net/"
+    },
+    {
+      "id": "enzo_dinnocenzo",
+      "name": "Enzo D'Innocenzo",
+      "cn_name": null,
+      "affiliation": "University of Bologna",
+      "openalex_id": "A5030506205",
+      "orcid": "0000-0002-6040-8783",
+      "homepage": "https://www.enzodinnocenzo.com/"
+    },
+    {
+      "id": "peter_reinhard_hansen",
+      "name": "Peter Reinhard Hansen",
+      "cn_name": null,
+      "affiliation": "University of North Carolina at Chapel Hill",
+      "openalex_id": "A5026113025",
+      "orcid": "0000-0001-9728-4860",
+      "homepage": "https://reinhardhansen.github.io/research.html"
+    },
+    {
+      "id": "shiqi_ye",
+      "name": "Shiqi Ye",
+      "cn_name": "叶仕奇",
+      "affiliation": "AMSS, Chinese Academy of Sciences",
+      "openalex_id": "A5069332062",
+      "orcid": "0009-0008-2208-5742",
+      "homepage": "https://shiqi-ye.com/"
+    },
+    {
+      "id": "lu_yang",
+      "name": "Lu Yang",
+      "cn_name": "杨璐",
+      "affiliation": "Shenzhen University",
+      "openalex_id": "A5082520649",
+      "orcid": "0000-0003-3112-1115",
+      "homepage": "https://scholar.google.com/citations?user=p1sES7AAAAAJ&hl=zh-CN"
+    },
+    {
+      "id": "rutger_jan_lange",
+      "name": "Rutger-Jan Lange",
+      "cn_name": null,
+      "affiliation": "Erasmus University Rotterdam / Tinbergen Institute",
+      "openalex_id": "A5003812447",
+      "orcid": "0000-0001-7657-5001",
+      "homepage": "https://www.eur.nl/en/ese/people/rutger-jan-lange"
+    },
+    {
+      "id": "ilya_archakov",
+      "name": "Ilya Archakov",
+      "cn_name": null,
+      "affiliation": "York University",
+      "openalex_id": "A5027334119",
+      "orcid": "0009-0001-0871-2622",
+      "homepage": "https://profiles.laps.yorku.ca/profiles/ilya-archakov/"
+    },
+    {
+      "id": "paolo_gorgi",
+      "name": "Paolo Gorgi",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5126672189",
+      "orcid": null,
+      "homepage": "https://www.pgorgi.com/"
+    },
+    {
+      "id": "yicong_lin",
+      "name": "Yicong Lin",
+      "cn_name": "林艺聪",
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5055838773",
+      "orcid": "0000-0002-9206-4137",
+      "homepage": "https://yiconglin.com/"
+    },
+    {
+      "id": "luca_rossini",
+      "name": "Luca Rossini",
+      "cn_name": null,
+      "affiliation": "University of Milan",
+      "openalex_id": "A5077185947",
+      "orcid": "0000-0002-7302-4543",
+      "homepage": "https://rossiniluca.github.io/web/"
+    },
+    {
+      "id": "julia_schaumburg",
+      "name": "Julia Schaumburg",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5018111683",
+      "orcid": "0000-0003-1832-0355",
+      "homepage": "https://research.vu.nl/en/persons/julia-schaumburg"
+    },
+    {
+      "id": "mariia_artemova",
+      "name": "Mariia Artemova",
+      "cn_name": null,
+      "affiliation": "Erasmus University Rotterdam / Tinbergen Institute",
+      "openalex_id": "A5037002198",
+      "orcid": "0000-0002-1070-703X",
+      "homepage": "https://martemova.com/"
+    },
+    {
+      "id": "janneke_van_brummelen",
+      "name": "Janneke van Brummelen",
+      "cn_name": null,
+      "affiliation": "Vrije Universiteit Amsterdam / Tinbergen Institute",
+      "openalex_id": "A5015094412",
+      "orcid": "0000-0002-7328-4601",
+      "homepage": "https://research.vu.nl/en/persons/janneke-van-brummelen"
+    },
+    {
+      "id": "bernd_schwaab",
+      "name": "Bernd Schwaab",
+      "cn_name": null,
+      "affiliation": "European Central Bank",
+      "openalex_id": "A5017698205",
+      "orcid": "0000-0003-4283-5228",
+      "homepage": "http://www.berndschwaab.eu/"
+    },
+    {
+      "id": "drew_creal",
+      "name": "Drew Creal",
+      "cn_name": null,
+      "affiliation": "University of Illinois Urbana-Champaign",
+      "openalex_id": "A5109582727",
+      "orcid": null,
+      "homepage": "https://economics.illinois.edu/profile/dcreal"
+    }
+  ]
+}
