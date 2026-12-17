@@ -37,6 +37,7 @@
       <button class="tab-btn" data-tab="daily" id="tab-daily">Daily Digests</button>
       <button class="tab-btn" data-tab="codedata" id="tab-codedata">Data &amp; Code</button>
       <button class="tab-btn" data-tab="scholars" id="tab-scholars" style="display:none">24 Scholars</button>
+      <button class="tab-btn" data-tab="journals" id="tab-journals" style="display:none">39 Journals</button>
     </div>
 
     <!-- Tab 1: Catalog -->
@@ -44,6 +45,7 @@
       <div class="controls">
         <input id="q" placeholder="Search title, authors, DOI, GAS, ISD...">
         <select id="f-scholar" style="display:none"><option value="">All Scholars</option><option value="__ANY__">★ Watchlist Only</option><option value="__EXT__">Working Papers &amp; External</option></select>
+        <select id="f-journal" style="display:none"><option value="">All Journals</option></select>
         <select id="f-topic"><option value="">All Topics</option></select>
         <select id="f-year"><option value="">All Years</option></select>
         <select id="f-priority"><option value="">All Priorities</option></select>
@@ -117,6 +119,24 @@
       </table>
     </div>
 
+    <!-- Private Tab: Tracked Journals (only revealed via ?watchlist=1) -->
+    <div class="tab-panel" id="panel-journals">
+      <table>
+        <thead>
+          <tr>
+            <th id="j-th-code">Code</th>
+            <th id="j-th-name">Journal</th>
+            <th id="j-th-tier">Tier</th>
+            <th id="j-th-issn">ISSN</th>
+            <th id="j-th-ret" style="text-align:right">Records (1982+)</th>
+            <th id="j-th-sel" style="text-align:right">Screened</th>
+            <th id="j-th-act">Action</th>
+          </tr>
+        </thead>
+        <tbody id="journals-tbody"></tbody>
+      </table>
+    </div>
+
     <!-- Minimalist Visitor Log (shown automatically once visitor_api is configured) -->
     <section id="visitor-section" class="visitor-wrap" style="display:none">
       <div class="visitor-head">
@@ -158,6 +178,6 @@
     <span id="footer-updated">Updated —</span>
   </footer>
 
-  <script src="./assets/radar.js?v=23"></script>
+  <script src="./assets/radar.js?v=24"></script>
 </body>
 </html>

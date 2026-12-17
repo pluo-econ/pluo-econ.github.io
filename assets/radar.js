@@ -42,6 +42,14 @@ const UI = {
     f_scholar: "All Scholars",
     f_scholar_any: "★ Watchlist Only",
     f_scholar_ext: "Working Papers & External",
+    f_journal: "All Journals",
+    j_th_code: "Code",
+    j_th_name: "Journal",
+    j_th_tier: "Tier",
+    j_th_issn: "ISSN",
+    j_th_ret: "Records (1982+)",
+    j_th_sel: "Screened",
+    j_th_act: "Action",
     f_topic: "All Topics",
     f_year: "All Years",
     f_priority: "All Priorities",
@@ -109,6 +117,14 @@ const UI = {
     f_scholar: "全部学者",
     f_scholar_any: "★ 仅看关注学者",
     f_scholar_ext: "工作论文与刊外文献",
+    f_journal: "全部期刊",
+    j_th_code: "缩写",
+    j_th_name: "期刊名称",
+    j_th_tier: "级别",
+    j_th_issn: "ISSN",
+    j_th_ret: "题录数 (1982+)",
+    j_th_sel: "入库数",
+    j_th_act: "操作",
     f_topic: "全部主题",
     f_year: "全部年份",
     f_priority: "全部优先级",
@@ -158,6 +174,7 @@ let lang = localStorage.getItem("pluo_lang") || "en";
 let PROFILE = null;
 let DATA = null;
 let SCHOLARS = [];
+let JOURNALS = [];
 let DAILY_INDEX = [];
 let CODE_DATA = null;
 let codeCategory = "Paper Replication";
@@ -301,6 +318,15 @@ function populateFilters() {
     while (sel.options.length > 3) sel.remove(3);
     const names = [...new Set(rows.flatMap(r => r.fs || []))].sort();
     for (const n of names) sel.add(new Option(n, n));
+
+    const jsel = $("f-journal");
+    if (jsel) {
+      const prevJ = jsel.value;
+      while (jsel.options.length > 1) jsel.remove(1);
+      const jlist = [...JOURNALS].sort((a, b) => (a.tier - b.tier) || a.code.localeCompare(b.code));
+      for (const j of jlist) jsel.add(new Option(`${j.code} · ${j.name}`, j.code));
+      if (prevJ) jsel.value = prevJ;
+    }
   }
   if (prevTopic) $("f-topic").value = "";
   if (prevPrio) $("f-priority").value = "";
@@ -318,6 +344,7 @@ function applyLang() {
   $("tab-codedata").textContent = t.tab_codedata;
   $("tab-daily").textContent = t.tab_daily;
   $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 24} 位学者` : `${SCHOLARS.length || 24} Scholars`;
+  $("tab-journals").textContent = lang === "zh" ? `${JOURNALS.length || 39} 本期刊` : `${JOURNALS.length || 39} Journals`;
   $("cd-q").placeholder = t.cd_q_ph;
   $("cd-lang").options[0].text = t.cd_lang;
   $("cd-sort").options[0].text = t.cd_sort_new;
@@ -333,6 +360,16 @@ function applyLang() {
   $("f-scholar").options[0].text = t.f_scholar;
   $("f-scholar").options[1].text = t.f_scholar_any;
   $("f-scholar").options[2].text = t.f_scholar_ext;
+  if ($("f-journal")) $("f-journal").options[0].text = t.f_journal;
+  if ($("j-th-code")) {
+    $("j-th-code").textContent = t.j_th_code;
+    $("j-th-name").textContent = t.j_th_name;
+    $("j-th-tier").textContent = t.j_th_tier;
+    $("j-th-issn").textContent = t.j_th_issn;
+    $("j-th-ret").textContent = t.j_th_ret;
+    $("j-th-sel").textContent = t.j_th_sel;
+    $("j-th-act").textContent = t.j_th_act;
+  }
   $("f-topic").options[0].text = t.f_topic;
   $("f-year").options[0].text = t.f_year;
   $("f-priority").options[0].text = t.f_priority;
@@ -351,6 +388,7 @@ function applyLang() {
     $("footer-updated").textContent = t.updated(DATA.updated_at);
     populateFilters();
     renderScholars();
+    renderJournals();
     renderCodeData();
     renderDaily();
     renderVisitors();
@@ -362,6 +400,7 @@ function renderList() {
   const t = UI[lang];
   const q = $("q").value.trim().toLowerCase();
   const scholar = WATCHLIST_MODE ? $("f-scholar").value : "";
+  const journal = WATCHLIST_MODE && $("f-journal") ? $("f-journal").value : "";
   const topic = $("f-topic").value;
   const year = $("f-year").value;
   const prio = $("f-priority").value;
@@ -379,6 +418,7 @@ function renderList() {
     return (
       (!showSavedOnly || savedSet.has(rowKey(r))) &&
       scholarMatch &&
+      (!journal || r.jc === journal) &&
       (!topic || topicsLbl.includes(topic)) &&
       (!year || r.y === year) &&
       (!prio || prioLbl === prio) &&
@@ -455,6 +495,45 @@ function renderScholars() {
 
 window.jumpScholar = function (name) {
   $("f-scholar").value = name;
+  if ($("f-journal")) $("f-journal").value = "";
+  page = 0;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "catalog"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-catalog"));
+  renderList();
+  window.scrollTo(0, 0);
+};
+
+function renderJournals() {
+  if (!WATCHLIST_MODE || !JOURNALS.length) return;
+  const jCounts = DATA.stats.journal_counts || {};
+  const liveSel = {};
+  for (const r of DATA.rows) {
+    if (r.jc) liveSel[r.jc] = (liveSel[r.jc] || 0) + 1;
+  }
+  const sorted = [...JOURNALS].sort((a, b) =>
+    (a.tier - b.tier) || ((liveSel[b.code] || 0) - (liveSel[a.code] || 0))
+  );
+  $("journals-tbody").innerHTML = sorted.map(j => {
+    const jc = jCounts[j.code] || {};
+    const ret = jc.retrieved != null ? jc.retrieved.toLocaleString() : "—";
+    const sel = (liveSel[j.code] || 0).toLocaleString();
+    const issn = j.print_issn || j.electronic_issn || "—";
+    return `
+    <tr>
+      <td style="font-family:var(--font-mono);font-size:12.5px"><strong>${esc(j.code)}</strong></td>
+      <td>${esc(j.name)}</td>
+      <td style="font-size:12.5px;color:var(--muted)">Tier ${esc(j.tier)}</td>
+      <td style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted)">${esc(issn)}</td>
+      <td style="text-align:right;font-family:var(--font-mono);font-size:12.5px">${ret}</td>
+      <td style="text-align:right;font-family:var(--font-mono);font-size:12.5px"><strong>${sel}</strong></td>
+      <td><button class="small-btn" type="button" onclick="jumpJournal('${esc(j.code).replace(/'/g, "\\'")}')">${esc(UI[lang].filter_papers)}</button></td>
+    </tr>`;
+  }).join("");
+}
+
+window.jumpJournal = function (code) {
+  if ($("f-journal")) $("f-journal").value = code;
+  $("f-scholar").value = "";
   page = 0;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "catalog"));
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-catalog"));
@@ -700,7 +779,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
-for (const id of ["q", "f-scholar", "f-topic", "f-year", "f-priority", "f-sort", "f-rec"]) {
+for (const id of ["q", "f-scholar", "f-journal", "f-topic", "f-year", "f-priority", "f-sort", "f-rec"]) {
   $(id).addEventListener(id === "q" ? "input" : "change", () => {
     page = 0;
     renderList();
@@ -717,18 +796,22 @@ const loaders = [
 ];
 if (WATCHLIST_MODE) {
   loaders.push(fetch("./config/scholars.json").then(r => r.json()).catch(() => ({ scholars: [] })));
+  loaders.push(fetch("./config/journals.json?v=1").then(r => r.json()).catch(() => ({ journals: [] })));
 }
 
-Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg]) => {
+Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg, journalsCfg]) => {
   PROFILE = profileData;
   DATA = radarData;
   DAILY_INDEX = dailyIdx || [];
   CODE_DATA = codeData || { updated_at: "", rows: [] };
   SCHOLARS = (scholarsCfg && scholarsCfg.scholars) || [];
+  JOURNALS = (journalsCfg && journalsCfg.journals) || [];
 
   if (WATCHLIST_MODE) {
     $("f-scholar").style.display = "";
+    if ($("f-journal")) $("f-journal").style.display = "";
     $("tab-scholars").style.display = "";
+    $("tab-journals").style.display = "";
   }
 
   $("st-total").textContent = (DATA.stats.retrieved_unique || 0).toLocaleString();
