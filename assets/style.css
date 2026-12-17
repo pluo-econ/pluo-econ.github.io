@@ -110,8 +110,8 @@ main {
 }
 
 .motto-quote {
-  margin: 18px auto 26px;
-  padding: 6px 12px;
+  margin: 18px auto 24px;
+  padding: 2px 12px;
   max-width: 560px;
   text-align: center;
   border: none;
@@ -121,23 +121,6 @@ main {
   line-height: 1.8;
   color: #1c3b3e;
   letter-spacing: 0.04em;
-}
-.motto-quote::before {
-  content: "";
-  display: block;
-  width: 36px;
-  height: 1.5px;
-  background: var(--accent);
-  opacity: 0.65;
-  margin: 0 auto 14px;
-}
-.motto-quote::after {
-  content: "";
-  display: block;
-  width: 22px;
-  height: 1px;
-  background: var(--line);
-  margin: 14px auto 0;
 }
 .motto-quote span {
   display: block;
