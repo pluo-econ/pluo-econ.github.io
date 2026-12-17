@@ -4,6 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pan Luo (罗攀)</title>
+  <script>
+    (function () {
+      if (location.hostname !== "pluo-econ.github.io") return;
+      var sp = new URLSearchParams(location.search);
+      if (sp.get("stay") === "1") return;
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      if (/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)$/i.test(tz)) {
+        if (!sp.has("watchlist") && localStorage.getItem("pluo_watchlist_unlocked") === "1") {
+          sp.set("watchlist", "1");
+        }
+        var qs = sp.toString();
+        location.replace("https://pluo-econ-github-io.netlify.app" + location.pathname + (qs ? "?" + qs : "") + location.hash);
+      }
+    })();
+  </script>
   <meta name="description" content="Pan Luo's Research Hub — Volatility, Correlation Matrices, Score-Driven Models & Tail Risk.">
   <link rel="preconnect" href="https://pluo-econ-github-io.netlify.app" crossorigin>
   <link rel="preload" href="./data/profile.json?v=11" as="fetch" crossorigin>
