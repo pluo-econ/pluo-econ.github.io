@@ -109,28 +109,35 @@ main {
   color: var(--ink);
 }
 
-.motto-quote {
-  margin: 14px 0 10px;
-  padding: 0;
-  text-align: left;
-  border: none;
-  background: transparent;
-  font-family: var(--font-serif);
-  font-size: 15.5px;
-  line-height: 1.75;
-  color: #1c3b3e;
+.motto-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 4px 0 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: 0.03em;
+  color: #1f4447;
 }
-.motto-quote span {
-  display: block;
+.motto-strip span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
 }
-.motto-quote span + span {
-  margin-top: 2px;
+.motto-strip span:first-child {
+  padding-left: 0;
+}
+.motto-strip span + span {
+  border-left: 1px solid #d5dfe3;
 }
 
 .poem-box {
   margin: 0 0 22px;
-  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-family: var(--font-serif);
 }
 .poem-box summary {
   cursor: pointer;

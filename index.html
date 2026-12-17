@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pan Luo (罗攀)</title>
   <meta name="description" content="Pan Luo's Research Hub — Volatility, Correlation Matrices, Score-Driven Models & Tail Risk.">
-  <link rel="preload" href="./data/profile.json?v=11" as="fetch" crossorigin>
+  <link rel="preload" href="./data/profile.json?v=12" as="fetch" crossorigin>
   <link rel="preload" href="./data/radar_recent.json" as="fetch" crossorigin>
-  <link rel="stylesheet" href="./assets/style.css?v=15">
+  <link rel="stylesheet" href="./assets/style.css?v=16">
 </head>
 <body>
   <main>
@@ -17,13 +17,12 @@
         <button id="lang-btn" class="lang-btn" type="button">中文</button>
       </div>
       <p id="author-byline" style="margin:0 0 14px;font-size:14.5px;color:var(--muted)"></p>
-      <blockquote id="author-motto" class="motto-quote" style="display:none"></blockquote>
+      <div id="author-motto" class="motto-strip" style="display:none"></div>
 
       <details class="poem-box">
-        <summary>
-          <span class="poem-line">「世上无难事，只要肯登攀。」</span>
-          <span class="poem-en-line">&ldquo;Nothing is hard in this world if you dare to scale the heights.&rdquo;</span>
-          <span class="poem-attr">&mdash; 毛泽东《水调歌头·重上井冈山》 / Mao Zedong, <em>Reascending Jinggangshan</em></span>
+        <summary id="poem-summary">
+          <span class="poem-line">&ldquo;Nothing is hard in this world if you dare to scale the heights.&rdquo;</span>
+          <span class="poem-attr">&mdash; Mao Zedong, <em>Reascending Jinggangshan</em></span>
         </summary>
         <div class="poem-body">
           <div class="poem-grid">
@@ -229,6 +228,6 @@
     <span id="footer-updated">Updated —</span>
   </footer>
 
-  <script src="./assets/radar.js?v=41"></script>
+  <script src="./assets/radar.js?v=42"></script>
 </body>
 </html>

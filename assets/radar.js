@@ -317,10 +317,15 @@ function renderHeader() {
   const mottoEl = $("author-motto");
   if (mottoEl) {
     const rawMotto = PROFILE.motto ? (typeof PROFILE.motto === "object" && !Array.isArray(PROFILE.motto) ? PROFILE.motto[lang] : PROFILE.motto) : "";
-    const lines = Array.isArray(rawMotto) ? rawMotto : (rawMotto ? [rawMotto] : []);
-    mottoEl.innerHTML = lines.map(l => `<span>${esc(l)}</span>`).join("");
-    mottoEl.style.fontStyle = lang === "en" ? "italic" : "normal";
-    mottoEl.style.display = lines.length ? "" : "none";
+    const items = Array.isArray(rawMotto) ? rawMotto : (rawMotto ? [rawMotto] : []);
+    mottoEl.innerHTML = items.map(l => `<span>${esc(l)}</span>`).join("");
+    mottoEl.style.display = items.length ? "inline-flex" : "none";
+  }
+  const poemSum = $("poem-summary");
+  if (poemSum) {
+    poemSum.innerHTML = lang === "zh"
+      ? `<span class="poem-line">「世上无难事，只要肯登攀。」</span><span class="poem-attr">—— 毛泽东《水调歌头·重上井冈山》</span>`
+      : `<span class="poem-en-line">&ldquo;Nothing is hard in this world if you dare to scale the heights.&rdquo;</span><span class="poem-attr">&mdash; Mao Zedong, <em>Reascending Jinggangshan</em></span>`;
   }
   $("interests-list").innerHTML = ints.map(x => `<li>${esc(x)}</li>`).join("");
 }
@@ -997,7 +1002,7 @@ function loadFullArchive() {
 
 // Fast first paint: ONLY block on profile.json + lightweight radar_recent.json (~38 KB gzipped)
 Promise.all([
-  fetch("./data/profile.json?v=11", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/profile.json?v=12", { cache: "no-cache" }).then(r => r.json()),
   fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json()))
 ]).then(([profileData, radarData]) => {
   PROFILE = profileData;
