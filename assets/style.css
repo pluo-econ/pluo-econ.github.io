@@ -110,17 +110,16 @@ main {
 }
 
 .motto-quote {
-  margin: 18px auto 24px;
-  padding: 2px 12px;
-  max-width: 560px;
-  text-align: center;
+  margin: 14px 0 22px;
+  padding: 0;
+  text-align: left;
   border: none;
   background: transparent;
   font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 15.5px;
+  line-height: 1.75;
   color: #1c3b3e;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 .motto-quote span {
   display: block;
