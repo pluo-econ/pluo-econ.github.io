@@ -99,6 +99,44 @@ export default async (request: Request, context: Context) => {
   const dayData: Bucket =
     ((await store.get(dayKey, { type: "json" })) as Bucket | null) || emptyBucket();
 
+  // One-time idempotent migration of prior Cloudflare Worker stats (2026-12-17)
+  const cfMigrated = await store.get("cf_migrated_v1");
+  if (!cfMigrated) {
+    const cfCounts: Record<string, CountryStat> = {
+      US: { visitors: 7, visits: 40 },
+      NL: { visitors: 1, visits: 1 },
+      SG: { visitors: 1, visits: 1 },
+    };
+    const cfDayKey = "day_2026-12-17";
+    const cfDay: Bucket =
+      cfDayKey === dayKey
+        ? dayData
+        : ((await store.get(cfDayKey, { type: "json" })) as Bucket | null) || emptyBucket();
+    for (const [code, v] of Object.entries(cfCounts)) {
+      allData.visits += v.visits;
+      allData.visitors += v.visitors;
+      if (!allData.countries[code]) allData.countries[code] = { visitors: 0, visits: 0 };
+      allData.countries[code].visits += v.visits;
+      allData.countries[code].visitors += v.visitors;
+
+      cfDay.visits += v.visits;
+      cfDay.visitors += v.visitors;
+      if (!cfDay.countries[code]) cfDay.countries[code] = { visitors: 0, visits: 0 };
+      cfDay.countries[code].visits += v.visits;
+      cfDay.countries[code].visitors += v.visitors;
+    }
+    for (let i = 0; i < 9; i++) {
+      if (!cfDay.seen.includes(`cf_${i}`)) cfDay.seen.push(`cf_${i}`);
+      if (!allData.seen.includes(`cf_${i}`)) allData.seen.push(`cf_${i}`);
+    }
+    const writes = [
+      store.setJSON("all_time", allData),
+      store.setJSON(cfDayKey, cfDay),
+      store.set("cf_migrated_v1", "1"),
+    ];
+    await Promise.all(writes);
+  }
+
   if (request.method === "POST" && url.pathname === "/hit") {
     const country = context.geo?.country?.code || "XX";
     const ip = context.ip || request.headers.get("x-nf-client-connection-ip") || "0.0.0.0";
