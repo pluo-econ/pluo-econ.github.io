@@ -110,22 +110,42 @@ main {
 }
 
 .motto-quote {
-  margin: 0 0 22px;
-  padding: 10px 16px;
-  border-left: 2.5px solid var(--accent);
-  background: linear-gradient(90deg, rgba(15, 98, 102, 0.045) 0%, rgba(15, 98, 102, 0) 85%);
+  margin: 18px auto 26px;
+  padding: 6px 12px;
+  max-width: 560px;
+  text-align: center;
+  border: none;
+  background: transparent;
   font-family: var(--font-serif);
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: #24474a;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #1c3b3e;
+  letter-spacing: 0.04em;
+}
+.motto-quote::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1.5px;
+  background: var(--accent);
+  opacity: 0.65;
+  margin: 0 auto 14px;
+}
+.motto-quote::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--line);
+  margin: 14px auto 0;
 }
 .motto-quote span {
   display: block;
 }
 .motto-quote span + span {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
+  margin-top: 3px;
 }
 
 .interests-row {
