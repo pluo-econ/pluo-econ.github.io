@@ -309,9 +309,11 @@ function renderHeader() {
   }
   const mottoEl = $("author-motto");
   if (mottoEl) {
-    const mottoTxt = PROFILE.motto ? (typeof PROFILE.motto === "object" ? PROFILE.motto[lang] : PROFILE.motto) : "";
-    mottoEl.textContent = mottoTxt;
-    mottoEl.style.display = mottoTxt ? "" : "none";
+    const rawMotto = PROFILE.motto ? (typeof PROFILE.motto === "object" && !Array.isArray(PROFILE.motto) ? PROFILE.motto[lang] : PROFILE.motto) : "";
+    const lines = Array.isArray(rawMotto) ? rawMotto : (rawMotto ? [rawMotto] : []);
+    mottoEl.innerHTML = lines.map(l => `<span>${esc(l)}</span>`).join("");
+    mottoEl.style.fontStyle = lang === "en" ? "italic" : "normal";
+    mottoEl.style.display = lines.length ? "" : "none";
   }
   $("interests-list").innerHTML = ints.map(x => `<li>${esc(x)}</li>`).join("");
 }
@@ -988,7 +990,7 @@ function loadFullArchive() {
 
 // Fast first paint: ONLY block on profile.json + lightweight radar_recent.json (~38 KB gzipped)
 Promise.all([
-  fetch("./data/profile.json?v=6", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/profile.json?v=7", { cache: "no-cache" }).then(r => r.json()),
   fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json()))
 ]).then(([profileData, radarData]) => {
   PROFILE = profileData;

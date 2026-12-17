@@ -109,6 +109,25 @@ main {
   color: var(--ink);
 }
 
+.motto-quote {
+  margin: 0 0 22px;
+  padding: 10px 16px;
+  border-left: 2.5px solid var(--accent);
+  background: linear-gradient(90deg, rgba(15, 98, 102, 0.045) 0%, rgba(15, 98, 102, 0) 85%);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #24474a;
+  letter-spacing: 0.02em;
+}
+.motto-quote span {
+  display: block;
+}
+.motto-quote span + span {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
 .interests-row {
   display: flex;
   align-items: center;
