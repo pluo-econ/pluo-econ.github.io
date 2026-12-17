@@ -158,16 +158,45 @@ main {
   letter-spacing: 0.04em;
   font-weight: 500;
 }
+.poem-en-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: #24474a;
+  letter-spacing: 0.01em;
+}
 .poem-attr {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .poem-body {
   margin-top: 12px;
-  padding: 14px 18px;
+  padding: 16px 20px;
   border-left: 2px solid var(--accent);
   background: linear-gradient(90deg, rgba(15, 98, 102, 0.035) 0%, rgba(15, 98, 102, 0) 90%);
-  max-width: 520px;
+  max-width: 820px;
+}
+.poem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  align-items: start;
+}
+.poem-col-en {
+  font-family: var(--font-serif);
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.poem-col-en p {
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  color: #324652;
+}
+@media (max-width: 720px) {
+  .poem-grid { grid-template-columns: 1fr; gap: 18px; }
+  .poem-col-en { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
 }
 .poem-title {
   font-size: 14.5px;
