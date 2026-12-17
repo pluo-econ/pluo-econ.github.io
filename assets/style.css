@@ -125,9 +125,7 @@ main {
   display: block;
 }
 .motto-quote span + span {
-  color: var(--muted);
-  font-size: 14.5px;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .interests-row {
