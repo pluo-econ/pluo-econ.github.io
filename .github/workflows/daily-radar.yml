@@ -29,11 +29,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run incremental update (29 journals + 24 scholars)
+      - name: Run incremental update (29 journals + 24 scholars + 13:00 Data & Code)
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ inputs.send_test_email }}" = "true" ]; then
             python3 scripts/daily_update.py --test-email
@@ -41,6 +42,7 @@ jobs:
             python3 scripts/daily_update.py --no-email
           else
             python3 scripts/daily_update.py
+            python3 scripts/update_code_data.py
           fi
 
       - name: Commit and push if updated

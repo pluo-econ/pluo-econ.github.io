@@ -1,0 +1,1294 @@
+{
+  "updated_at": "2026-12-17",
+  "count": 80,
+  "rows": [
+    {
+      "id": "gh:bashtage/arch",
+      "title": "bashtage/arch",
+      "desc": "ARCH models in Python",
+      "url": "https://github.com/bashtage/arch",
+      "paper_url": "http://bashtage.github.io/arch/",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Python",
+      "stars": 1721,
+      "updated": "2026-12-14",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/linearmodels",
+      "title": "bashtage/linearmodels",
+      "desc": "Additional linear models including instrumental variable and panel data models that are missing from statsmodels.",
+      "url": "https://github.com/bashtage/linearmodels",
+      "paper_url": "https://bashtage.github.io/linearmodels/",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Python",
+      "stars": 1093,
+      "updated": "2026-12-14",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/randomgen",
+      "title": "bashtage/randomgen",
+      "desc": "Numpy-compatible bit generators and add some random variate distributions missing from NumPy.",
+      "url": "https://github.com/bashtage/randomgen",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "C",
+      "stars": 126,
+      "updated": "2026-12-14",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/kevinsheppard.com",
+      "title": "bashtage/kevinsheppard.com",
+      "desc": "My Personal Site",
+      "url": "https://github.com/bashtage/kevinsheppard.com",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Jupyter Notebook",
+      "stars": 15,
+      "updated": "2026-12-14",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/linearmodels-wheels",
+      "title": "bashtage/linearmodels-wheels",
+      "desc": "Wheel generator for linearmodels",
+      "url": "https://github.com/bashtage/linearmodels-wheels",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Shell",
+      "stars": 1,
+      "updated": "2026-12-14",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/arch-wheels",
+      "title": "bashtage/arch-wheels",
+      "desc": "Wheel builder for arch releases",
+      "url": "https://github.com/bashtage/arch-wheels",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Shell",
+      "stars": 0,
+      "updated": "2026-12-14",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/randomgen-wheels",
+      "title": "bashtage/randomgen-wheels",
+      "desc": "Wheel uploading for randomgen",
+      "url": "https://github.com/bashtage/randomgen-wheels",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Shell",
+      "stars": 0,
+      "updated": "2026-12-14",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.5281/zenodo.24076070",
+      "title": "Replication package for Explosive Dynamics in Climate Time-Series: A Mixed Causal Non-Causal Model with Random-Walk Trend",
+      "desc": "Gabriele Mingoli; Siem Jan Koopman; Francisco Blasques · Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.24076070",
+      "paper_url": "https://doi.org/10.5281/zenodo.24076070",
+      "author": "Gabriele Mingoli",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-11-09",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
+    {
+      "id": "rep:10.5281/zenodo.23883155",
+      "title": "Replication package for: \"A Dynamic Nonlinear Panel Decomposition Model for the Global Environmental Kuznets Curve\"",
+      "desc": "Cheyenne Amoroso; Carolina García‐Martos; Siem Jan Koopman · Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.23883155",
+      "paper_url": "https://doi.org/10.5281/zenodo.23883155",
+      "author": "Cheyenne Amoroso",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-11-02",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
+    {
+      "id": "gh:bashtage/sphinx-material",
+      "title": "bashtage/sphinx-material",
+      "desc": "A material-based, responsive theme inspired by mkdocs-material",
+      "url": "https://github.com/bashtage/sphinx-material",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "CSS",
+      "stars": 339,
+      "updated": "2026-10-27",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.5281/zenodo.23497545",
+      "title": "Characterizing Groundwater Regimes in Noord-Brabant Through Signature-Based Clustering and Hydrogeological Analysis",
+      "desc": "Seth Woning; Julia Schaumburg; José David Henao Casas; M.J. ten Harkel · Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://zenodo.org/records/23497546/files/Thesis_Seth_Woning.pdf",
+      "paper_url": "https://doi.org/10.5281/zenodo.23497545",
+      "author": "Seth Woning",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-10-20",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
+    {
+      "id": "gh:reinhardhansen/tweediescore",
+      "title": "reinhardhansen/TweedieScore",
+      "desc": "Julia code and replication files for Hansen and Tong, “Tweedie’s Formula and Score-Driven Updating”",
+      "url": "https://github.com/reinhardhansen/TweedieScore",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Julia",
+      "stars": 0,
+      "updated": "2026-10-17",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:reinhardhansen/gft",
+      "title": "reinhardhansen/GFT",
+      "desc": "Generalized Fisher transformation of correlation matrices: Julia and R packages, fast inverse (GFT-FP+N), and paper replication files",
+      "url": "https://github.com/reinhardhansen/GFT",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2026-09-22",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:reinhardhansen/bartlettlkj",
+      "title": "reinhardhansen/BartlettLKJ",
+      "desc": "Julia code and results for \"Bartlett Couplings of the Onion and Vine LKJ Samplers\" by Peter Reinhard Hansen. Reproduces all tables; seed and package versions pinned.",
+      "url": "https://github.com/reinhardhansen/BartlettLKJ",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Package",
+      "lang": "Julia",
+      "stars": 0,
+      "updated": "2026-09-06",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:reinhardhansen/voigtinference",
+      "title": "reinhardhansen/voigtinference",
+      "desc": "Exact likelihood calculus and conditional attribution for the Voigt profile: density, score, Hessian, Fisher information, MLE. Python and Julia, cross-validated to within 1e-12 on the distributed validation grid. Companion to arXiv:2605.01665.",
+      "url": "https://github.com/reinhardhansen/voigtinference",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Package",
+      "lang": "Python",
+      "stars": 0,
+      "updated": "2026-08-21",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.5281/zenodo.21819906",
+      "title": "reinhardhansen/BartlettLKJ: v1.3: numerical robustness and expanded tests",
+      "desc": "Peter Reinhard Hansen · Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.21819906",
+      "paper_url": "https://doi.org/10.5281/zenodo.21819906",
+      "author": "Peter Reinhard Hansen",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-08-06",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
+    {
+      "id": "gh:reinhardhansen/moments-mgf-replication",
+      "title": "reinhardhansen/Moments-MGF-Replication",
+      "desc": "Replication code for Moments by Integrating the Moment-Generating Function (Hansen & Tong)",
+      "url": "https://github.com/reinhardhansen/Moments-MGF-Replication",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2026-07-04",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.5281/zenodo.21029055",
+      "title": "Replication package for: \"Estimation and inference for the persistence of extremely high temperatures\"",
+      "desc": "Juan‐Juan Cai; Yicong Lin; Julia Schaumburg; Chenhui Wang · VU Research Portal",
+      "url": "https://doi.org/10.5281/zenodo.21029055",
+      "paper_url": "https://doi.org/10.5281/zenodo.21029055",
+      "author": "Juan‐Juan Cai",
+      "category": "Replication",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-06-29",
+      "topics": [
+        "Volatility / GARCH",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "VU Research Portal"
+    },
+    {
+      "id": "rep:10.6084/m9.figshare.32532864",
+      "title": "Multi-Matrix Autoregressive Models with an Application to Multi-Modal Network",
+      "desc": "Shiqi Ye; Tingguo Zheng; Han Xiao; Yongmiao Hong · Figshare",
+      "url": "https://figshare.com/articles/dataset/Multi-Matrix_Autoregressive_Models_with_an_Application_to_Multi-Modal_Network/32532864",
+      "paper_url": "https://doi.org/10.6084/m9.figshare.32532864",
+      "author": "Shiqi Ye",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-06-01",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "Figshare"
+    },
+    {
+      "id": "gh:reinhardhansen/gausscauchyconvolution-replication",
+      "title": "reinhardhansen/GaussCauchyConvolution-Replication",
+      "desc": "Replication code and data for 'Exact Likelihood Inference and Robust Filtering for Gauss-Cauchy Convolution Models'",
+      "url": "https://github.com/reinhardhansen/GaussCauchyConvolution-Replication",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2026-05-04",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:reinhardhansen/oasis-replication",
+      "title": "reinhardhansen/OASIS-Replication",
+      "desc": "Replication code and data for 'Principled Identification of Structural Dynamic Models",
+      "url": "https://github.com/reinhardhansen/OASIS-Replication",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2026-04-30",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.15456/jae.2026101.0102476035",
+      "title": "Dynamic Factor Correlations (replication data)",
+      "desc": "Chen Tong; Peter Reinhard Hansen · ZBW Journal Data Archive",
+      "url": "https://doi.org/10.15456/jae.2026101.0102476035",
+      "paper_url": "https://doi.org/10.15456/jae.2026101.0102476035",
+      "author": "Chen Tong",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-04-13",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "ZBW Journal Data Archive"
+    },
+    {
+      "id": "rep:10.15456/jae.2026056.1043501414",
+      "title": "Revisiting EWMA in HF-based Portfolio Optimization: A comparative assessment (replication data)",
+      "desc": "Laura Romero; Anne Opschoor · ZBW Journal Data Archive",
+      "url": "https://doi.org/10.15456/jae.2026056.1043501414",
+      "paper_url": "https://doi.org/10.15456/jae.2026056.1043501414",
+      "author": "Laura Romero",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-02-26",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "ZBW Journal Data Archive"
+    },
+    {
+      "id": "rep:https://github.com/JuliaSause/DynamicFactorVAR-Replication",
+      "title": "Replication code for \"Vector autoregressions with dynamic factor coefficients and conditionally heteroskedastic errors\"",
+      "desc": "Julia Schaumburg; Paolo Gorgi; Siem Jan Koopman; Econometrics and Data Science; Tinbergen Institute · VU Research Portal",
+      "url": "https://github.com/JuliaSause/DynamicFactorVAR-Replication",
+      "paper_url": "https://github.com/JuliaSause/DynamicFactorVAR-Replication",
+      "author": "Julia Schaumburg",
+      "category": "Replication",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2026-01-01",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "VU Research Portal"
+    },
+    {
+      "id": "gh:rossiniluca/mnemet",
+      "title": "rossiniluca/Mnemet",
+      "desc": "Website of the research grant: Modelling Non-standard data and Extremes in Multivariate Environmental Time series (Mnemet)",
+      "url": "https://github.com/rossiniluca/Mnemet",
+      "paper_url": "https://rossiniluca.github.io/Mnemet/",
+      "author": "rossiniluca",
+      "category": "Package",
+      "lang": "JavaScript",
+      "stars": 0,
+      "updated": "2025-09-12",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/python-introduction",
+      "title": "bashtage/python-introduction",
+      "desc": "A set of notebooks the provide an introduction to Python.",
+      "url": "https://github.com/bashtage/python-introduction",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Jupyter Notebook",
+      "stars": 113,
+      "updated": "2025-08-27",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:rossiniluca/map-of-melees",
+      "title": "rossiniluca/MAP-of-MeLEES",
+      "desc": "Website of the research grant: Mapping and Pricing of Methane Emissions from the European Electricity Sector (MAP-of-MeLEES)",
+      "url": "https://github.com/rossiniluca/MAP-of-MeLEES",
+      "paper_url": "https://rossiniluca.github.io/MAP-of-MeLEES/",
+      "author": "rossiniluca",
+      "category": "Package",
+      "lang": "JavaScript",
+      "stars": 0,
+      "updated": "2024-11-28",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:rossiniluca/multinetmetrics",
+      "title": "rossiniluca/MultiNetMetrics",
+      "desc": "Website of the research grant: MultiNetMetrics (796902) funded by the European Commision",
+      "url": "https://github.com/rossiniluca/MultiNetMetrics",
+      "paper_url": "https://rossiniluca.github.io/MultiNetMetrics/",
+      "author": "rossiniluca",
+      "category": "Package",
+      "lang": "JavaScript",
+      "stars": 0,
+      "updated": "2023-10-23",
+      "topics": [
+        "GAS / Score-Driven",
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.6084/m9.figshare.24174523",
+      "title": "Modeling Extreme Events: Time-Varying Extreme Tail Shape",
+      "desc": "Enzo D’Innocenzo; André Lucas; Bernd Schwaab; Xin Zhang · Figshare",
+      "url": "https://figshare.com/articles/dataset/Modeling_extreme_events_time-varying_extreme_tail_shape_/24174523",
+      "paper_url": "https://doi.org/10.6084/m9.figshare.24174523",
+      "author": "Enzo D’Innocenzo",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2023-01-01",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Figshare"
+    },
+    {
+      "id": "rep:10.5281/zenodo.7414520",
+      "title": "Co-creation strategy",
+      "desc": "Meia Wippoo; Dick J.C. van Dijk; Nikolaos Partarakis; Xenophon Zabulis; Maria Fasoula; Ilia Adami; Cynthia Beisswenger; Dubois, Arnaud; Lucia Panesse; Vito Nitti; Alina Glushkova · Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://zenodo.org/record/7414521/files/D1.1.pdf",
+      "paper_url": "https://doi.org/10.5281/zenodo.7414520",
+      "author": "Meia Wippoo",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2022-12-08",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
+    {
+      "id": "rep:10.5281/zenodo.7414546",
+      "title": "Report on Mingei Pilots",
+      "desc": "Xenophon Zabulis; Nikolaos Partarakis; Effie Karuzaki; Carlo Meghini; Danae Kaplanidi; Dubois, Arnaud; Cynthia Beisswenger; Dieter Blatt; Chris Ringas; Eleana Tasiopoulou; Dimitrios Menychtas; Alina Glushkova; Brenda Elizabeth Olivas-Padilla; Sotiris Manitsaris; Dick J.C. van Dijk; Ammar Qammaz; Meia Wippoo; Aggeliki Tsoli; Antonis Argyros; Catherine Cuenca; Anne-Laure Carré; Dubois, Arnaud; Neumann, Ilka; Vito Nitti; Evropi Stefanidi; Ilia Adami; Antonios Chatziantoniou; Valentina Bartalesi; Dani Metilli; Nikolaos Patsiouras; Paraskevi Doulgeraki; Ulrike Denter; Hansgeorg Hauser · Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://zenodo.org/records/7414547/files/D6.5%20%E2%80%93%20Report%20on%20Mingei%20pilots_v7.pdf",
+      "paper_url": "https://doi.org/10.5281/zenodo.7414546",
+      "author": "Xenophon Zabulis",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2022-12-08",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
+    {
+      "id": "gh:reinhardhansen/marseille2022",
+      "title": "reinhardhansen/Marseille2022",
+      "desc": "Julia/Jupyter Code for Lectures on New Parametrization of Correlation Matrices",
+      "url": "https://github.com/reinhardhansen/Marseille2022",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2022-06-13",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:reinhardhansen/virusvariantsreplicationfiles",
+      "title": "reinhardhansen/VirusVariantsReplicationFiles",
+      "desc": "Code to replicated empirical analysis in: \"Relative Contagiousness of Emerging Virus Variants: An Analysis of the Alpha, Delta, and Omicron SARS-CoV-2 Variants\" (2022)",
+      "url": "https://github.com/reinhardhansen/VirusVariantsReplicationFiles",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2022-01-19",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.7910/dvn/1n9gmt",
+      "title": "Replication Data for: A Canonical Representation of Block Matrices with Applications to Covariance and Correlation Matrices",
+      "desc": "Ilya Archakov; Peter Reinhard Hansen · Harvard Dataverse",
+      "url": "https://doi.org/10.7910/dvn/1n9gmt",
+      "paper_url": "https://doi.org/10.7910/dvn/1n9gmt",
+      "author": "Ilya Archakov",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2022-01-01",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Harvard Dataverse"
+    },
+    {
+      "id": "rep:10.6084/m9.figshare.19111207",
+      "title": "Proper Scoring Rules for Evaluating Density Forecasts with Asymmetric Loss Functions",
+      "desc": "Matteo Iacopini; Francesco Ravazzolo; Luca Rossini · Figshare",
+      "url": "https://figshare.com/articles/dataset/Proper_scoring_rules_for_evaluating_density_forecasts_with_asymmetric_loss_functions/19111207",
+      "paper_url": "https://doi.org/10.6084/m9.figshare.19111207",
+      "author": "Matteo Iacopini",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2022-01-01",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Figshare"
+    },
+    {
+      "id": "gh:bashtage/python-for-econometrics-statistics-data-analysis",
+      "title": "bashtage/python-for-econometrics-statistics-data-analysis",
+      "desc": "Code from \"Introduction to Python for Econometrics, Statistics and Data Analysis\" by Kevin Sheppard",
+      "url": "https://github.com/bashtage/python-for-econometrics-statistics-data-analysis",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Jupyter Notebook",
+      "stars": 89,
+      "updated": "2021-09-27",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:bashtage/afe2020",
+      "title": "bashtage/AFE2020",
+      "desc": "Advanced Financial Econometrics - Trinity Term 2020",
+      "url": "https://github.com/bashtage/AFE2020",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Jupyter Notebook",
+      "stars": 29,
+      "updated": "2021-03-04",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:rossiniluca/pg_generalizedregression",
+      "title": "rossiniluca/PG_GeneralizedRegression",
+      "desc": "Code for the paper Dalla Valle, L., Leisen, F., Rossini, L. and Zhu, W. (2019) - \"A Polya-Gamma sampler for a generalized logistic regression\"",
+      "url": "https://github.com/rossiniluca/PG_GeneralizedRegression",
+      "paper_url": "https://arxiv.org/abs/1909.02989",
+      "author": "rossiniluca",
+      "category": "Replication",
+      "lang": "R",
+      "stars": 0,
+      "updated": "2021-02-27",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.6084/m9.figshare.16540320",
+      "title": "Score Driven Modeling of Spatio-temporal Data",
+      "desc": "Francesca Gasperoni; Alessandra Luati; Lucia Paci; Enzo D’Innocenzo · Figshare",
+      "url": "https://figshare.com/articles/dataset/Score_Driven_Modeling_of_Spatio-temporal_Data/16540320",
+      "paper_url": "https://doi.org/10.6084/m9.figshare.16540320",
+      "author": "Francesca Gasperoni",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2021-01-01",
+      "topics": [
+        "GAS / Score-Driven",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Figshare"
+    },
+    {
+      "id": "gh:rossiniluca/bnp_conditional_copula",
+      "title": "rossiniluca/BNP_Conditional_Copula",
+      "desc": "Code for the paper Dalla Valle, L., Leisen, F. and Rossini, L. (2018). \"Bayesian Nonparametric Conditional Copulas Estimation of Twin Data\". Journal of the Royal Statistical Society, Series C, 67:3, 523-548.",
+      "url": "https://github.com/rossiniluca/BNP_Conditional_Copula",
+      "paper_url": "https://rss.onlinelibrary.wiley.com/doi/full/10.1111/rssc.12237",
+      "author": "rossiniluca",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": 0,
+      "updated": "2019-08-28",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:rossiniluca/emplikelihood_generalizedregression",
+      "title": "rossiniluca/EmpLikelihood_GeneralizedRegression",
+      "desc": "Code for the paper Dalla Valle, L., Leisen, F., Rossini, L. and Zhu, W. (2019) - \"Bayesian analysis of immigration in Europe with generalized logistic regression\", Journal of Applied Statistics",
+      "url": "https://github.com/rossiniluca/EmpLikelihood_GeneralizedRegression",
+      "paper_url": "https://www.tandfonline.com/doi/full/10.1080/02664763.2019.1642310",
+      "author": "rossiniluca",
+      "category": "Replication",
+      "lang": "R",
+      "stars": 0,
+      "updated": "2019-08-20",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.7910/dvn/lh3rrr",
+      "title": "Replication Data for: Measuring the probability of a financial crisis",
+      "desc": "Robert F. Engle; Tianyue Ruan · Harvard Dataverse",
+      "url": "https://doi.org/10.7910/dvn/lh3rrr",
+      "paper_url": "https://doi.org/10.7910/dvn/lh3rrr",
+      "author": "Robert F. Engle",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2019-08-14",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Harvard Dataverse"
+    },
+    {
+      "id": "gh:bashtage/ng-numpy-randomstate",
+      "title": "bashtage/ng-numpy-randomstate",
+      "desc": "Numpy-compatible random number generator that supports multiple core psuedo RNGs and explicitly parallel generation.",
+      "url": "https://github.com/bashtage/ng-numpy-randomstate",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Python",
+      "stars": 46,
+      "updated": "2019-03-02",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.6084/m9.figshare.8218760",
+      "title": "A Dynamic Model of Vaccine Compliance: How Fake News Undermined the Danish HPV Vaccine Program",
+      "desc": "Peter Reinhard Hansen; Matthias Schmidtblaicher · Figshare",
+      "url": "https://figshare.com/articles/dataset/A_Dynamic_Model_of_Vaccine_Compliance_How_Fake_News_Undermined_the_Danish_HPV_Vaccine_Program/8218760",
+      "paper_url": "https://doi.org/10.6084/m9.figshare.8218760",
+      "author": "Peter Reinhard Hansen",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2019-01-01",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Figshare"
+    },
+    {
+      "id": "gh:bashtage/pandas-stash",
+      "title": "bashtage/pandas-stash",
+      "desc": "Save and load entire workspaces containins pandas objects and numpy arrays",
+      "url": "https://github.com/bashtage/pandas-stash",
+      "paper_url": "",
+      "author": "bashtage",
+      "category": "Package",
+      "lang": "Python",
+      "stars": 16,
+      "updated": "2018-10-05",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "rep:10.18637/jss.v079.i01",
+      "title": "The R Package MitISEM: Efficient and Robust Simulation Procedures for Bayesian Inference",
+      "desc": "Nalan Baştürk; Stefano Grassi; Lennart F. Hoogerheide; Anne Opschoor; Herman K. van Dijk · Journal of Statistical Software",
+      "url": "https://doi.org/10.18637/jss.v079.i01",
+      "paper_url": "https://doi.org/10.18637/jss.v079.i01",
+      "author": "Nalan Baştürk",
+      "category": "Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "2017-01-01",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Journal of Statistical Software"
+    },
+    {
+      "id": "rep:10.2139/ssrn.3003087",
+      "title": "The R Package Mitisem: Efficient and Robust Simulation Procedures for Bayesian Inference",
+      "desc": "Nalan Baştürk; Stefano Grassi; Lennart F. Hoogerheide; Anne Opschoor; Herman K. van Dijk · SSRN Electronic Journal",
+      "url": "https://doi.org/10.2139/ssrn.3003087",
+      "paper_url": "https://doi.org/10.2139/ssrn.3003087",
+      "author": "Nalan Baştürk",
+      "category": "Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "2017-01-01",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "SSRN Electronic Journal"
+    },
+    {
+      "id": "rep:10.7910/dvn/nkwmqm",
+      "title": "Replication Data for: \"Empirical Bayes Methods for Dynamic Factor Models\"",
+      "desc": "Geert Mesters; Siem Jan Koopman · Harvard Dataverse",
+      "url": "https://doi.org/10.7910/dvn/nkwmqm",
+      "paper_url": "https://doi.org/10.7910/dvn/nkwmqm",
+      "author": "Geert Mesters",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2016-03-17",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Harvard Dataverse"
+    },
+    {
+      "id": "rep:10.6084/m9.figshare.1054782",
+      "title": "Numerically Accelerated Importance Sampling for Nonlinear Non-Gaussian State-Space Models",
+      "desc": "Siem Jan Koopman; André Lucas; Marcel Scharth · Figshare",
+      "url": "https://figshare.com/articles/dataset/Numerically_Accelerated_Importance_Sampling_for_Nonlinear_Non_Gaussian_State_Space_Models/1054782",
+      "paper_url": "https://doi.org/10.6084/m9.figshare.1054782",
+      "author": "Siem Jan Koopman",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2015-01-01",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Figshare"
+    },
+    {
+      "id": "rep:10.7910/dvn/lkgpvk",
+      "title": "Replication data for: Structural Breaks in the International Dynamics of Inflation",
+      "desc": "Erdenebat Bataa; Denise R. Osborn; Marianne Sensier; Dick J.C. van Dijk · EUR Research Repository (Erasmus University Rotterdam)",
+      "url": "https://doi.org/10.7910/dvn/lkgpvk",
+      "paper_url": "https://doi.org/10.7910/dvn/lkgpvk",
+      "author": "Erdenebat Bataa",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2013-05-16",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "EUR Research Repository (Erasmus University Rotterdam)"
+    },
+    {
+      "id": "rep:http://papers.tinbergen.nl/12096.pdf",
+      "title": "The R Package MitISEM: Mixture of Student-t Distributions using Importance Sampling Weighted Expectation Maximization for Efficient and Robust Simulation",
+      "desc": "Nalan Baştürk; Lennart F. Hoogerheide; Anne Opschoor; Herman K. van Dijk · RePEc: Research Papers in Economics",
+      "url": "https://repub.eur.nl/pub/37313/2012-096_3.pdf",
+      "paper_url": "http://papers.tinbergen.nl/12096.pdf",
+      "author": "Nalan Baştürk",
+      "category": "Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "2012-09-20",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "RePEc: Research Papers in Economics"
+    },
+    {
+      "id": "rep:10.7910/dvn/cfpfgr",
+      "title": "Replication data for: Volatility Spillovers in East Asian Financial Markets: A MEM-Based Approach",
+      "desc": "Giampiero M. Gallo; Robert F. Engle; Margherita Velucchi · Harvard Dataverse",
+      "url": "https://doi.org/10.7910/dvn/cfpfgr",
+      "paper_url": "https://doi.org/10.7910/dvn/cfpfgr",
+      "author": "Giampiero M. Gallo",
+      "category": "Dataset",
+      "lang": "Other",
+      "stars": null,
+      "updated": "2012-01-01",
+      "topics": [
+        "Volatility / GARCH",
+        "Risk Networks"
+      ],
+      "source": "Harvard Dataverse"
+    },
+    {
+      "id": "rep:10.1162/10811820160080103",
+      "title": "EVIM: A Software Package for Extreme Value Analysis in MATLAB",
+      "desc": "Ramazan Gençay; Faruk Selçuk; Abdurrahman Ulugülyagci · Studies in Nonlinear Dynamics and Econometrics",
+      "url": "https://doi.org/10.1162/10811820160080103",
+      "paper_url": "https://doi.org/10.1162/10811820160080103",
+      "author": "Ramazan Gençay",
+      "category": "Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "2001-09-01",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "Studies in Nonlinear Dynamics and Econometrics"
+    },
+    {
+      "id": "rep:10.2202/1558-3708.1080",
+      "title": "EVIM: A Software Package for Extreme Value Analysis in MATLAB",
+      "desc": "Ramazan Gençay; Faruk Selçuk; Abdurrahman Ulugülyagci · Studies in Nonlinear Dynamics & Econometrics",
+      "url": "https://repository.bilkent.edu.tr/bitstreams/ec69bc4c-a6fb-4bf1-ab17-a0cec1c2e6c7/download",
+      "paper_url": "https://doi.org/10.2202/1558-3708.1080",
+      "author": "Ramazan Gençay",
+      "category": "Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "2001-01-01",
+      "topics": [
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Studies in Nonlinear Dynamics & Econometrics"
+    },
+    {
+      "id": "gascode:0:",
+      "title": "D'Innocenzo, Enzo, Andre Lucas, Bernd Schwaab, Xin Zhang (2026): \"Joint ext",
+      "desc": "D'Innocenzo, Enzo, Andre Lucas, Bernd Schwaab, Xin Zhang (2026): \"Joint extreme Value-at-Risk and Expected Shortfall dynamics with a single integrated tail shape parameter\", Journal of Business and Economic Statistics. Computer code for the empirics: R code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:1:",
+      "title": "R package gasmodel.",
+      "desc": "R package gasmodel.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:2:",
+      "title": "R code corresponding to Telg, Sean, Anna Dubinova, and Andre Lucas (2023): ",
+      "desc": "R code corresponding to Telg, Sean, Anna Dubinova, and Andre Lucas (2023): \"COVID-19, Credit Risk and Macro Fundamentals,\" Journal of Banking and Finance. Computer code: R code files.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:3:",
+      "title": "R package corresponding to Gorgi, Paolo, Peter R. Hansen, Pawel Janus and S",
+      "desc": "R package corresponding to Gorgi, Paolo, Peter R. Hansen, Pawel Janus and Siem Jan Koopman (2018): \"Realized Wishart-GARCH: A Score-driven Multi-Asset Volatility Model\", Journal of Financial Econometrics. Computer code: R package Wishart.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:4:",
+      "title": "GAS package R by David Ardia, Kris Boudt, and Leopoldo Catania. Computer co",
+      "desc": "GAS package R by David Ardia, Kris Boudt, and Leopoldo Catania. Computer code: R package GAS. The 'development' version is available from GitHub at Development code: Development R package GAS and will be updated more regularly then the one from CRAN. Vignette: \"Generalized Autore",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:5:",
+      "title": "R package betategarch, v3.0: Computer code: R package betategarch. Vignette",
+      "desc": "R package betategarch, v3.0: Computer code: R package betategarch. Vignette: \"betategarch: An R Package for the Simulation and Estimation of Beta-skew-t-EGARCH Models\".",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:6:",
+      "title": "R package lgarch: Computer code: R package lgarch. Working paper: \"Unbiased",
+      "desc": "R package lgarch: Computer code: R package lgarch. Working paper: \"Unbiased QML Estimation of Log-GARCH Models in the Presence of Zero Returns\".",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:7:",
+      "title": "R code for simulations plus estimation of HMM with time varying transition ",
+      "desc": "R code for simulations plus estimation of HMM with time varying transition probabilities corresponding to Bazzi, Blasques, Koopman, Lucas (2016): \"Time Varying Transition Probabilities for Markov Regime Switching Models\", Journal of Time Series Analysis. Computer code by Marco Ba",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:8:",
+      "title": "Computer code for simulation in Custodio, Lucas, Schaumburg, Schwaab (2023)",
+      "desc": "Computer code for simulation in Custodio, Lucas, Schaumburg, Schwaab (2023): \"Dynamic Clustering of Multivariate Panel Data\", Journal of Econometrics. Computer code: Python code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:9:",
+      "title": "D'Innocenzo, Enzo, Andre Lucas, Bernd Schwaab, Xin Zhang (2026): \"Joint ext",
+      "desc": "D'Innocenzo, Enzo, Andre Lucas, Bernd Schwaab, Xin Zhang (2026): \"Joint extreme Value-at-Risk and Expected Shortfall dynamics with a single integrated tail shape parameter\", Journal of Business and Economic Statistics. Computer code for the simulations: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:10:",
+      "title": "Opschoor, Anne, Andre Lucas, and Luca Rossini (2024): \"The Conditional Auto",
+      "desc": "Opschoor, Anne, Andre Lucas, and Luca Rossini (2024): \"The Conditional Autoregressive F-Riesz Model for Realized Covariance Matrices\" Journal of Financial Econometrics. Computer code: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:11:",
+      "title": "D'Innocenzo, Enzo, Andre Lucas, Anne Opschoor, and Xingmin Zhang (2024): \"H",
+      "desc": "D'Innocenzo, Enzo, Andre Lucas, Anne Opschoor, and Xingmin Zhang (2024): \"Heterogeneity and dynamics in network models\", Journal of Applied Econometrics, 39(1), 150-173. Computer code: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:12:",
+      "title": "Lucas, Andre, Anne Opschoor (2019): \"Fractional Integration and Fat Tails f",
+      "desc": "Lucas, Andre, Anne Opschoor (2019): \"Fractional Integration and Fat Tails for Realized Covariance Kernels and Returns\", Journal of Financial Econometrics, 17(1), 66-90. Computer code: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:13:",
+      "title": "Opschoor, Anne, Pawel Janus, Andre Lucas, and Dick J. van Dijk (2018): \"New",
+      "desc": "Opschoor, Anne, Pawel Janus, Andre Lucas, and Dick J. van Dijk (2018): \"New HEAVY Models for Fat-Tailed Realized Covariances and Returns\", Journal of Business and Economic Statistics, 36(4), 643-657. Computer code: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:14:",
+      "title": "Computer code corresponding to Patton, Andrew J., Johanna F. Ziegel, and Ru",
+      "desc": "Computer code corresponding to Patton, Andrew J., Johanna F. Ziegel, and Rui Chen (2018): \"Dynamic Semiparametric Models for Expected Shortfall (and Value-at-Risk)\", Journal of Econmetrics. Computer code: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:15:",
+      "title": "Computer code corresponding to Creal, Koopman, Lucas (2013): \"Generalized A",
+      "desc": "Computer code corresponding to Creal, Koopman, Lucas (2013): \"Generalized Autoregressive Score Models with Applications\", Journal of Applied Econometrics. Computer code: Matlab code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:16:",
+      "title": "Example GAS volatility program by Rutger Lit, David Kranenburg (update), Ma",
+      "desc": "Example GAS volatility program by Rutger Lit, David Kranenburg (update), Marcin Zamojski (update), Matlab: Computer code: Matlab code, example data and readme file.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:17:https://youtu.be/nEqkHJE9vOw?si=CgxGjCI32Ir-MhWD",
+      "title": "Youtube Excel intro",
+      "desc": "Youtube Excel intro to GAS models with spreadsheets for the examples by NEDL",
+      "url": "https://youtu.be/nEqkHJE9vOw?si=CgxGjCI32Ir-MhWD",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:18:",
+      "title": "Computer code for simulation in D'Innocenzo, Lucas, Schwaab, Zhang (2023): ",
+      "desc": "Computer code for simulation in D'Innocenzo, Lucas, Schwaab, Zhang (2023): \"Modeling extreme events: time-varying extreme tail shape\", Tinbergen Institute Discussion Paper 20-076/III (conditionally accepted for Journal of Business and Economic Statistics. Computer code: Ox code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:19:",
+      "title": "Computer code for simulation in Custodio, Lucas, Schaumburg, Schwaab (2023)",
+      "desc": "Computer code for simulation in Custodio, Lucas, Schaumburg, Schwaab (2023): \"Dynamic Clustering of Multivariate Panel Data\", Journal of Econometrics. Computer code: Ox code. Also Python code available",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:20:",
+      "title": "Computer code for examples in Lucas, Schaumburg, Schwaab (2018): \"Bank busi",
+      "desc": "Computer code for examples in Lucas, Schaumburg, Schwaab (2018): \"Bank business models at zero interest rates\", Journal of Business and Economic Statistics. Computer code: Ox code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:21:",
+      "title": "Computer code for Blasques, Francisco, Jiangyu Ji, and Andre Lucas (2016): ",
+      "desc": "Computer code for Blasques, Francisco, Jiangyu Ji, and Andre Lucas (2016): \"Semiparametric score driven volatility models\", Journal of Computational Statistics and Data Analysis 100, 58-69. Computer code: Ox code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:22:",
+      "title": "Computer code corresponding to Creal, Schwaab, Koopman, Lucas (2014): \"Obse",
+      "desc": "Computer code corresponding to Creal, Schwaab, Koopman, Lucas (2014): \"Observation Driven Mixed-Measurement Dynamic Factor Models with an Application to Credit Risk,\" Review of Economics and Statistics. Computer code: Ox code with macro data.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:23:",
+      "title": "Computer code corresponding to Creal, Koopman, Lucas (2013): \"Generalized A",
+      "desc": "Computer code corresponding to Creal, Koopman, Lucas (2013): \"Generalized Autoregressive Score Models with Applications\", Journal of Applied Econometrics. Computer code: Ox code.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:24:",
+      "title": "GAS volatility program, Ox: Computer code: Ox code, example data and readme",
+      "desc": "GAS volatility program, Ox: Computer code: Ox code, example data and readme file.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    },
+    {
+      "id": "gascode:25:",
+      "title": "GAS duration program, Ox: Computer code: Ox code, example data and readme f",
+      "desc": "GAS duration program, Ox: Computer code: Ox code, example data and readme file.",
+      "url": "",
+      "paper_url": "https://www.gasmodel.com/code.htm",
+      "author": "GAS Model Archive",
+      "category": "Replication",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "gasmodel.com"
+    }
+  ]
+}
