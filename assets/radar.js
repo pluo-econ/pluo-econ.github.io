@@ -355,7 +355,7 @@ function applyLang() {
   $("tab-daily").textContent = t.tab_daily;
   $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 24} 位学者` : `${SCHOLARS.length || 24} Scholars`;
   $("tab-journals").textContent = lang === "zh" ? `${JOURNALS.length || 39} 本期刊` : `${JOURNALS.length || 39} Journals`;
-  if ($("tab-zh")) $("tab-zh").textContent = lang === "zh" ? "15 本中文期刊" : "15 Chinese Journals";
+  if ($("tab-zh")) $("tab-zh").textContent = lang === "zh" ? "20 本中文期刊" : "20 Chinese Journals";
   $("cd-q").placeholder = t.cd_q_ph;
   $("cd-lang").options[0].text = t.cd_lang;
   $("cd-sort").options[0].text = t.cd_sort_new;

@@ -182,6 +182,61 @@
       "toc_urls": [
         "https://ciejournal.ajcass.com/"
       ]
+    },
+    {
+      "code": "JSE",
+      "cnki_code": "XTGC",
+      "name": "系统工程学报",
+      "issn": "1000-5781",
+      "tier": 1,
+      "openalex_id": "",
+      "homepage": "http://jse.tju.edu.cn/",
+      "live_mode": "cnki_rss_only",
+      "toc_urls": []
+    },
+    {
+      "code": "SIF_STAT",
+      "cnki_code": "TJLT",
+      "name": "统计与信息论坛",
+      "issn": "1007-3116",
+      "tier": 1,
+      "openalex_id": "S4306530859",
+      "homepage": "https://tjyxxlt.xaufe.edu.cn/",
+      "live_mode": "cnki_rss_only",
+      "toc_urls": []
+    },
+    {
+      "code": "JIEM",
+      "cnki_code": "GLGU",
+      "name": "管理工程学报",
+      "issn": "1004-6062",
+      "tier": 1,
+      "openalex_id": "",
+      "homepage": "https://www.glgcxb.com/",
+      "live_mode": "cnki_rss_only",
+      "toc_urls": []
+    },
+    {
+      "code": "ORMS",
+      "cnki_code": "YCGL",
+      "name": "运筹与管理",
+      "issn": "1007-3221",
+      "tier": 1,
+      "openalex_id": "S2765047847",
+      "homepage": "http://www.jorms.net/",
+      "live_mode": "cnki_rss_only",
+      "toc_urls": []
+    },
+    {
+      "code": "INS",
+      "cnki_code": "BXYJ",
+      "name": "保险研究",
+      "issn": "1004-3306",
+      "tier": 2,
+      "openalex_id": "",
+      "homepage": "http://bxyj.iic.org.cn/",
+      "live_mode": "cnki_rss_only",
+      "toc_urls": []
     }
   ]
 }
