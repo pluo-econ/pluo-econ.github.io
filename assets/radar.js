@@ -503,7 +503,7 @@ $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtere
 
 const loaders = [
   fetch("./data/profile.json?v=2").then(r => r.json()),
-  fetch("./data/radar.json?v=5").then(r => r.json()),
+  fetch("./data/radar.json?v=6").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => [])
 ];
 if (WATCHLIST_MODE) {
