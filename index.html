@@ -11,13 +11,22 @@
       if (sp.get("stay") === "1") return;
       var tz = "";
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-      if (/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)$/i.test(tz)) {
-        if (!sp.has("watchlist") && localStorage.getItem("pluo_watchlist_unlocked") === "1") {
-          sp.set("watchlist", "1");
-        }
-        var qs = sp.toString();
-        location.replace("https://pluo-econ-github-io.netlify.app" + location.pathname + (qs ? "?" + qs : "") + location.hash);
-      }
+      if (!/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)$/i.test(tz)) return;
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 1500) : null;
+      fetch("https://pluo-econ-github-io.netlify.app/geo", ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (timer) clearTimeout(timer);
+          if (d && d.country === "CN") {
+            if (!sp.has("watchlist") && localStorage.getItem("pluo_watchlist_unlocked") === "1") {
+              sp.set("watchlist", "1");
+            }
+            var qs = sp.toString();
+            location.replace("https://pluo-econ-github-io.netlify.app" + location.pathname + (qs ? "?" + qs : "") + location.hash);
+          }
+        })
+        .catch(function () {});
     })();
   </script>
   <meta name="description" content="Pan Luo's Research Hub — Volatility, Correlation Matrices, Score-Driven Models & Tail Risk.">

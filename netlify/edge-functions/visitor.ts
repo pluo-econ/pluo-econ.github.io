@@ -87,6 +87,10 @@ export default async (request: Request, context: Context) => {
   }
 
   const url = new URL(request.url);
+  if (url.pathname === "/geo") {
+    const country = context.geo?.country?.code || "XX";
+    return new Response(JSON.stringify({ country }), { status: 200, headers });
+  }
   const today = new Date().toISOString().slice(0, 10);
   const store = getStore("visitor-log");
 

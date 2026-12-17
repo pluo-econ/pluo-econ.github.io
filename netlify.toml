@@ -8,3 +8,7 @@
 [[edge_functions]]
   path = "/stats"
   function = "visitor"
+
+[[edge_functions]]
+  path = "/geo"
+  function = "visitor"
