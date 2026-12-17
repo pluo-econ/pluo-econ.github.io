@@ -77,9 +77,12 @@
 
     <!-- Tab 2: Data & Code -->
     <div class="tab-panel" id="panel-codedata">
-      <div class="controls">
-        <input id="cd-q" placeholder="Search repository, paper, model, language...">
-        <select id="cd-cat"><option value="">All Categories</option></select>
+      <div class="controls" style="justify-content:space-between">
+        <div class="visitor-switch" id="cd-switch">
+          <button type="button" class="v-tab active" data-cdcat="Paper Replication" id="cd-tab-rep">Paper Replications</button>
+          <button type="button" class="v-tab" data-cdcat="Model Package" id="cd-tab-pkg">Model Packages</button>
+        </div>
+        <input id="cd-q" placeholder="Search paper, model, package, language...">
         <select id="cd-lang"><option value="">All Languages</option></select>
         <select id="cd-sort">
           <option value="new">Newest Updated</option>
@@ -155,6 +158,6 @@
     <span id="footer-updated">Updated —</span>
   </footer>
 
-  <script src="./assets/radar.js?v=18"></script>
+  <script src="./assets/radar.js?v=19"></script>
 </body>
 </html>

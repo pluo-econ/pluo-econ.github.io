@@ -29,13 +29,14 @@ const UI = {
     tab_codedata: "Data & Code",
     tab_daily: "Daily Digests",
     tab_scholars: "24 Scholars",
-    cd_q_ph: "Search repository, paper, model, language...",
-    cd_cat: "All Categories",
+    cd_q_ph: "Search paper, model, package, language...",
+    cd_tab_rep: n => `Paper Replications (${n})`,
+    cd_tab_pkg: n => `Model Packages (${n})`,
     cd_lang: "All Languages",
     cd_sort_new: "Newest Updated",
     cd_sort_stars: "Most Stars",
-    cd_matched: n => `${n.toLocaleString()} public repositories & datasets`,
-    cd_open: "Code / Archive ↗",
+    cd_matched: n => `${n.toLocaleString()} items`,
+    cd_open: "Code / Data ↗",
     cd_paper: "Related Paper ↗",
     q_ph: "Search title, authors, DOI, GAS, ISD...",
     f_scholar: "All Scholars",
@@ -95,12 +96,13 @@ const UI = {
     tab_codedata: "代码与数据",
     tab_daily: "每日简报",
     tab_scholars: "24 位学者",
-    cd_q_ph: "搜索仓库、复现论文、模型、语言...",
-    cd_cat: "全部类型",
+    cd_q_ph: "搜索论文、模型、工具包、语言...",
+    cd_tab_rep: n => `论文复现 (${n})`,
+    cd_tab_pkg: n => `模型方法 (${n})`,
     cd_lang: "全部语言",
     cd_sort_new: "按最近更新",
     cd_sort_stars: "按 Star 最高",
-    cd_matched: n => `共匹配 ${n.toLocaleString()} 个公开代码与数据集`,
+    cd_matched: n => `共匹配 ${n.toLocaleString()} 项`,
     cd_open: "代码 / 数据入口 ↗",
     cd_paper: "对应论文 ↗",
     q_ph: "搜索标题、作者、DOI、GAS、ISD...",
@@ -158,6 +160,7 @@ let DATA = null;
 let SCHOLARS = [];
 let DAILY_INDEX = [];
 let CODE_DATA = null;
+let codeCategory = "Paper Replication";
 let VISITOR_DATA = null;
 let visitorRange = "all_time";
 let visitorExpanded = false;
@@ -316,10 +319,16 @@ function applyLang() {
   $("tab-daily").textContent = t.tab_daily;
   $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 24} 位学者` : `${SCHOLARS.length || 24} Scholars`;
   $("cd-q").placeholder = t.cd_q_ph;
-  $("cd-cat").options[0].text = t.cd_cat;
   $("cd-lang").options[0].text = t.cd_lang;
   $("cd-sort").options[0].text = t.cd_sort_new;
   $("cd-sort").options[1].text = t.cd_sort_stars;
+  if (CODE_DATA) {
+    const rows = CODE_DATA.rows || [];
+    const repN = rows.filter(r => r.category === "Paper Replication").length;
+    const pkgN = rows.filter(r => r.category === "Model Package").length;
+    $("cd-tab-rep").textContent = t.cd_tab_rep(repN);
+    $("cd-tab-pkg").textContent = t.cd_tab_pkg(pkgN);
+  }
   $("q").placeholder = t.q_ph;
   $("f-scholar").options[0].text = t.f_scholar;
   $("f-scholar").options[1].text = t.f_scholar_any;
@@ -533,27 +542,22 @@ function initVisitors() {
 function populateCodeFilters() {
   if (!CODE_DATA) return;
   const rows = CODE_DATA.rows || [];
-  const fill = (id, vals) => {
-    const sel = $(id);
-    while (sel.options.length > 1) sel.remove(1);
-    for (const v of [...new Set(vals.filter(Boolean))].sort()) sel.add(new Option(v, v));
-  };
-  fill("cd-cat", rows.map(r => r.category));
-  fill("cd-lang", rows.map(r => r.lang));
+  const sel = $("cd-lang");
+  while (sel.options.length > 1) sel.remove(1);
+  for (const v of [...new Set(rows.map(r => r.lang).filter(Boolean))].sort()) sel.add(new Option(v, v));
 }
 
 function renderCodeData() {
   if (!CODE_DATA) return;
   const t = UI[lang];
   const q = ($("cd-q").value || "").trim().toLowerCase();
-  const cat = $("cd-cat").value;
   const lg = $("cd-lang").value;
   const sort = $("cd-sort").value;
 
   const list = (CODE_DATA.rows || []).filter(r =>
-    (!cat || r.category === cat) &&
+    r.category === codeCategory &&
     (!lg || r.lang === lg) &&
-    (!q || [r.title, r.desc, r.author, r.lang, r.category, (r.topics || []).join(" ")].join(" ").toLowerCase().includes(q))
+    (!q || [r.title, r.desc, r.author, r.lang, r.source, (r.topics || []).join(" ")].join(" ").toLowerCase().includes(q))
   );
 
   list.sort((a, b) => {
@@ -567,8 +571,7 @@ function renderCodeData() {
     <article class="lit-card">
       <a class="lit-title" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
       <div class="lit-meta">
-        <strong>${esc(r.category)}</strong>
-        ${r.lang ? ` · ${esc(r.lang)}` : ""}
+        ${r.lang ? `<strong>${esc(r.lang)}</strong>` : ""}
         ${r.stars != null ? ` · ★ ${r.stars.toLocaleString()}` : ""}
         ${r.updated ? ` · ${esc(r.updated)}` : ""}
         ${r.source ? ` · ${esc(r.source)}` : ""}
@@ -586,7 +589,15 @@ function renderCodeData() {
   `).join("");
 }
 
-for (const id of ["cd-q", "cd-cat", "cd-lang", "cd-sort"]) {
+document.querySelectorAll("#cd-switch .v-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    codeCategory = btn.dataset.cdcat;
+    document.querySelectorAll("#cd-switch .v-tab").forEach(b => b.classList.toggle("active", b === btn));
+    renderCodeData();
+  });
+});
+
+for (const id of ["cd-q", "cd-lang", "cd-sort"]) {
   $(id)?.addEventListener(id === "cd-q" ? "input" : "change", () => renderCodeData());
 }
 
@@ -702,7 +713,7 @@ const loaders = [
   fetch("./data/profile.json?v=3").then(r => r.json()),
   fetch("./data/radar.json?v=6").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => []),
-  fetch("./data/code_data.json?v=1").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
+  fetch("./data/code_data.json?v=2").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];
 if (WATCHLIST_MODE) {
   loaders.push(fetch("./config/scholars.json").then(r => r.json()).catch(() => ({ scholars: [] })));

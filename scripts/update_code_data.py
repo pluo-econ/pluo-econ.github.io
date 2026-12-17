@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
 """
 Daily (13:00 CST) harvester for the Data & Code section of pluo-econ.github.io.
-Collects high-signal public replication packages, econometric toolboxes, and datasets
-relevant to GARCH/MGARCH, correlation/block-correlation matrices, GAS/ISD models,
-heavy tails/VaR/ES, and risk networks/tail connectedness from:
-  1. Curated core scholar GitHub accounts (Hansen, Sheppard, Tong, Archakov, etc.)
-  2. GitHub Search API (strictly filtered for econometrics/volatility/risk code)
-  3. gasmodel.com/code.htm (official GAS code index)
-  4. Replication packages & datasets in data/radar.json (ZBW, Zenodo, Figshare, JAE)
-Writes deduplicated output to data/code_data.json.
+Collects and cleanly separates public econometric code/data into TWO categories:
+  1. "Paper Replication" — replication code & datasets tied to specific papers
+  2. "Model Package"     — reusable econometric toolboxes & model libraries
 """
 
 from html.parser import HTMLParser
@@ -27,7 +22,6 @@ DATA_DIR  = ROOT / "data"
 OUT_FILE  = DATA_DIR / "code_data.json"
 TODAY_CST = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).strftime("%Y-%m-%d")
 
-# Curated core econometricians / research GitHub accounts to always track
 CORE_GH_USERS = [
     "reinhardhansen",
     "bashtage",
@@ -37,13 +31,12 @@ CORE_GH_USERS = [
     "martemova",
 ]
 
-# High-signal GitHub search queries (econometrics/volatility/matrix/risk)
 GH_QUERIES = [
     '("score-driven" OR "GAS model" OR "generalized autoregressive score") (volatility OR correlation OR econometrics OR GARCH)',
-    '("MGARCH" OR "DCC-GARCH" OR "BEKK" OR "Realized GARCH" OR "Cluster GARCH") (econometrics OR volatility OR MATLAB OR Python OR R)',
+    '("MGARCH" OR "DCC-GARCH" OR "BEKK" OR "Realized GARCH" OR "Cluster GARCH" OR "rugarch" OR "rmgarch") (econometrics OR volatility OR MATLAB OR Python OR R)',
     '("correlation matrix" OR "covariance matrix") ("log-correlation" OR "block correlation" OR "factor correlation" OR "realized covariance" OR "Wishart")',
     '("Value-at-Risk" OR "Expected Shortfall" OR "CoVaR" OR "tail risk") (backtest OR forecasting OR GARCH OR replication)',
-    '("tail connectedness" OR "quantile connectedness" OR "Diebold-Yilmaz" OR "volatility spillover") (R OR Python OR MATLAB OR replication)',
+    '("tail connectedness" OR "quantile connectedness" OR "Diebold-Yilmaz" OR "volatility spillover" OR "ConnectednessApproach") (R OR Python OR MATLAB OR replication)',
     '("replication" OR "replication package") (GARCH OR "score-driven" OR "realized volatility" OR "expected shortfall" OR "correlation matrix")',
 ]
 
@@ -51,21 +44,28 @@ RELEVANT_RE = re.compile(
     r"garch|mgarch|arch\b|volatilit|score[\s-]*driven|\bgas\b|\bdcs\b|\bisd\b|"
     r"correlation|covariance|copula|wishart|matrix|value[\s-]*at[\s-]*risk|"
     r"expected\s+shortfall|covar|tail\s+risk|connectedness|spillover|"
-    r"econometric|time[\s-]*series|heavy[\s-]*tail|realized|realised|factor|filter|kalman|ssm",
+    r"econometric|time[\s-]*series|heavy[\s-]*tail|realized|realised|factor|filter|lkj|mgf|tweedie|oasis",
     re.I,
 )
 NOISE_RE = re.compile(
     r"trading[\s-]*bot|binance[\s-]*bot|arbitrage[\s-]*bot|homework|assignment|"
     r"leetcode|interview|tutorial[\s-]*only|awesome-list|coursework|my[\s-]*first|"
-    r"gas[\s-]*station|natural[\s-]*gas[\s-]*pipeline|ethereum[\s-]*gas|gas[\s-]*fee",
+    r"gas[\s-]*station|natural[\s-]*gas[\s-]*pipeline|ethereum[\s-]*gas|gas[\s-]*fee|"
+    r"-wheels$|personal\s+site|website\s+of\s+the\s+research\s+grant|sphinx-material|"
+    r"python-introduction|youtube\s+excel|co-creation|mingei|groundwater|virusvariants|"
+    r"randomgen|voigtinference|multinetmetrics|map-of-melees|mnemet|marseille2022|linearmodels$",
+    re.I,
+)
+SKIP_LANGS = {"CSS", "HTML", "Shell", "JavaScript", "TypeScript", "Makefile"}
+
+PACKAGE_RE = re.compile(
+    r"\b(?:package|toolbox|library)\b|bashtage/arch|mfe-toolbox|rugarch|rmgarch|"
+    r"betategarch|lgarch|gasmodel|scoredrivenmodels|connectednessapproach|evim|mitisem",
     re.I,
 )
 REPLICATION_RE = re.compile(
-    r"replicat|paper|journal|jeconom|jbes|jae|jfec|econometrica|restat|jasa|manuscript|code\s+for|supplement",
-    re.I,
-)
-DATASET_RE = re.compile(
-    r"dataset|data\s+archive|data\s+set|replication\s+data|benchmark\s+data|zenodo|figshare|dataverse|zbw",
+    r"replicat|code\s+(?:for|corresponding\s+to)|data\s+archive|journal\s+data\s+archive|"
+    r"zenodo|figshare|dataverse|zbw|supplement|\(20\d\d\)|\(19\d\d\)|for\s+['\"“]",
     re.I,
 )
 
@@ -94,27 +94,35 @@ def fetch_json(url: str, headers: dict | None = None, timeout: int = 30) -> dict
     return None
 
 
-def classify_category(text: str, is_dataset_src: bool = False) -> str:
-    if is_dataset_src or DATASET_RE.search(text):
-        return "Dataset"
-    if REPLICATION_RE.search(text):
-        return "Replication"
-    return "Package"
+def classify_two_way(title: str, desc: str, source: str = "") -> str:
+    blob = f"{title} {desc} {source}"
+    # Explicit replication packages / paper-specific code always go to Paper Replication
+    if REPLICATION_RE.search(blob) and not re.search(r"\b(?:r|python|julia|matlab)\s+package\b|toolbox", title, re.I):
+        return "Paper Replication"
+    if PACKAGE_RE.search(blob):
+        return "Model Package"
+    if re.search(r"for\s+hansen|for\s+.*\(\d{4}\)|paper|manuscript", blob, re.I):
+        return "Paper Replication"
+    return "Model Package"
 
 
 def detect_topics(text: str) -> list[str]:
     t = []
-    if re.search(r"score[\s-]*driven|generalized\s+autoregressive\s+score|\bgas\b|\bisd\b|implicit\s+score", text, re.I):
+    if re.search(r"score[\s-]*driven|generalized\s+autoregressive\s+score|\bgas\b|\bisd\b|implicit\s+score|gasmodel|betategarch", text, re.I):
         t.append("GAS / Score-Driven")
     if re.search(r"garch|mgarch|volatilit|bekk|dcc|realized|realised|arch\b", text, re.I):
         t.append("Volatility / GARCH")
-    if re.search(r"correlation|covariance|copula|wishart|block\s+matrix|matrix", text, re.I):
+    if re.search(r"correlation|covariance|copula|wishart|block\s+matrix|matrix|gft|lkj", text, re.I):
         t.append("Correlation / Covariance")
-    if re.search(r"value[\s-]*at[\s-]*risk|expected\s+shortfall|covar|tail\s+risk|heavy[\s-]*tail", text, re.I):
+    if re.search(r"value[\s-]*at[\s-]*risk|expected\s+shortfall|covar|tail\s+risk|heavy[\s-]*tail|extreme\s+value|evim", text, re.I):
         t.append("VaR / ES / Tail Risk")
     if re.search(r"connectedness|spillover|risk\s+network|diebold", text, re.I):
         t.append("Risk Networks")
     return t or ["Financial Econometrics"]
+
+
+def norm_title(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
 def harvest_github() -> list[dict]:
@@ -126,24 +134,23 @@ def harvest_github() -> list[dict]:
         url  = repo.get("html_url", "")
         name = repo.get("full_name") or repo.get("name") or ""
         desc = (repo.get("description") or "").strip()
+        lang = repo.get("language") or "Other"
         topics_raw = repo.get("topics") or []
         blob = f"{name} {desc} {' '.join(topics_raw)}"
 
-        if NOISE_RE.search(blob):
+        if NOISE_RE.search(blob) or lang in SKIP_LANGS:
+            return
+        if name.lower().endswith(".github.io") or name.lower().endswith("/web"):
             return
         if not from_core_user:
-            if (repo.get("stargazers_count") or 0) < 3:
+            if (repo.get("stargazers_count") or 0) < 5:
                 return
             if not RELEVANT_RE.search(blob):
                 return
         else:
-            # Skip personal website repos like *.github.io
-            if name.lower().endswith(".github.io") or name.lower().endswith("/web"):
-                return
-            if not RELEVANT_RE.search(blob) and not desc:
+            if not RELEVANT_RE.search(blob):
                 return
 
-        lang = repo.get("language") or "Other"
         pushed = (repo.get("pushed_at") or repo.get("updated_at") or "")[:10]
         items_by_url[url.lower()] = {
             "id": f"gh:{name.lower()}",
@@ -152,7 +159,7 @@ def harvest_github() -> list[dict]:
             "url": url,
             "paper_url": repo.get("homepage") or "",
             "author": (repo.get("owner") or {}).get("login") or "",
-            "category": classify_category(blob),
+            "category": classify_two_way(name, desc, "GitHub"),
             "lang": lang,
             "stars": repo.get("stargazers_count") or 0,
             "updated": pushed,
@@ -160,7 +167,6 @@ def harvest_github() -> list[dict]:
             "source": "GitHub",
         }
 
-    # 1. Core scholar GitHub accounts
     for user in CORE_GH_USERS:
         data = fetch_json(
             f"https://api.github.com/users/{user}/repos?per_page=50&sort=updated",
@@ -169,9 +175,8 @@ def harvest_github() -> list[dict]:
         if isinstance(data, list):
             for repo in data:
                 ingest_repo(repo, from_core_user=True)
-        time.sleep(0.4)
+        time.sleep(0.35)
 
-    # 2. High-signal GitHub search queries
     for q in GH_QUERIES:
         url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
             {"q": q, "sort": "stars", "order": "desc", "per_page": 20}
@@ -180,7 +185,7 @@ def harvest_github() -> list[dict]:
         if isinstance(data, dict):
             for repo in data.get("items", []):
                 ingest_repo(repo, from_core_user=False)
-        time.sleep(0.8)
+        time.sleep(0.75)
 
     return list(items_by_url.values())
 
@@ -225,7 +230,7 @@ def harvest_gasmodel_code() -> list[dict]:
         parser.feed(raw)
         for idx, it in enumerate(parser.items):
             txt = re.sub(r"\s+", " ", html.unescape(it["text"])).strip()
-            if len(txt) < 15 or not it["links"]:
+            if len(txt) < 15 or not it["links"] or NOISE_RE.search(txt):
                 continue
             href = it["links"][0]["url"]
             if href and not href.startswith("http"):
@@ -239,15 +244,18 @@ def harvest_gasmodel_code() -> list[dict]:
                 lang = "Julia"
             elif re.search(r"\bR\b|CRAN", txt):
                 lang = "R"
-            title = it["links"][0]["text"].strip() or txt[:75]
+            clean_txt = re.sub(r"^(?:Computer\s+code|R\s+code|Ox\s+code)\s+(?:corresponding\s+to|for\s+(?:simulation|examples)\s+in|for)\s+", "", txt, flags=re.I).strip()
+            title = it["links"][0]["text"].strip()
+            title = re.sub(r"^(?:Computer\s+code|R\s+code)\s+(?:corresponding\s+to|for\s+(?:simulation|examples)\s+in|for)\s+", "", title, flags=re.I).strip() or clean_txt[:85]
+            cat = "Model Package" if re.search(r"\b(?:package|toolbox|program)\b", txt, re.I) and not re.search(r"\(\d{4}\)", txt) else "Paper Replication"
             out.append({
                 "id": f"gascode:{idx}:{href}",
                 "title": title,
-                "desc": txt[:280],
+                "desc": clean_txt[:260],
                 "url": href,
                 "paper_url": "https://www.gasmodel.com/code.htm",
                 "author": "GAS Model Archive",
-                "category": "Package" if re.search(r"package|toolbox|library", txt, re.I) else "Replication",
+                "category": cat,
                 "lang": lang,
                 "stars": None,
                 "updated": "",
@@ -260,29 +268,30 @@ def harvest_gasmodel_code() -> list[dict]:
 
 
 def harvest_radar_replications() -> list[dict]:
-    """Extracts replication packages & data archives already discovered in data/radar.json."""
     radar_file = DATA_DIR / "radar.json"
     if not radar_file.exists():
         return []
     rows = json.loads(radar_file.read_text(encoding="utf-8")).get("rows", [])
     out = []
-    seen = set()
     for r in rows:
         t = r.get("t") or ""
         j = r.get("j") or ""
         blob = f"{t} {j}"
-        if not re.search(r"replication\s+(?:code|data|package)|data\s+archive|journal\s+data\s+archive|zenodo|figshare|software\s+package|r\s+package|matlab\s+toolbox", blob, re.I):
+        if NOISE_RE.search(blob):
+            continue
+        if not re.search(r"replication\s+(?:code|data|package)|data\s+archive|journal\s+data\s+archive|zenodo|figshare|dataverse|software\s+package|r\s+package|matlab\s+toolbox", blob, re.I):
+            continue
+        if not RELEVANT_RE.search(blob + " " + (r.get("ab") or "")):
             continue
         u = r.get("u") or r.get("oa") or ""
-        if not u or u.lower() in seen:
+        if not u:
             continue
-        seen.add(u.lower())
-        lang = "Other"
+        lang = "Multi / Data"
         if re.search(r"\bmatlab\b", blob, re.I):
             lang = "MATLAB"
         elif re.search(r"\bpython\b", blob, re.I):
             lang = "Python"
-        elif re.search(r"\bR\b|cran|creditr|rugarch", blob, re.I):
+        elif re.search(r"\bR\b|cran|creditr|rugarch|mitisem", blob, re.I):
             lang = "R"
         out.append({
             "id": f"rep:{r.get('doi') or u}",
@@ -291,7 +300,7 @@ def harvest_radar_replications() -> list[dict]:
             "url": r.get("oa") or u,
             "paper_url": u,
             "author": (r.get("a") or "").split(";")[0].strip(),
-            "category": classify_category(blob, is_dataset_src=bool(re.search(r"data\s+archive|dataset|replication\s+data", blob, re.I))),
+            "category": classify_two_way(t, j, j),
             "lang": lang,
             "stars": None,
             "updated": r.get("d") or r.get("y") or "",
@@ -302,32 +311,37 @@ def harvest_radar_replications() -> list[dict]:
 
 
 def main() -> None:
-    gh_items   = harvest_github()
-    gas_items  = harvest_gasmodel_code()
-    rep_items  = harvest_radar_replications()
+    gh_items  = harvest_github()
+    rep_items = harvest_radar_replications()
+    gas_items = harvest_gasmodel_code()
 
-    merged = {}
+    merged_url = {}
+    seen_titles = set()
     for item in gh_items + rep_items + gas_items:
-        key = (item.get("url") or item["id"]).strip().lower().rstrip("/")
-        if key not in merged:
-            merged[key] = item
+        ukey = (item.get("url") or item["id"]).strip().lower().rstrip("/")
+        tkey = norm_title(item.get("title", ""))
+        if ukey in merged_url or (len(tkey) > 16 and tkey in seen_titles):
+            continue
+        merged_url[ukey] = item
+        if len(tkey) > 16:
+            seen_titles.add(tkey)
 
     rows = sorted(
-        merged.values(),
+        merged_url.values(),
         key=lambda x: (x.get("updated") or "0000", x.get("stars") or 0),
         reverse=True,
     )
+    rep_cnt = sum(1 for r in rows if r["category"] == "Paper Replication")
+    pkg_cnt = sum(1 for r in rows if r["category"] == "Model Package")
     payload = {
         "updated_at": TODAY_CST,
         "count": len(rows),
+        "paper_replications": rep_cnt,
+        "model_packages": pkg_cnt,
         "rows": rows,
     }
     OUT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(
-        f"[{TODAY_CST}] Data & Code updated: total={len(rows)} "
-        f"(GitHub={len(gh_items)}, Replications={len(rep_items)}, GAS={len(gas_items)})",
-        flush=True,
-    )
+    print(f"[{TODAY_CST}] Data & Code clean build: total={len(rows)} (Paper Replications={rep_cnt}, Model Packages={pkg_cnt})", flush=True)
 
 
 if __name__ == "__main__":
