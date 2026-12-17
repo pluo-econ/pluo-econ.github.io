@@ -295,7 +295,7 @@ function renderHeader() {
   $("radar-title").textContent = title;
   const byline = $("author-byline");
   if (byline) {
-    const parts = [esc(name)];
+    const parts = [];
     if (aff) parts.push(esc(aff));
     if (PROFILE.email) parts.push(`<a href="mailto:${esc(PROFILE.email)}" style="color:var(--muted);border-bottom:1px dotted #b8c4cf">${esc(PROFILE.email)}</a>`);
     byline.innerHTML = parts.join(" &middot; ");
