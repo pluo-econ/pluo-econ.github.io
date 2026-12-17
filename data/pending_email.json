@@ -1,1 +1,63 @@
-[]
+[
+  {
+    "t": "Limiting spectral distribution of moderately large Kendall’s correlation matrix and its application",
+    "a": "Raunak Shevade; Monika Bhattacharjee",
+    "j": "Journal of Multivariate Analysis",
+    "jc": "JMVA",
+    "d": "2027-01",
+    "y": "2027",
+    "doi": "10.1016/j.jmva.2026.105694",
+    "u": "https://doi.org/10.1016/j.jmva.2026.105694",
+    "oa": "https://arxiv.org/pdf/2603.08353",
+    "c": 1,
+    "p": "A 核心方法候选",
+    "tp": [
+      "相关矩阵 / 依赖"
+    ],
+    "kw": [
+      "limiting spectral distribution",
+      "distributional heterogeneity",
+      "empirical spectral distribution",
+      "dependency discovery",
+      "high-dimensional data"
+    ],
+    "sc": "期刊题录",
+    "fs": [],
+    "ab": "",
+    "ev": "标题",
+    "rec": false,
+    "rn": "",
+    "gi": false
+  },
+  {
+    "t": "Rare earth markets and the energy transition: Multifractal cross-correlations with macro-financial factors before and after COVID-19",
+    "a": "Lucas Pordeus; Werner Kristjanpoller; Benjamin Miranda Tabak",
+    "j": "Energy Economics",
+    "jc": "EE",
+    "d": "2027-01",
+    "y": "2027",
+    "doi": "10.1016/j.eneco.2026.109698",
+    "u": "https://doi.org/10.1016/j.eneco.2026.109698",
+    "oa": "https://www.sciencedirect.com/science/article/pii/S0140988326005785/pdf",
+    "c": 0,
+    "p": "A 核心方法候选",
+    "tp": [
+      "相关矩阵 / 依赖",
+      "波动率 / GARCH"
+    ],
+    "kw": [
+      "rare earth elements",
+      "market volatility",
+      "energy commodities",
+      "exchange rates",
+      "critical minerals"
+    ],
+    "sc": "期刊题录",
+    "fs": [],
+    "ab": "The energy transition has increased the strategic importance of rare earth elements (REEs) as critical inputs for clean technologies, yet their interactions with broader financial markets remain insufficiently understood. This study examines the dependence structure between a global rare-earth-related equity index and key macro-financial variables, including precious metals, energy commodities, global equity markets, exchange rates, market volatility, and economic policy uncertainty, over the period June 2009–November 2025. The analysis is conducted separately for the full sample and for the periods before and after the COVID-19 pandemic, with results compared against a global base metals benchmark. The findings reveal persistent multifractal cross-correlations between rare-earth-related equities and most macro-financial variables, with statistically significant lagged cross-correlations",
+    "ev": "标题＋摘要",
+    "rec": false,
+    "rn": "",
+    "gi": false
+  }
+]

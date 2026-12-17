@@ -1,0 +1,141 @@
+TY  - JOUR
+TI  - Functional linear expected shortfall regression model
+JO  - Journal of Multivariate Analysis
+PY  - 2027
+DO  - 10.1016/j.jmva.2026.105723
+UR  - https://doi.org/10.1016/j.jmva.2026.105723
+AU  - Wenhui Xuan
+AU  - Ping Yu
+AU  - Yafei Wang
+AU  - Jianhong Shi
+KW  - functional linear regression
+KW  - convergence rate
+KW  - mean squared prediction error
+KW  - conditional value at risk
+KW  - S&P 500
+ER  - 
+
+TY  - JOUR
+TI  - GARCH copulas, v-transforms and D-vines for stochastic volatility
+JO  - Journal of Multivariate Analysis
+PY  - 2027
+DO  - 10.1016/j.jmva.2026.105695
+UR  - https://doi.org/10.1016/j.jmva.2026.105695
+L1  - https://arxiv.org/pdf/2408.07025
+AU  - Alexandra Dias
+AU  - Jialing Han
+AU  - Alexander J. McNeil
+KW  - D-vine
+KW  - GARCH models
+KW  - stochastic volatility
+KW  - copulas
+KW  - leverage effect
+ER  - 
+
+TY  - JOUR
+TI  - An iterated I-projection procedure for solving the generalized minimum information checkerboard copula problem
+JO  - Journal of Multivariate Analysis
+PY  - 2027
+DO  - 10.1016/j.jmva.2026.105692
+UR  - https://doi.org/10.1016/j.jmva.2026.105692
+L1  - https://arxiv.org/pdf/2509.02829
+AU  - Ivan Kojadinovic
+AU  - Tommaso Martini
+KW  - I-projection
+KW  - copula estimation
+KW  - convergence guarantees
+KW  - multivariate dependence
+KW  - maximum entropy
+ER  - 
+
+TY  - JOUR
+TI  - Limiting spectral distribution of moderately large Kendall’s correlation matrix and its application
+JO  - Journal of Multivariate Analysis
+PY  - 2027
+DO  - 10.1016/j.jmva.2026.105694
+UR  - https://doi.org/10.1016/j.jmva.2026.105694
+L1  - https://arxiv.org/pdf/2603.08353
+AU  - Raunak Shevade
+AU  - Monika Bhattacharjee
+KW  - limiting spectral distribution
+KW  - distributional heterogeneity
+KW  - empirical spectral distribution
+KW  - dependency discovery
+KW  - high-dimensional data
+ER  - 
+
+TY  - JOUR
+TI  - Information content of the bid-ask implied volatility spread in RMB FX options: macroeconomic forecasting and asset pricing evidence
+JO  - Journal of International Money and Finance
+PY  - 2027
+DO  - 10.1016/j.jimonfin.2026.103688
+UR  - https://doi.org/10.1016/j.jimonfin.2026.103688
+L1  - https://doi.org/10.2139/ssrn.7632178
+AU  - Zhiwei Xu
+AU  - Jiaqi Li
+AU  - Teng Zhang
+KW  - RMB depreciation
+KW  - stock return predictability
+KW  - macroeconomic forecasting
+KW  - USD/CNY exchange rate
+KW  - hedging
+ER  - 
+
+TY  - JOUR
+TI  - Cyclicality of international reserves, exchange-rate flexibility, and output volatility
+JO  - Journal of International Money and Finance
+PY  - 2027
+DO  - 10.1016/j.jimonfin.2026.103712
+UR  - https://doi.org/10.1016/j.jimonfin.2026.103712
+AU  - Eiji Fujii
+AU  - Xingwang Qian
+KW  - macroeconomic stability
+KW  - Asian financial crisis
+KW  - foreign exchange reserves
+KW  - output volatility
+KW  - exchange rate flexibility
+ER  - 
+
+TY  - JOUR
+TI  - Learning market volatility distributions: A distributional graph neural architecture for probabilistic price forecasting in the Australian National Electricity Market
+JO  - Energy Economics
+PY  - 2026
+DO  - 10.1016/j.eneco.2026.109766
+UR  - https://doi.org/10.1016/j.eneco.2026.109766
+AU  - Jayakrishna Puthi
+AU  - Belinda Schwerin
+AU  - Mohammad J. Sanjari
+AU  - Sascha Stegen
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Rare earth markets and the energy transition: Multifractal cross-correlations with macro-financial factors before and after COVID-19
+JO  - Energy Economics
+PY  - 2027
+DO  - 10.1016/j.eneco.2026.109698
+UR  - https://doi.org/10.1016/j.eneco.2026.109698
+L1  - https://www.sciencedirect.com/science/article/pii/S0140988326005785/pdf
+AB  - The energy transition has increased the strategic importance of rare earth elements (REEs) as critical inputs for clean technologies, yet their interactions with broader financial markets remain insufficiently understood. This study examines the dependence structure between a global rare-earth-related equity index and key macro-financial variables, including precious metals, energy commodities, global equity markets, exchange rates, market volatility, and economic policy uncertainty, over the period June 2009–November 2025. The analysis is conducted separately for the full sample and for the periods before and after the COVID-19 pandemic, with results compared against a global base metals benchmark. The findings reveal persistent multifractal cross-correlations between rare-earth-related equities and most macro-financial variables, with statistically significant lagged cross-correlations
+AU  - Lucas Pordeus
+AU  - Werner Kristjanpoller
+AU  - Benjamin Miranda Tabak
+KW  - rare earth elements
+KW  - market volatility
+KW  - energy commodities
+KW  - exchange rates
+KW  - critical minerals
+ER  - 
+
+TY  - JOUR
+TI  - Forecasting Realized Volatility from Option Prices: A Structural Approach
+JO  - Review of Finance
+PY  - 2026
+DO  - 10.1093/rof/rfag061
+UR  - https://doi.org/10.1093/rof/rfag061
+AB  - We incorporate structural risk preferences into option-implied volatility forecasts to predict S&P 500 realized volatility, demonstrating that constant relative risk preference models consistently outperform the risk-neutral benchmark (VIX). Despite a parsimonious single-parameter specification, these models exhibit predictive power comparable to, and occasionally stronger than, conventional time-series models. Furthermore, they pass the expectation hypothesis test at all but shorter horizons. Cumulant decompositions reveal that this robust performance stems from dynamically correcting the systematic upward bias in the risk-neutral variance and adjusting for the left-skewness, particularly during recessions. Moreover, the structurally implied variance risk premium instantaneously incorporates market shocks, including option-implied skewness. This mechanism naturally ensures a strictly po
+AU  - Kenichiro Shiraya
+AU  - Tomohisa Yamakami
+AU  - Akira Yamazaki
+KW  - 波动率 / GARCH
+ER  - 

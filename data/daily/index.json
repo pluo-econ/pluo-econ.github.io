@@ -1,5 +1,102 @@
 [
   {
+    "date": "2026-12-18",
+    "tier1_count": 2,
+    "tier2_count": 7,
+    "health": "检查完成：39/39 刊、24/24 学者、4/4 工作论文源",
+    "highlights": [
+      {
+        "title": "Limiting spectral distribution of moderately large Kendall’s correlation matrix and its application",
+        "authors": "Raunak Shevade; Monika Bhattacharjee",
+        "journal": "Journal of Multivariate Analysis",
+        "url": "https://doi.org/10.1016/j.jmva.2026.105694",
+        "doi": "10.1016/j.jmva.2026.105694",
+        "oa": "https://arxiv.org/pdf/2603.08353",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "title": "Rare earth markets and the energy transition: Multifractal cross-correlations with macro-financial factors before and after COVID-19",
+        "authors": "Lucas Pordeus; Werner Kristjanpoller; Benjamin Miranda Tabak",
+        "journal": "Energy Economics",
+        "url": "https://doi.org/10.1016/j.eneco.2026.109698",
+        "doi": "10.1016/j.eneco.2026.109698",
+        "oa": "https://www.sciencedirect.com/science/article/pii/S0140988326005785/pdf",
+        "topics": [
+          "相关矩阵 / 依赖",
+          "波动率 / GARCH"
+        ]
+      }
+    ],
+    "quick_scan": [
+      {
+        "jc": "JMVA",
+        "journal": "Journal of Multivariate Analysis",
+        "title": "Functional linear expected shortfall regression model",
+        "url": "https://doi.org/10.1016/j.jmva.2026.105723",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "JMVA",
+        "journal": "Journal of Multivariate Analysis",
+        "title": "GARCH copulas, v-transforms and D-vines for stochastic volatility",
+        "url": "https://doi.org/10.1016/j.jmva.2026.105695",
+        "topics": [
+          "波动率 / GARCH",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "JMVA",
+        "journal": "Journal of Multivariate Analysis",
+        "title": "An iterated I-projection procedure for solving the generalized minimum information checkerboard copula problem",
+        "url": "https://doi.org/10.1016/j.jmva.2026.105692",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "JIMF",
+        "journal": "Journal of International Money and Finance",
+        "title": "Information content of the bid-ask implied volatility spread in RMB FX options: macroeconomic forecasting and asset pricing evidence",
+        "url": "https://doi.org/10.1016/j.jimonfin.2026.103688",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "JIMF",
+        "journal": "Journal of International Money and Finance",
+        "title": "Cyclicality of international reserves, exchange-rate flexibility, and output volatility",
+        "url": "https://doi.org/10.1016/j.jimonfin.2026.103712",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "EE",
+        "journal": "Energy Economics",
+        "title": "Learning market volatility distributions: A distributional graph neural architecture for probabilistic price forecasting in the Australian National Electricity Market",
+        "url": "https://doi.org/10.1016/j.eneco.2026.109766",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "RF",
+        "journal": "Review of Finance",
+        "title": "Forecasting Realized Volatility from Option Prices: A Structural Approach",
+        "url": "https://doi.org/10.1093/rof/rfag061",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "tier1_count": 2,
     "tier2_count": 22,
