@@ -2,6 +2,7 @@
   "journals": [
     {
       "code": "JQTE",
+      "cnki_code": "SLJY",
       "name": "数量经济技术经济研究",
       "issn": "1000-3894",
       "tier": 1,
@@ -9,32 +10,34 @@
       "homepage": "https://www.jqte.net/sljjjsjjyj/ch/index.aspx",
       "live_mode": "jqte",
       "toc_urls": [
-        "https://www.jqte.net/sljjjsjjyj/ch/index.aspx",
-        "https://www.jqte.net/sljjjsjjyj/ch/reader/issue_list.aspx"
+        "https://www.jqte.net/sljjjsjjyj/ch/index.aspx"
       ]
     },
     {
       "code": "TJYJ",
+      "cnki_code": "TJYJ",
       "name": "统计研究",
       "issn": "1002-4565",
       "tier": 1,
       "openalex_id": "S4306556966",
       "homepage": "https://tjyj.cbpt.cnki.net/",
-      "live_mode": "openalex_only",
+      "live_mode": "cnki_rss_only",
       "toc_urls": []
     },
     {
       "code": "SETP",
+      "cnki_code": "XTLL",
       "name": "系统工程理论与实践",
       "issn": "1000-6788",
       "tier": 1,
       "openalex_id": "S4306556622",
       "homepage": "https://sysengi.cjoe.ac.cn/",
-      "live_mode": "openalex_only",
+      "live_mode": "cnki_rss_only",
       "toc_urls": []
     },
     {
       "code": "JMSC",
+      "cnki_code": "JCYJ",
       "name": "管理科学学报",
       "issn": "1007-9807",
       "tier": 1,
@@ -42,12 +45,12 @@
       "homepage": "https://jmsc.tju.edu.cn/",
       "live_mode": "jmsc",
       "toc_urls": [
-        "https://jmsc.tju.edu.cn/",
-        "https://jmsc.tju.edu.cn/jmsc/issue/browser"
+        "https://jmsc.tju.edu.cn/"
       ]
     },
     {
       "code": "CJMS",
+      "cnki_code": "ZGGK",
       "name": "中国管理科学",
       "issn": "1003-207X",
       "tier": 1,
@@ -60,16 +63,18 @@
     },
     {
       "code": "JASM",
+      "cnki_code": "SLTJ",
       "name": "数理统计与管理",
       "issn": "1002-1566",
       "tier": 1,
       "openalex_id": "S2764648832",
       "homepage": "https://sltj.cbpt.cnki.net/",
-      "live_mode": "openalex_only",
+      "live_mode": "cnki_rss_only",
       "toc_urls": []
     },
     {
       "code": "JRYJ",
+      "cnki_code": "JRYJ",
       "name": "金融研究",
       "issn": "1002-7246",
       "tier": 1,
@@ -81,17 +86,8 @@
       ]
     },
     {
-      "code": "QJF_CN",
-      "name": "金融学季刊",
-      "issn": "2096-1197",
-      "tier": 1,
-      "openalex_id": "",
-      "homepage": "https://jrxjk.cbpt.cnki.net/",
-      "live_mode": "openalex_only",
-      "toc_urls": []
-    },
-    {
       "code": "SIF",
+      "cnki_code": "GJJR",
       "name": "国际金融研究",
       "issn": "1006-1029",
       "tier": 2,
@@ -104,16 +100,18 @@
     },
     {
       "code": "SMH",
+      "cnki_code": "ZQDB",
       "name": "证券市场导报",
       "issn": "1005-1589",
       "tier": 2,
       "openalex_id": "S4306558369",
       "homepage": "https://zqdb.cbpt.cnki.net/",
-      "live_mode": "openalex_only",
+      "live_mode": "cnki_rss_only",
       "toc_urls": []
     },
     {
       "code": "CJYJ",
+      "cnki_code": "CJYJ",
       "name": "财经研究",
       "issn": "1001-9952",
       "tier": 2,
@@ -126,26 +124,29 @@
     },
     {
       "code": "ERJ",
+      "cnki_code": "JJYJ",
       "name": "经济研究",
       "issn": "0577-9154",
       "tier": 1,
       "openalex_id": "S4306556924",
       "homepage": "https://erj.ajcass.com/",
-      "live_mode": "openalex_only",
+      "live_mode": "cnki_rss_only",
       "toc_urls": []
     },
     {
       "code": "CEQ",
+      "cnki_code": "JJXU",
       "name": "经济学（季刊）",
       "issn": "2095-1086",
       "tier": 1,
       "openalex_id": "S2765029228",
       "homepage": "https://ccer.pku.edu.cn/",
-      "live_mode": "openalex_only",
+      "live_mode": "cnki_rss_only",
       "toc_urls": []
     },
     {
       "code": "MW",
+      "cnki_code": "GLSJ",
       "name": "管理世界",
       "issn": "1002-5502",
       "tier": 1,
@@ -158,6 +159,7 @@
     },
     {
       "code": "JWE",
+      "cnki_code": "SJJJ",
       "name": "世界经济",
       "issn": "1002-9621",
       "tier": 1,
@@ -170,6 +172,7 @@
     },
     {
       "code": "CIE",
+      "cnki_code": "GGYY",
       "name": "中国工业经济",
       "issn": "1006-480X",
       "tier": 1,

@@ -18,6 +18,8 @@ import ssl
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,8 +132,12 @@ def recon_abstract(inv: dict | None) -> str:
     return clean_text(" ".join(pos[i] for i in sorted(pos)))
 
 
+def has_chinese(s: str) -> bool:
+    return bool(re.search(r"[\u4e00-\u9fff]", s or ""))
+
+
 def classify_paper(title: str, abstract: str = "") -> tuple[list[str], str]:
-    if not title or len(title) < 5:
+    if not title or len(title) < 5 or not has_chinese(title):
         return [], ""
     if NOISE_EXCLUDE.search(title) and not STRONG_METHOD.search(title):
         return [], ""
@@ -152,9 +158,63 @@ def classify_paper(title: str, abstract: str = "") -> tuple[list[str], str]:
     return tags, prio
 
 
+def harvest_cnki_rss(journal: dict) -> list[dict]:
+    """Fetch latest Chinese articles from CNKI's official native RSS feed."""
+    cc = journal.get("cnki_code")
+    if not cc:
+        return []
+    url = f"https://rss.cnki.net/kns/rss.aspx?Journal={cc}&Virtual=kns"
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"},
+        )
+        with urllib.request.urlopen(req, timeout=12, context=SSL_CTX) as r:
+            xml_bytes = r.read()
+        root = ET.fromstring(xml_bytes)
+    except Exception:
+        return []
+
+    out: list[dict] = []
+    for it in root.findall(".//item"):
+        ti = clean_text(it.findtext("title", ""))
+        ab = clean_text(it.findtext("description", ""))
+        tags, prio = classify_paper(ti, ab)
+        if not tags:
+            continue
+        au_raw = clean_text(it.findtext("author", ""))
+        authors = "; ".join(x.strip() for x in re.split(r"[;；,，]", au_raw) if x.strip())
+        link = (it.findtext("link", "") or "").strip()
+        pdate_raw = (it.findtext("pubDate", "") or "").strip()
+        pub_date = str(dt.date.today())
+        if pdate_raw:
+            try:
+                pub_date = parsedate_to_datetime(pdate_raw).strftime("%Y-%m-%d")
+            except Exception:
+                pass
+        out.append({
+            "t": ti,
+            "a": authors,
+            "j": journal["name"],
+            "jc": journal["code"],
+            "d": pub_date,
+            "y": pub_date[:4],
+            "doi": "",
+            "u": link,
+            "oa": "",
+            "c": None,
+            "p": prio,
+            "tp": tags,
+            "kw": [],
+            "ab": ab[:900],
+            "src": "CNKI RSS",
+        })
+    return out
+
+
 def extract_live_links(journal: dict) -> list[dict]:
-    mode = journal.get("live_mode", "openalex_only")
-    if mode == "openalex_only":
+    mode = journal.get("live_mode", "cnki_rss_only")
+    if mode in ("openalex_only", "cnki_rss_only"):
         return []
 
     found: list[dict] = []
@@ -388,12 +448,15 @@ def main() -> None:
 
     by_key: dict[str, dict] = {}
     for r in existing.get("rows", []):
+        if not has_chinese(r.get("t", "")):
+            continue
         k = (r.get("doi") or r.get("t") or "").strip().lower()
         if k:
             by_key[k] = r
 
     j_counts = existing.get("stats", {}).get("journal_counts", {})
     new_live = 0
+    new_rss = 0
     new_oa = 0
 
     for j in journals:
@@ -412,7 +475,26 @@ def main() -> None:
                     new_oa += 1
             print(f"[OpenAlex] {j['name']} ({code}): scanned={oa_seen}, matched={len(oa_rows)}", flush=True)
 
-        # 2. Live official website crawl
+        # 2. CNKI Official Native RSS (primary live channel for all 15 journals)
+        rss_rows = harvest_cnki_rss(j)
+        rss_added = 0
+        for r in rss_rows:
+            k = r["t"].strip().lower()
+            if k not in by_key:
+                by_key[k] = r
+                rss_added += 1
+                new_rss += 1
+            else:
+                # Enrich existing record with Chinese abstract/author/CNKI link if missing
+                cur = by_key[k]
+                if not cur.get("ab") and r.get("ab"):
+                    cur["ab"] = r["ab"]
+                if not cur.get("a") and r.get("a"):
+                    cur["a"] = r["a"]
+        print(f"[CNKI RSS] {j['name']} ({code}): matched={len(rss_rows)}, +new={rss_added}", flush=True)
+        time.sleep(0.2)
+
+        # 3. Live official website crawl (supplementary free PDF / extra issues)
         live_items = extract_live_links(j)
         jc["live_checked"] = len(live_items)
         live_matched = 0
@@ -475,7 +557,7 @@ def main() -> None:
     }
     OUT_PATH.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(
-        f"ZH DONE! total={len(rows)}, +new_oa={new_oa}, +new_live={new_live}, size={OUT_PATH.stat().st_size/1024:.1f} KB",
+        f"ZH DONE! total={len(rows)}, +new_oa={new_oa}, +new_rss={new_rss}, +new_live={new_live}, size={OUT_PATH.stat().st_size/1024:.1f} KB",
         flush=True,
     )
 
