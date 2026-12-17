@@ -1,8 +1,8 @@
 {
   "updated_at": "2026-12-17",
-  "count": 48,
-  "paper_replications": 36,
-  "model_packages": 12,
+  "count": 83,
+  "paper_replications": 60,
+  "model_packages": 23,
   "rows": [
     {
       "id": "gh:bashtage/arch",
@@ -425,6 +425,571 @@
         "VaR / ES / Tail Risk"
       ],
       "source": "Studies in Nonlinear Dynamics and Econometrics"
+    },
+    {
+      "id": "curated:mfe-toolbox",
+      "title": "MFE Toolbox for MATLAB (Kevin Sheppard)",
+      "desc": "Comprehensive MATLAB financial econometrics toolbox covering univariate & multivariate GARCH (DCC, BEKK, CCC), realized volatility, distributions, and bootstrap.",
+      "url": "https://www.kevinsheppard.com/code/matlab/mfe-toolbox/",
+      "paper_url": "https://github.com/bashtage/mfe-toolbox",
+      "author": "Kevin Sheppard",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance"
+      ],
+      "source": "kevinsheppard.com"
+    },
+    {
+      "id": "curated:patton-matlab-code",
+      "title": "Andrew J. Patton — Financial Econometrics MATLAB Code Library",
+      "desc": "Official MATLAB replication & toolbox code for copulas, volatility forecasting, VaR / Expected Shortfall backtesting, and dynamic dependence models.",
+      "url": "https://public.econ.duke.edu/~ap172/code.html",
+      "paper_url": "https://public.econ.duke.edu/~ap172/",
+      "author": "Andrew J. Patton",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "curated:blasques-resources",
+      "title": "Francisco Blasques — Score-Driven Code Resources (MATLAB / R / Python)",
+      "desc": "Curated MATLAB, R, and Python code for score-driven (GAS) time-varying parameter models, filtering, and estimation.",
+      "url": "https://www.fblasques.com/resources",
+      "paper_url": "https://www.fblasques.com/research",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:https://www.fblasques.com/s/Pythonscriptstimeseries.zip",
+      "title": "Code Scripts for Time-Series Analysis Library of code scripts for estimation, forecasting, and policy...",
+      "desc": "Francisco Blasques · Code Scripts for Time-Series Analysis Library of code scripts for estimation, forecasting, and policy analysis with time-series models! Python code R code Matlab code",
+      "url": "https://www.fblasques.com/s/Pythonscriptstimeseries.zip",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:https://www.fblasques.com/s/Pythonscriptsfiltering.zip",
+      "title": "Code Scripts for Filtering Models Library of code scripts for filtering conditional means, volatilities,...",
+      "desc": "Francisco Blasques · Code Scripts for Filtering Models Library of code scripts for filtering conditional means, volatilities, and calculation of financial risk metrics! Python code R code Matlab code",
+      "url": "https://www.fblasques.com/s/Pythonscriptsfiltering.zip",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:https://www.fblasques.com/s/Pythonscripts.zip",
+      "title": "Code Scripts for Structural Models Library of code scripts for estimation of structural causal models...",
+      "desc": "Francisco Blasques · Code Scripts for Structural Models Library of code scripts for estimation of structural causal models using instrumental variables! Python code R code Matlab code",
+      "url": "https://www.fblasques.com/s/Pythonscripts.zip",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:https://www.fblasques.com/s/Rscripts.zip",
+      "title": "Script package: Advanced Econometrics with R Complete library (zip file) of R scripts to accompany the...",
+      "desc": "Francisco Blasques · Script package: Advanced Econometrics with R Complete library (zip file) of R scripts to accompany the book Advanced Econometrics Methods R code",
+      "url": "https://www.fblasques.com/s/Rscripts.zip",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:https://www.fblasques.com/s/MATLABscripts.zip",
+      "title": "Script package: Advanced Econometrics with Matlab Complete library (zip file) of Matlab scripts to...",
+      "desc": "Francisco Blasques · Script package: Advanced Econometrics with Matlab Complete library (zip file) of Matlab scripts to accompany the book Advanced Econometrics Methods Matlab",
+      "url": "https://www.fblasques.com/s/MATLABscripts.zip",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:http://www.gasmodel.com/codes/SNP-SAv009.zip",
+      "title": "Computer code for Semiparametric score driven volatility models Blasques, Francisco, Jiangyu Ji, and Andre...",
+      "desc": "Francisco Blasques · Computer code for Semiparametric score driven volatility models Blasques, Francisco, Jiangyu Ji, and Andre Lucas (2016) , Journal of Computational Statistics and Data Analysis 100, 58-69. Computer code: Ox code .",
+      "url": "http://www.gasmodel.com/codes/SNP-SAv009.zip",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "Ox / C++",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven",
+        "Volatility / GARCH"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Francisco Blasques:http://www.gasmodel.com/codes/HMMGAS_2.0.tar.gz",
+      "title": "Computer code for Time Varying Transition Probabilities for Markov Regime Switching Models Bazzi,...",
+      "desc": "Francisco Blasques · Computer code for Time Varying Transition Probabilities for Markov Regime Switching Models Bazzi, Blasques, Koopman, Lucas (2016): Journal of Time Series Analysis . Computer code: R package HMM . ReadMe file: ReadMe.R .",
+      "url": "http://www.gasmodel.com/codes/HMMGAS_2.0.tar.gz",
+      "paper_url": "https://www.fblasques.com/resources",
+      "author": "Francisco Blasques",
+      "category": "Model Package",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven"
+      ],
+      "source": "www.fblasques.com"
+    },
+    {
+      "id": "schpage:Peter Reinhard Hansen:https://github.com/reinhardhansen/voigtinference",
+      "title": "[GitHub] [Software note, arXiv] [Theory paper, arXiv]",
+      "desc": "Peter Reinhard Hansen · [GitHub] [Software note, arXiv] [Theory paper, arXiv]",
+      "url": "https://github.com/reinhardhansen/voigtinference",
+      "paper_url": "https://reinhardhansen.github.io/software.html",
+      "author": "Peter Reinhard Hansen",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "reinhardhansen.github.io"
+    },
+    {
+      "id": "schpage:Peter Reinhard Hansen:https://github.com/reinhardhansen/GRRR",
+      "title": "Generalized Reduced Rank Regression. [Code]",
+      "desc": "Peter Reinhard Hansen · Generalized Reduced Rank Regression. [Code]",
+      "url": "https://github.com/reinhardhansen/GRRR",
+      "paper_url": "https://reinhardhansen.github.io/software.html",
+      "author": "Peter Reinhard Hansen",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "reinhardhansen.github.io"
+    },
+    {
+      "id": "schpage:Peter Reinhard Hansen:https://github.com/reinhardhansen/VirusVariantsReplicationFiles",
+      "title": "Relative Contagiousness of Emerging Virus Variants: An Analysis of the Alpha, Delta, and Omicron...",
+      "desc": "Peter Reinhard Hansen · Relative Contagiousness of Emerging Virus Variants: An Analysis of the Alpha, Delta, and Omicron SARS-CoV-2 Variants, Econometrics Journal (2022). [Code] [arXiv]",
+      "url": "https://github.com/reinhardhansen/VirusVariantsReplicationFiles",
+      "paper_url": "https://reinhardhansen.github.io/software.html",
+      "author": "Peter Reinhard Hansen",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "reinhardhansen.github.io"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://pypi.org/project/PyTimeVar/",
+      "title": "Download the Python package PyTimeVar using the command pip install PyTimeVar , see...",
+      "desc": "Yicong Lin · Download the Python package PyTimeVar using the command pip install PyTimeVar , see https://pypi.org/project/PyTimeVar/ for more info.",
+      "url": "https://pypi.org/project/PyTimeVar/",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Model Package",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://zenodo.org/records/21029056",
+      "title": "Python code and the data for the paper “Estimation and inference for the persistence of extremely high...",
+      "desc": "Yicong Lin · Python code and the data for the paper “Estimation and inference for the persistence of extremely high temperatures.”",
+      "url": "https://zenodo.org/records/21029056",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://github.com/limapprox/FMGLS",
+      "title": "MATLAB code and the data for the paper “ Fully modified GLS estimation for seemingly unrelated...",
+      "desc": "Yicong Lin · MATLAB code and the data for the paper “ Fully modified GLS estimation for seemingly unrelated cointegrating polynomial regressions .”",
+      "url": "https://github.com/limapprox/FMGLS",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://github.com/ywzcode/CS-adv",
+      "title": "Python code for the paper “ Domain adaptation with Cauchy-Schwarz divergence .”",
+      "desc": "Yicong Lin · Python code for the paper “ Domain adaptation with Cauchy-Schwarz divergence .”",
+      "url": "https://github.com/ywzcode/CS-adv",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1XMfgL_Bf-P_10z8DCK_NpV2AjNf-i2aU/view?usp=sharing",
+      "title": "MATLAB code and EUETS dataset for the sieve bootstrap inference proposed in the paper “ Sieve bootstrap...",
+      "desc": "Yicong Lin · MATLAB code and EUETS dataset for the sieve bootstrap inference proposed in the paper “ Sieve bootstrap inference for linear time-varying coefficient models .”",
+      "url": "https://drive.google.com/file/d/1XMfgL_Bf-P_10z8DCK_NpV2AjNf-i2aU/view?usp=sharing",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1ZTq7C2-v2F-OZQdym6yVhjxLlXtTJ8F3/view?usp=sharing",
+      "title": "Python code and macroeconomic data for the estimation method and the autoregressive wild bootstrap used in...",
+      "desc": "Yicong Lin · Python code and macroeconomic data for the estimation method and the autoregressive wild bootstrap used in the paper “ Modelling time-varying relations in housing prices: A semiparametric panel approach .”",
+      "url": "https://drive.google.com/file/d/1ZTq7C2-v2F-OZQdym6yVhjxLlXtTJ8F3/view?usp=sharing",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1pDUn4lDINdmUVf_zg9AkF2Rsc7hcRp5R/view?usp=sharing",
+      "title": "Python code and the data for the bootstrap methods proposed in the paper “ Bootstrap inference for linear...",
+      "desc": "Yicong Lin · Python code and the data for the bootstrap methods proposed in the paper “ Bootstrap inference for linear time-varying coefficient models in locally stationary time series .”",
+      "url": "https://drive.google.com/file/d/1pDUn4lDINdmUVf_zg9AkF2Rsc7hcRp5R/view?usp=sharing",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1C232ZKjIBT_mlKfF6EHLr2sLj0JJEKu4/view?usp=drive_link",
+      "title": "MATLAB code and the data for the estimation method and the panel autoregressive wild bootstrap inference...",
+      "desc": "Yicong Lin · MATLAB code and the data for the estimation method and the panel autoregressive wild bootstrap inference established in the paper “Bootstrapping trending time-varying coefficient panel models with missing observations.”",
+      "url": "https://drive.google.com/file/d/1C232ZKjIBT_mlKfF6EHLr2sLj0JJEKu4/view?usp=drive_link",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Yicong Lin:https://github.com/limapprox?tab=repositories",
+      "title": "The code may also be available on my GitHub page.",
+      "desc": "Yicong Lin · The code may also be available on my GitHub page.",
+      "url": "https://github.com/limapprox?tab=repositories",
+      "paper_url": "https://yiconglin.com/code-and-data/",
+      "author": "Yicong Lin",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "yiconglin.com"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_Skewed_t_toolbox.zip",
+      "title": "This zip file contains 5 functions: the pdf, cdf, log-likelihood, inverse cdf and a function to generate...",
+      "desc": "Andrew J. Patton · This zip file contains 5 functions: the pdf, cdf, log-likelihood, inverse cdf and a function to generate random draws from the skewed t distribution. Hansen, Bruce E. , 1994, Autoregressive Conditional Density Estimation, International Econ",
+      "url": "https://public.econ.duke.edu/~ap172/Patton_Skewed_t_toolbox.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/exceedence_correls.zip",
+      "title": "This zip file contains code to compute the exceedence correlations used by Longin and Solnik (2001) and...",
+      "desc": "Andrew J. Patton · This zip file contains code to compute the exceedence correlations used by Longin and Solnik (2001) and Ang and Chen (2002). Code for the test that the exceedence correlation plot is symmetric recently proposed by Hong, Tu and Zhou (2003) i",
+      "url": "https://public.econ.duke.edu/~ap172/exceedence_correls.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_robust_loss_apr06.zip",
+      "title": "This zip file contains Matlab code to replicate the empirical section in Patton (2011) , on volatility...",
+      "desc": "Andrew J. Patton · This zip file contains Matlab code to replicate the empirical section in Patton (2011) , on volatility forecast comparison using imperfect volatility proxies. The main program is called \"robust_example_code.m\", which generates the figures a",
+      "url": "https://public.econ.duke.edu/~ap172/Patton_robust_loss_apr06.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_Timmermann_MR_test_toolbox.zip",
+      "title": "This zip file contains Matlab code to replicate the empirical results presented in Patton and Timmermann...",
+      "desc": "Andrew J. Patton · This zip file contains Matlab code to replicate the empirical results presented in Patton and Timmermann (2010) , on tests of monotonicity in asset returns. The main program is called \"sorts_example_code_100.m\", which loads the data, comput",
+      "url": "https://public.econ.duke.edu/~ap172/Patton_Timmermann_MR_test_toolbox.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://github.com/skoestlmeier/monotonicity",
+      "title": "R code for these tests, developed by Siegfried Köstlmeier, is available on his GitHub page here .",
+      "desc": "Andrew J. Patton · R code for these tests, developed by Siegfried Köstlmeier, is available on his GitHub page here .",
+      "url": "https://github.com/skoestlmeier/monotonicity",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Copula_Handbook_toolbox_14may13.zip",
+      "title": "This zip file (version 14may13) contains Matlab code to replicate almost all of the empirical results...",
+      "desc": "Andrew J. Patton · This zip file (version 14may13) contains Matlab code to replicate almost all of the empirical results presented in Patton (2013) . The main program is called \"AAA_empirical_work_CLEAN_14may13.m\". This code is broken into blocks to replicate",
+      "url": "https://public.econ.duke.edu/~ap172/Copula_Handbook_toolbox_14may13.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/PT_bounds_test_toolbox_feb14.zip",
+      "title": "This zip file (16feb14) contains Matlab code to implement the multi-horizon bounds tests of forecast...",
+      "desc": "Andrew J. Patton · This zip file (16feb14) contains Matlab code to implement the multi-horizon bounds tests of forecast rationality proposed in Patton and Timmermann (2012, JBES). The code is illustrated in \"bounds_tests_example_code_1.m\", and the main functi",
+      "url": "https://public.econ.duke.edu/~ap172/PT_bounds_test_toolbox_feb14.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/GAS_factor_copula_toolbox_17feb16.zip",
+      "title": "This zip file (17feb16) contains Matlab code to illustrate the estimation of a skew t-t factor copula with...",
+      "desc": "Andrew J. Patton · This zip file (17feb16) contains Matlab code to illustrate the estimation of a skew t-t factor copula with GAS dynamics on a sample of 10 variables. The main file is “AAA_main_GASFacCop_Skewtt_Ngroup.m”.",
+      "url": "https://public.econ.duke.edu/~ap172/GAS_factor_copula_toolbox_17feb16.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "GAS / Score-Driven",
+        "Correlation / Covariance"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/BPQ_replication_code_data_20170703.zip",
+      "title": "This zip file (3july17, 30.4MB) contains all data and Matlab code to replicate the empirical work in...",
+      "desc": "Andrew J. Patton · This zip file (3july17, 30.4MB) contains all data and Matlab code to replicate the empirical work in Bollerslev, Patton and Quaedvlieg (2015, JoE) . The zip file also contains a PDF file of the corrected tables for this paper, which differ ",
+      "url": "https://public.econ.duke.edu/~ap172/BPQ_replication_code_data_20170703.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_Ziegel_Chen_replication_code_sep21.zip",
+      "title": "This zip file (30sep18, 97KB) contains S&P 500 index return data and Matlab code to replicate the...",
+      "desc": "Andrew J. Patton · This zip file (30sep18, 97KB) contains S&P 500 index return data and Matlab code to replicate the empirical work in Patton, Ziegel and Chen (2018, JoE). Please see the “readme” file for a detailed description of the contents. This toolbox i",
+      "url": "https://public.econ.duke.edu/~ap172/Patton_Ziegel_Chen_replication_code_sep21.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/HLLP_replication_code_data.zip",
+      "title": "This zip file (2jun21, 221MB) contains Matlab code and data to replicate the simulation study and...",
+      "desc": "Andrew J. Patton · This zip file (2jun21, 221MB) contains Matlab code and data to replicate the simulation study and empirical work in Horvath, Li, Liao and Patton (2021, Quantiative Economics ).",
+      "url": "https://public.econ.duke.edu/~ap172/HLLP_replication_code_data.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Oh_Patton_copula_clustering_2022.zip",
+      "title": "This zip file (17jan23, 25KB) contains Matlab code to replicate the simulation study in Oh and Patton...",
+      "desc": "Andrew J. Patton · This zip file (17jan23, 25KB) contains Matlab code to replicate the simulation study in Oh and Patton (2023, Journal of Econometrics ). The two main files (for the static and dynamic cases) start with “AAA_...”.",
+      "url": "https://public.econ.duke.edu/~ap172/Oh_Patton_copula_clustering_2022.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "public.econ.duke.edu"
+    },
+    {
+      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/replication_code_MS_2022212.zip",
+      "title": "This zip file (22apr24, 1.85MB) contains Matlab code and data to replicate the main tables in Oh and...",
+      "desc": "Andrew J. Patton · This zip file (22apr24, 1.85MB) contains Matlab code and data to replicate the main tables in Oh and Patton (2024, Journal of Econometrics ).",
+      "url": "https://public.econ.duke.edu/~ap172/replication_code_MS_2022212.zip",
+      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
+      "author": "Andrew J. Patton",
+      "category": "Paper Replication",
+      "lang": "MATLAB",
+      "stars": null,
+      "updated": "",
+      "topics": [
+        "Financial Econometrics"
+      ],
+      "source": "public.econ.duke.edu"
     },
     {
       "id": "gascode:0:",

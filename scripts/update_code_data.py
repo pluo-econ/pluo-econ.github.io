@@ -31,6 +31,61 @@ CORE_GH_USERS = [
     "martemova",
 ]
 
+SCHOLAR_CODE_PAGES = [
+    ("Francisco Blasques",    "https://www.fblasques.com/resources",                     "Model Package"),
+    ("Enzo D'Innocenzo",      "https://www.enzodinnocenzo.com/codes/",                   "Paper Replication"),
+    ("Peter Reinhard Hansen", "https://reinhardhansen.github.io/software.html",          "Paper Replication"),
+    ("Shiqi Ye",              "https://shiqi-ye.com/software",                           "Paper Replication"),
+    ("Yicong Lin",            "https://yiconglin.com/code-and-data/",                    "Paper Replication"),
+    ("Bernd Schwaab",         "http://www.berndschwaab.eu/",                             "Paper Replication"),
+    ("Andrew J. Patton",      "https://public.econ.duke.edu/~ap172/code.html",           "Paper Replication"),
+]
+
+CURATED_TOOLBOXES = [
+    {
+        "id": "curated:mfe-toolbox",
+        "title": "MFE Toolbox for MATLAB (Kevin Sheppard)",
+        "desc": "Comprehensive MATLAB financial econometrics toolbox covering univariate & multivariate GARCH (DCC, BEKK, CCC), realized volatility, distributions, and bootstrap.",
+        "url": "https://www.kevinsheppard.com/code/matlab/mfe-toolbox/",
+        "paper_url": "https://github.com/bashtage/mfe-toolbox",
+        "author": "Kevin Sheppard",
+        "category": "Model Package",
+        "lang": "MATLAB",
+        "stars": None,
+        "updated": "",
+        "topics": ["Volatility / GARCH", "Correlation / Covariance"],
+        "source": "kevinsheppard.com",
+    },
+    {
+        "id": "curated:patton-matlab-code",
+        "title": "Andrew J. Patton — Financial Econometrics MATLAB Code Library",
+        "desc": "Official MATLAB replication & toolbox code for copulas, volatility forecasting, VaR / Expected Shortfall backtesting, and dynamic dependence models.",
+        "url": "https://public.econ.duke.edu/~ap172/code.html",
+        "paper_url": "https://public.econ.duke.edu/~ap172/",
+        "author": "Andrew J. Patton",
+        "category": "Model Package",
+        "lang": "MATLAB",
+        "stars": None,
+        "updated": "",
+        "topics": ["Volatility / GARCH", "Correlation / Covariance", "VaR / ES / Tail Risk"],
+        "source": "public.econ.duke.edu",
+    },
+    {
+        "id": "curated:blasques-resources",
+        "title": "Francisco Blasques — Score-Driven Code Resources (MATLAB / R / Python)",
+        "desc": "Curated MATLAB, R, and Python code for score-driven (GAS) time-varying parameter models, filtering, and estimation.",
+        "url": "https://www.fblasques.com/resources",
+        "paper_url": "https://www.fblasques.com/research",
+        "author": "Francisco Blasques",
+        "category": "Model Package",
+        "lang": "MATLAB",
+        "stars": None,
+        "updated": "",
+        "topics": ["GAS / Score-Driven"],
+        "source": "fblasques.com",
+    },
+]
+
 GH_QUERIES = [
     '("score-driven" OR "GAS model" OR "generalized autoregressive score") (volatility OR correlation OR econometrics OR GARCH)',
     '("MGARCH" OR "DCC-GARCH" OR "BEKK" OR "Realized GARCH" OR "Cluster GARCH" OR "rugarch" OR "rmgarch") (econometrics OR volatility OR MATLAB OR Python OR R)',
@@ -310,14 +365,91 @@ def harvest_radar_replications() -> list[dict]:
     return out
 
 
+def harvest_scholar_code_pages() -> list[dict]:
+    """Extracts direct code / archive / GitHub links from followed scholars' code subpages."""
+    out = list(CURATED_TOOLBOXES)
+    code_link_re = re.compile(
+        r"github\.com/|gitlab\.com/|cran\.r-project\.org|pypi\.org|mathworks\.com|"
+        r"\.(?:zip|tar\.gz|tgz|m|r|py|jl|ox|rar)(?:$|\?)|"
+        r"zenodo\.org|dataverse|figshare|drive\.google\.com|dropbox\.com",
+        re.I,
+    )
+    for scholar, page_url, default_cat in SCHOLAR_CODE_PAGES:
+        try:
+            req = urllib.request.Request(page_url, headers={"User-Agent": "Mozilla/5.0"})
+            raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="replace")
+            # Parse <li> or <p> blocks containing direct code links
+            blocks = re.findall(r"<(?:li|p|tr)[^>]*>(.*?)</(?:li|p|tr)>", raw, re.I | re.S)
+            if not blocks:
+                blocks = [raw]
+            seen_href = set()
+            for blk in blocks:
+                links = re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', blk, re.I | re.S)
+                if not links:
+                    continue
+                txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", blk))).strip()
+                if len(txt) < 12 or len(txt) > 700 or NOISE_RE.search(txt):
+                    continue
+                for href, atext in links:
+                    full = urllib.parse.urljoin(page_url, href).strip()
+                    if full in seen_href or not code_link_re.search(full):
+                        continue
+                    if full.rstrip("/").lower() in {
+                        "https://github.com",
+                        "https://github.com/reinhardhansen",
+                        "https://github.com/bashtage",
+                    }:
+                        continue
+                    seen_href.add(full)
+                    atext_clean = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", atext))).strip()
+                    blob = f"{txt} {atext_clean} {full}"
+                    lang = "Multi / Data"
+                    if re.search(r"\bmatlab\b|\.m\b", blob, re.I):
+                        lang = "MATLAB"
+                    elif re.search(r"\bpython\b|\.py\b|pypi", blob, re.I):
+                        lang = "Python"
+                    elif re.search(r"\bjulia\b|\.jl\b", blob, re.I):
+                        lang = "Julia"
+                    elif re.search(r"\bR\b|cran|\.r\b", blob):
+                        lang = "R"
+                    elif re.search(r"\box\b|\.ox\b", blob, re.I):
+                        lang = "Ox / C++"
+                    # Derive a clean title
+                    title = txt
+                    if len(title) > 110:
+                        title = title[:107].rsplit(" ", 1)[0] + "..."
+                    if len(title) < 15 and atext_clean:
+                        title = f"{scholar} — {atext_clean}"
+                    cat = "Model Package" if re.search(r"\b(?:package|toolbox|library)\b", blob, re.I) and not re.search(r"replicat|\(\d{4}\)", blob, re.I) else default_cat
+                    out.append({
+                        "id": f"schpage:{scholar}:{full}",
+                        "title": title,
+                        "desc": f"{scholar} · {txt[:240]}",
+                        "url": full,
+                        "paper_url": page_url,
+                        "author": scholar,
+                        "category": cat,
+                        "lang": lang,
+                        "stars": None,
+                        "updated": "",
+                        "topics": detect_topics(blob),
+                        "source": urllib.parse.urlparse(page_url).netloc,
+                    })
+                    break
+        except Exception as e:
+            print(f"Scholar code page skipped ({scholar}): {str(e)[:70]}", flush=True)
+    return out
+
+
 def main() -> None:
-    gh_items  = harvest_github()
-    rep_items = harvest_radar_replications()
-    gas_items = harvest_gasmodel_code()
+    gh_items   = harvest_github()
+    rep_items  = harvest_radar_replications()
+    gas_items  = harvest_gasmodel_code()
+    page_items = harvest_scholar_code_pages()
 
     merged_url = {}
     seen_titles = set()
-    for item in gh_items + rep_items + gas_items:
+    for item in gh_items + page_items + rep_items + gas_items:
         ukey = (item.get("url") or item["id"]).strip().lower().rstrip("/")
         tkey = norm_title(item.get("title", ""))
         if ukey in merged_url or (len(tkey) > 16 and tkey in seen_titles):
