@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+[[edge_functions]]
+  path = "/hit"
+  function = "visitor"
+
+[[edge_functions]]
+  path = "/stats"
+  function = "visitor"
