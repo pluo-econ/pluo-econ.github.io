@@ -413,6 +413,17 @@ function applyLang() {
   updateSavedBtn();
   if (DATA) {
     $("footer-updated").textContent = t.updated(DATA.updated_at);
+    const mail = (PROFILE && PROFILE.email) ? PROFILE.email : "pluoszu@gmail.com";
+    if ($("footer-disclaimer")) {
+      $("footer-disclaimer").innerHTML = lang === "zh"
+        ? `免责声明：本站所有文献信息、数据与代码链接均整理自公开渠道，仅供学术研究与交流参考；如有侵权，请联系 <a href="mailto:${esc(mail)}" style="color:var(--accent)">${esc(mail)}</a> 及时删除。`
+        : `Disclaimer: All literature metadata, data, and code links on this site are compiled from publicly available sources for academic reference only. If any content infringes upon your rights, please contact <a href="mailto:${esc(mail)}" style="color:var(--accent)">${esc(mail)}</a> for prompt removal.`;
+    }
+    if ($("footer-credit")) {
+      $("footer-credit").textContent = lang === "zh"
+        ? "罗攀 · 本站搭建得益于 Gemini 4 Neon 的协助"
+        : "Pan Luo · Built with the assistance of Gemini 4 Neon";
+    }
     populateFilters();
     renderScholars();
     renderJournals();
