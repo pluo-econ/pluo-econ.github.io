@@ -954,7 +954,7 @@ $("prev").addEventListener("click", () => { if (page > 0) { page--; renderList()
 $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderList(); window.scrollTo(0, 0); } });
 
 const loaders = [
-  fetch("./data/profile.json?v=4", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/profile.json?v=5", { cache: "no-cache" }).then(r => r.json()),
   fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json())),
   fetch("./data/daily/index.json", { cache: "no-cache" }).then(r => r.json()).catch(() => []),
   fetch("./data/code_data.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
