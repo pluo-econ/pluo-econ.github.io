@@ -175,6 +175,9 @@ let PROFILE = null;
 let DATA = null;
 let SCHOLARS = [];
 let JOURNALS = [];
+let ZH_DATA = null;
+let zhFiltered = [];
+let zhPage = 0;
 let DAILY_INDEX = [];
 let CODE_DATA = null;
 let codeCategory = "Paper Replication";
@@ -345,6 +348,7 @@ function applyLang() {
   $("tab-daily").textContent = t.tab_daily;
   $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 24} 位学者` : `${SCHOLARS.length || 24} Scholars`;
   $("tab-journals").textContent = lang === "zh" ? `${JOURNALS.length || 39} 本期刊` : `${JOURNALS.length || 39} Journals`;
+  if ($("tab-zh")) $("tab-zh").textContent = lang === "zh" ? "中文文献 (16刊)" : "Chinese Papers (16)";
   $("cd-q").placeholder = t.cd_q_ph;
   $("cd-lang").options[0].text = t.cd_lang;
   $("cd-sort").options[0].text = t.cd_sort_new;
@@ -389,6 +393,7 @@ function applyLang() {
     populateFilters();
     renderScholars();
     renderJournals();
+    renderZh();
     renderCodeData();
     renderDaily();
     renderVisitors();
@@ -540,6 +545,96 @@ window.jumpJournal = function (code) {
   renderList();
   window.scrollTo(0, 0);
 };
+
+function populateZhFilters() {
+  if (!WATCHLIST_MODE || !ZH_DATA) return;
+  const rows = ZH_DATA.rows || [];
+  const fill = (id, vals, rev = false) => {
+    const sel = $(id);
+    if (!sel) return;
+    while (sel.options.length > 1) sel.remove(1);
+    const uniq = [...new Set(vals.filter(Boolean))].sort();
+    if (rev) uniq.reverse();
+    for (const v of uniq) sel.add(new Option(v, v));
+  };
+  fill("zh-journal", rows.map(r => r.j));
+  fill("zh-topic", rows.flatMap(r => r.tp || []));
+  fill("zh-year", rows.map(r => r.y), true);
+}
+
+function renderZh() {
+  if (!WATCHLIST_MODE || !ZH_DATA || !$("zh-list")) return;
+  const q = ($("zh-q").value || "").trim().toLowerCase();
+  const j = $("zh-journal").value;
+  const tp = $("zh-topic").value;
+  const yr = $("zh-year").value;
+  const sort = $("zh-sort").value;
+
+  zhFiltered = (ZH_DATA.rows || []).filter(r =>
+    (!j || r.j === j) &&
+    (!tp || (r.tp || []).includes(tp)) &&
+    (!yr || r.y === yr) &&
+    (!q || [r.t, r.a, r.j, r.ab, (r.tp || []).join(" "), (r.kw || []).join(" ")].join(" ").toLowerCase().includes(q))
+  );
+  zhFiltered.sort((a, b) =>
+    sort === "cited"
+      ? (b.c || 0) - (a.c || 0) || (b.d || "").localeCompare(a.d || "")
+      : (b.d || "").localeCompare(a.d || "")
+  );
+
+  const totalPages = Math.max(1, Math.ceil(zhFiltered.length / PAGE_SIZE));
+  if (zhPage >= totalPages) zhPage = totalPages - 1;
+  $("zh-count").textContent = lang === "zh"
+    ? `共匹配 ${zhFiltered.length.toLocaleString()} 篇中文文献`
+    : `${zhFiltered.length.toLocaleString()} matching Chinese papers`;
+  $("zh-updated").textContent = ZH_DATA.updated_at ? `Mac mini 更新于 ${ZH_DATA.updated_at}` : "";
+  $("zh-page-info").textContent = `${zhPage + 1} / ${totalPages}`;
+  $("zh-prev").disabled = zhPage === 0;
+  $("zh-next").disabled = (zhPage + 1) * PAGE_SIZE >= zhFiltered.length;
+
+  const slice = zhFiltered.slice(zhPage * PAGE_SIZE, (zhPage + 1) * PAGE_SIZE);
+  $("zh-list").innerHTML = slice.map((r, idx) => {
+    const gidx = zhPage * PAGE_SIZE + idx;
+    const chips = (r.kw && r.kw.length) ? r.kw.slice(0, 5) : (r.tp || []);
+    return `
+    <article class="lit-card">
+      <a class="lit-title" href="${esc(r.u || `https://scholar.google.com/scholar?q=${encodeURIComponent(r.t)}`)}" target="_blank" rel="noopener">${esc(r.t)}</a>
+      <div class="lit-meta">
+        ${r.a ? `${esc(r.a)}<br>` : ""}
+        <strong>《${esc(r.j)}》</strong> · ${esc(r.d || r.y)}
+        ${r.c != null ? ` · 被引 ${r.c}` : ""}
+        ${r.p ? ` · ${esc(r.p)}` : ""}
+      </div>
+      ${chips.length ? `<div class="kw-row">${chips.map(k => `<button type="button" class="kw-chip" data-zhkw="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : ""}
+      ${r.ab ? `<details><summary>查看摘要</summary><p class="lit-abs">${esc(cleanAbs(r.ab))}</p></details>` : ""}
+      <div class="lit-actions">
+        <button class="act-btn" type="button" data-zhris="${gidx}">导入 Zotero (.ris)</button>
+        ${r.u ? `<a class="act-link" href="${esc(r.u)}" target="_blank" rel="noopener">官网原文 ↗</a>` : ""}
+        ${r.oa ? `<a class="act-link oa" href="${esc(r.oa)}" target="_blank" rel="noopener">免费 PDF ↗</a>` : ""}
+        <a class="act-link muted" href="https://kns.cnki.net/kns8s/defaultresult/index?kw=${encodeURIComponent(r.t)}" target="_blank" rel="noopener">知网检索 ↗</a>
+        <a class="act-link muted" href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.t)}" target="_blank" rel="noopener">谷歌学术 ↗</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+for (const id of ["zh-q", "zh-journal", "zh-topic", "zh-year", "zh-sort"]) {
+  $(id)?.addEventListener(id === "zh-q" ? "input" : "change", () => { zhPage = 0; renderZh(); });
+}
+$("zh-prev")?.addEventListener("click", () => { if (zhPage > 0) { zhPage--; renderZh(); window.scrollTo(0, 0); } });
+$("zh-next")?.addEventListener("click", () => { if ((zhPage + 1) * PAGE_SIZE < zhFiltered.length) { zhPage++; renderZh(); window.scrollTo(0, 0); } });
+$("zh-export-ris")?.addEventListener("click", () => {
+  downloadRis(zhFiltered.slice(0, 500), `zh_literature_${new Date().toISOString().slice(0, 10)}.ris`);
+});
+$("zh-list")?.addEventListener("click", e => {
+  const kw = e.target.closest("button[data-zhkw]");
+  if (kw) { $("zh-q").value = kw.dataset.zhkw; zhPage = 0; renderZh(); return; }
+  const rb = e.target.closest("button[data-zhris]");
+  if (rb) {
+    const item = zhFiltered[Number(rb.dataset.zhris)];
+    if (item) downloadRis([item], `zh_paper_${Number(rb.dataset.zhris)}.ris`);
+  }
+});
 
 function regionName(code) {
   if (!code || code === "XX") return lang === "zh" ? "未知地区" : "Other / Unknown";
@@ -797,21 +892,24 @@ const loaders = [
 if (WATCHLIST_MODE) {
   loaders.push(fetch("./config/scholars.json").then(r => r.json()).catch(() => ({ scholars: [] })));
   loaders.push(fetch("./config/journals.json?v=1").then(r => r.json()).catch(() => ({ journals: [] })));
+  loaders.push(fetch("./data/zh_radar.json?v=1").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] })));
 }
 
-Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg, journalsCfg]) => {
+Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg, journalsCfg, zhData]) => {
   PROFILE = profileData;
   DATA = radarData;
   DAILY_INDEX = dailyIdx || [];
   CODE_DATA = codeData || { updated_at: "", rows: [] };
   SCHOLARS = (scholarsCfg && scholarsCfg.scholars) || [];
   JOURNALS = (journalsCfg && journalsCfg.journals) || [];
+  ZH_DATA = zhData || { updated_at: "", rows: [] };
 
   if (WATCHLIST_MODE) {
     $("f-scholar").style.display = "";
     if ($("f-journal")) $("f-journal").style.display = "";
     $("tab-scholars").style.display = "";
     $("tab-journals").style.display = "";
+    if ($("tab-zh")) $("tab-zh").style.display = "";
   }
 
   $("st-total").textContent = (DATA.stats.retrieved_unique || 0).toLocaleString();
@@ -820,6 +918,7 @@ Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholars
   $("st-gas").textContent = DATA.rows.filter(r => (r.tp || []).some(t => t.startsWith("GAS /") || t.startsWith("ISD"))).length.toLocaleString();
 
   populateCodeFilters();
+  populateZhFilters();
   applyLang();
   initVisitors();
 });

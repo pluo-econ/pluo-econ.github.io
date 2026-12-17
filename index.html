@@ -38,6 +38,7 @@
       <button class="tab-btn" data-tab="codedata" id="tab-codedata">Data &amp; Code</button>
       <button class="tab-btn" data-tab="scholars" id="tab-scholars" style="display:none">24 Scholars</button>
       <button class="tab-btn" data-tab="journals" id="tab-journals" style="display:none">39 Journals</button>
+      <button class="tab-btn" data-tab="zh" id="tab-zh" style="display:none">Chinese Papers</button>
     </div>
 
     <!-- Tab 1: Catalog -->
@@ -137,6 +138,33 @@
       </table>
     </div>
 
+    <!-- Private Tab: Chinese Papers (only revealed via ?watchlist=1) -->
+    <div class="tab-panel" id="panel-zh">
+      <div class="controls">
+        <input id="zh-q" placeholder="搜索中文标题、作者、关键词、GARCH、GAS...">
+        <select id="zh-journal"><option value="">全部 16 刊</option></select>
+        <select id="zh-topic"><option value="">全部方向</option></select>
+        <select id="zh-year"><option value="">全部年份</option></select>
+        <select id="zh-sort">
+          <option value="new">按日期最新</option>
+          <option value="cited">按被引最高</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div id="zh-count">Loading Chinese papers...</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="zh-updated" style="font-size:12.5px;color:var(--muted)"></span>
+          <button class="small-btn" id="zh-export-ris" type="button">Export RIS</button>
+          <div class="pager">
+            <button id="zh-prev" type="button">Prev</button>
+            <span id="zh-page-info">1 / 1</span>
+            <button id="zh-next" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+      <div id="zh-list"></div>
+    </div>
+
     <!-- Minimalist Visitor Log (shown automatically once visitor_api is configured) -->
     <section id="visitor-section" class="visitor-wrap" style="display:none">
       <div class="visitor-head">
@@ -178,6 +206,6 @@
     <span id="footer-updated">Updated —</span>
   </footer>
 
-  <script src="./assets/radar.js?v=24"></script>
+  <script src="./assets/radar.js?v=25"></script>
 </body>
 </html>
