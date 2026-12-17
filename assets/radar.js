@@ -303,8 +303,15 @@ function renderHeader() {
   const collabEl = $("author-collab");
   if (collabEl) {
     const collabTxt = PROFILE.collab ? (typeof PROFILE.collab === "object" ? PROFILE.collab[lang] : PROFILE.collab) : "";
-    collabEl.textContent = collabTxt;
-    collabEl.style.fontStyle = lang === "en" ? "italic" : "normal";
+    if (collabTxt && PROFILE.email) {
+      const linkText = lang === "zh" ? "邮件联系" : "get in touch";
+      collabEl.innerHTML = lang === "zh"
+        ? `如果对以上方向感兴趣，欢迎随时 <a href="mailto:${esc(PROFILE.email)}" style="color:var(--accent);border-bottom:1px dotted var(--accent)">${linkText}</a> 交流与合作。`
+        : `Always happy to connect and collaborate on these topics &mdash; feel free to <a href="mailto:${esc(PROFILE.email)}" style="color:var(--accent);border-bottom:1px dotted var(--accent)">${linkText}</a>.`;
+    } else {
+      collabEl.textContent = collabTxt;
+    }
+    collabEl.style.fontStyle = "normal";
     collabEl.style.display = collabTxt ? "" : "none";
   }
   const mottoEl = $("author-motto");
@@ -990,7 +997,7 @@ function loadFullArchive() {
 
 // Fast first paint: ONLY block on profile.json + lightweight radar_recent.json (~38 KB gzipped)
 Promise.all([
-  fetch("./data/profile.json?v=10", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/profile.json?v=11", { cache: "no-cache" }).then(r => r.json()),
   fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json()))
 ]).then(([profileData, radarData]) => {
   PROFILE = profileData;
