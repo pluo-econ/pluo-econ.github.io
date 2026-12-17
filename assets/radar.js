@@ -613,7 +613,7 @@ $("prev").addEventListener("click", () => { if (page > 0) { page--; renderList()
 $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderList(); window.scrollTo(0, 0); } });
 
 const loaders = [
-  fetch("./data/profile.json?v=2").then(r => r.json()),
+  fetch("./data/profile.json?v=3").then(r => r.json()),
   fetch("./data/radar.json?v=6").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => [])
 ];
