@@ -21,7 +21,7 @@ const UI = {
   en: {
     lang_btn: "中文",
     lbl_interests: "Research Interests",
-    lbl_total: "29-Journal Records",
+    lbl_total: "38-Journal Records",
     lbl_sel: "Screened Candidates",
     lbl_core: "Core Method (A)",
     lbl_gas: "GAS / ISD Hits",
@@ -88,7 +88,7 @@ const UI = {
   zh: {
     lang_btn: "EN",
     lbl_interests: "研究兴趣",
-    lbl_total: "29 刊去重题录",
+    lbl_total: "38 刊去重题录",
     lbl_sel: "筛选文献总数",
     lbl_core: "核心方法 (A)",
     lbl_gas: "GAS / ISD 命中",
@@ -711,7 +711,7 @@ $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtere
 
 const loaders = [
   fetch("./data/profile.json?v=3").then(r => r.json()),
-  fetch("./data/radar.json?v=6").then(r => r.json()),
+  fetch("./data/radar.json?v=7").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => []),
   fetch("./data/code_data.json?v=4").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];

@@ -206,6 +206,69 @@
       "tier": 2,
       "print_issn": "1469-7688",
       "electronic_issn": "1469-7696"
+    },
+    {
+      "code": "JMVA",
+      "name": "Journal of Multivariate Analysis",
+      "tier": 1,
+      "print_issn": "0047-259X",
+      "electronic_issn": "1095-7243"
+    },
+    {
+      "code": "AoS",
+      "name": "The Annals of Statistics",
+      "tier": 1,
+      "print_issn": "0090-5364",
+      "electronic_issn": "2168-8966"
+    },
+    {
+      "code": "QE",
+      "name": "Quantitative Economics",
+      "tier": 1,
+      "print_issn": "1759-7323",
+      "electronic_issn": "1759-7331"
+    },
+    {
+      "code": "JF",
+      "name": "The Journal of Finance",
+      "tier": 1,
+      "print_issn": "0022-1082",
+      "electronic_issn": "1540-6261"
+    },
+    {
+      "code": "JFE",
+      "name": "Journal of Financial Economics",
+      "tier": 1,
+      "print_issn": "0304-405X",
+      "electronic_issn": null
+    },
+    {
+      "code": "RFS",
+      "name": "The Review of Financial Studies",
+      "tier": 1,
+      "print_issn": "0893-9454",
+      "electronic_issn": "1465-7368"
+    },
+    {
+      "code": "JIMF",
+      "name": "Journal of International Money and Finance",
+      "tier": 2,
+      "print_issn": "0261-5606",
+      "electronic_issn": null
+    },
+    {
+      "code": "EE",
+      "name": "Energy Economics",
+      "tier": 2,
+      "print_issn": "0140-9883",
+      "electronic_issn": null
+    },
+    {
+      "code": "RF",
+      "name": "Review of Finance",
+      "tier": 2,
+      "print_issn": "1572-3097",
+      "electronic_issn": "1573-692X"
     }
   ]
 }
