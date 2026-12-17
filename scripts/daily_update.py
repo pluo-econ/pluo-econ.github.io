@@ -7,11 +7,15 @@ enriches missing abstracts via OpenAlex, updates data/radar.json, and writes
 a structured daily digest to data/daily/YYYY-MM-DD.{md,ris} when new items arrive.
 """
 
+from email.message import EmailMessage
 from pathlib import Path
 import datetime
 import html
 import json
+import os
 import re
+import smtplib
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -123,7 +127,157 @@ def enrich_via_openalex(doi: str) -> tuple[str, str, int | None, list[str]]:
         return "", "", None, []
 
 
+def build_ris_text(items: list[dict]) -> str:
+    blocks = []
+    for r in items:
+        blk = ["TY  - JOUR", f"TI  - {r['t']}", f"JO  - {r['j']}", f"PY  - {r['y']}"]
+        if r.get("doi"):
+            blk.append(f"DO  - {r['doi']}")
+        if r.get("u"):
+            blk.append(f"UR  - {r['u']}")
+        if r.get("oa"):
+            blk.append(f"L1  - {r['oa']}")
+        if r.get("ab"):
+            blk.append(f"AB  - {r['ab'].replace(chr(10), ' ').replace(chr(13), ' ')}")
+        for a in (r.get("a") or "").split("; "):
+            if a:
+                blk.append(f"AU  - {a}")
+        for t in (r.get("kw") or r.get("tp") or []):
+            if t != "关注学者":
+                blk.append(f"KW  - {t}")
+        blk.append("ER  - \n")
+        blocks.append("\n".join(blk))
+    return "\n".join(blocks)
+
+
+def send_email_digest(
+    date_str: str,
+    tier1: list[dict],
+    total_new: int,
+    health: str,
+    ris_bytes: bytes,
+    is_test: bool = False,
+) -> None:
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_PASS", "").strip()
+    email_to  = os.environ.get("EMAIL_TO", "").strip() or smtp_user or "pluoszu@gmail.com"
+    smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
+    smtp_port = int(os.environ.get("SMTP_PORT", "465"))
+
+    if not smtp_user or not smtp_pass:
+        print("[EMAIL] Skipped: SMTP_USER / SMTP_PASS not configured.", flush=True)
+        return
+
+    # Sort Tier 1: followed scholars first, then GAS/ISD, then newest; cap at 5
+    def rank_key(r: dict) -> tuple:
+        has_sch = 0 if r.get("fs") else 1
+        has_gas = 0 if any("GAS" in x or "ISD" in x for x in r.get("tp", [])) else 1
+        return (has_sch, has_gas, -(int(r.get("y") or 0)))
+
+    picks = sorted(tier1, key=rank_key)[:5]
+    sch_cnt  = sum(1 for r in picks if r.get("fs"))
+    core_cnt = len(picks) - sch_cnt
+    venues   = ", ".join(list(dict.fromkeys(r.get("jc") or r.get("j", "")[:12] for r in picks))[:3])
+
+    prefix = "[TEST] " if is_test else ""
+    parts = []
+    if sch_cnt:
+        parts.append(f"{sch_cnt} 篇关注学者")
+    if core_cnt:
+        parts.append(f"{core_cnt} 篇核心方法")
+    subj_summary = " · ".join(parts) if parts else f"{len(picks)} 篇精选"
+    subject = f"{prefix}[Research Digest · {date_str[5:]}] {subj_summary}" + (f"（{venues}）" if venues else "")
+
+    # Build clean HTML cards (matching pluo-econ.github.io editorial palette)
+    cards_html = []
+    plain_lines = [f"Financial Econometrics & Risk Research · {date_str}", f"今日新增 {total_new} 篇，精选 {len(picks)} 篇：", ""]
+    for i, r in enumerate(picks, 1):
+        badge = f"★ {', '.join(r['fs'])}" if r.get("fs") else "Core Method"
+        badge_bg = "#efe9fb" if r.get("fs") else "#e9f3f3"
+        badge_fg = "#4f2d8c" if r.get("fs") else "#0f6266"
+        kws = ", ".join((r.get("kw") or [])[:5])
+        ab_snip = (r.get("ab") or "")[:240]
+        if len(r.get("ab") or "") > 240:
+            ab_snip += "..."
+        oa_html = (
+            f' &middot; <a href="{html.escape(r["oa"])}" style="color:#1e6b45;font-weight:600;text-decoration:none">Free PDF ↗</a>'
+            if r.get("oa") else ""
+        )
+        doi_html = (
+            f'<div style="font-size:12px;color:#5a6a78;font-family:ui-monospace,Menlo,monospace;margin-top:4px">DOI: {html.escape(r["doi"])}</div>'
+            if r.get("doi") else ""
+        )
+        cards_html.append(f"""
+        <div style="padding:16px 0;border-bottom:1px solid #e5e9ee">
+          <div style="margin-bottom:6px">
+            <span style="display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:4px;background:{badge_bg};color:{badge_fg}">{html.escape(badge)}</span>
+          </div>
+          <a href="{html.escape(r['u'])}" style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#16202a;text-decoration:none;line-height:1.35">{html.escape(r['t'])}</a>
+          <div style="font-size:13px;color:#5a6a78;margin-top:5px">
+            {html.escape(r.get('a', ''))}<br>
+            <strong style="color:#2b3b48">{html.escape(r.get('j', ''))}</strong> &middot; {html.escape(r.get('d', ''))}{oa_html}
+          </div>
+          {f'<div style="font-size:12.5px;color:#0f6266;margin-top:6px">Keywords: {html.escape(kws)}</div>' if kws else ''}
+          {f'<div style="font-size:13.5px;color:#2f3e4b;margin-top:6px;line-height:1.6">{html.escape(ab_snip)}</div>' if ab_snip else ''}
+          {doi_html}
+        </div>
+        """)
+        plain_lines.append(f"{i}. {r['t']} ({r['j']}, {r['d']})\n   {r['a']}\n   {r['u']}" + (f"\n   PDF: {r['oa']}" if r.get("oa") else ""))
+
+    more_note = (
+        f"（其余 {total_new - len(picks)} 篇已自动收录至网站）"
+        if total_new > len(picks) else ""
+    )
+    html_body = f"""<!doctype html>
+<html><body style="margin:0;padding:24px;background:#fafaf8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#16202a">
+  <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e5e9ee;border-top:3px solid #0f6266;border-radius:6px;padding:26px 28px">
+    <h2 style="font-family:Georgia,serif;font-size:22px;font-weight:600;margin:0 0 6px;color:#16202a">Financial Econometrics &amp; Risk Research</h2>
+    <p style="margin:0 0 16px;font-size:13.5px;color:#5a6a78">
+      {date_str} 每日精选 · 今日共新增 <strong>{total_new}</strong> 篇，精选 <strong>{len(picks)}</strong> 篇{more_note}
+    </p>
+    {''.join(cards_html)}
+    <div style="margin-top:18px;font-size:13px;color:#5a6a78;line-height:1.7">
+      <a href="https://pluo-econ.github.io/?watchlist=1" style="color:#0f6266;font-weight:600;text-decoration:none">打开完整文献库（含关注学者视图）→</a><br>
+      <span>附件 <code>{date_str}.ris</code> 可双击直接导入 Zotero（含免费 PDF 链接、摘要与关键词）。</span><br>
+      <span style="font-size:12px;color:#7b8a97">运行体检：{html.escape(health)}</span>
+    </div>
+  </div>
+</body></html>"""
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"]    = f"Research Digest <{smtp_user}>"
+    msg["To"]      = email_to
+    msg.set_content("\n".join(plain_lines))
+    msg.add_alternative(html_body, subtype="html")
+    msg.add_attachment(
+        ris_bytes,
+        maintype="application",
+        subtype="x-research-info-systems",
+        filename=f"{date_str}.ris",
+    )
+
+    with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=30) as server:
+        server.login(smtp_user, smtp_pass)
+        server.send_message(msg)
+    print(f"[EMAIL] Sent digest to {email_to}: {subject}", flush=True)
+
+
 def main() -> None:
+    if "--test-email" in sys.argv:
+        radar = json.loads((DATA_DIR / "radar.json").read_text(encoding="utf-8"))
+        sample = [r for r in radar["rows"] if r.get("p", "").startswith("A") or r.get("fs")][:3]
+        ris_bytes = build_ris_text(sample).encode("utf-8")
+        send_email_digest(
+            TODAY_CST,
+            sample,
+            total_new=len(sample),
+            health="测试模式：29/29 刊、20/20 学者正常",
+            ris_bytes=ris_bytes,
+            is_test=True,
+        )
+        return
+
     journals_cfg = json.loads((CFG_DIR / "journals.json").read_text(encoding="utf-8"))["journals"]
     scholars_cfg = json.loads((CFG_DIR / "scholars.json").read_text(encoding="utf-8"))["scholars"]
     baseline     = json.loads((DATA_DIR / "baseline.json").read_text(encoding="utf-8"))
@@ -332,21 +486,23 @@ def main() -> None:
     (DAILY_DIR / f"{TODAY_CST}.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     # Write daily RIS
-    ris_blocks = []
-    for r in all_new:
-        blk = [f"TY  - JOUR", f"TI  - {r['t']}", f"JO  - {r['j']}", f"PY  - {r['y']}"]
-        if r["doi"]:
-            blk.append(f"DO  - {r['doi']}")
-        if r["u"]:
-            blk.append(f"UR  - {r['u']}")
-        for a in (r["a"] or "").split("; "):
-            if a:
-                blk.append(f"AU  - {a}")
-        for t in r["tp"]:
-            blk.append(f"KW  - {t}")
-        blk.append("ER  - \n")
-        ris_blocks.append("\n".join(blk))
-    (DAILY_DIR / f"{TODAY_CST}.ris").write_text("\n".join(ris_blocks), encoding="utf-8")
+    ris_text = build_ris_text(all_new)
+    (DAILY_DIR / f"{TODAY_CST}.ris").write_text(ris_text, encoding="utf-8")
+
+    # Send concise email digest ONLY when Tier 1 (followed scholars or A-tier core methods) has new items
+    if tier1:
+        try:
+            send_email_digest(
+                TODAY_CST,
+                tier1,
+                total_new=len(all_new),
+                health=health,
+                ris_bytes=build_ris_text(tier1[:5]).encode("utf-8"),
+            )
+        except Exception as e:
+            print(f"[EMAIL] Error sending digest: {e}", flush=True)
+    else:
+        print(f"[{TODAY_CST}] No Tier-1 items today; email suppressed to avoid noise.", flush=True)
 
     # Update daily/index.json
     idx_file = DAILY_DIR / "index.json"
