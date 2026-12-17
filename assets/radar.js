@@ -262,7 +262,7 @@ function applyLang() {
   $("lbl-gas").textContent = t.lbl_gas;
   $("tab-catalog").textContent = t.tab_catalog;
   $("tab-daily").textContent = t.tab_daily;
-  $("tab-scholars").textContent = t.tab_scholars;
+  $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 24} 位学者` : `${SCHOLARS.length || 24} Scholars`;
   $("q").placeholder = t.q_ph;
   $("f-scholar").options[0].text = t.f_scholar;
   $("f-scholar").options[1].text = t.f_scholar_any;
@@ -503,7 +503,7 @@ $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtere
 
 const loaders = [
   fetch("./data/profile.json?v=2").then(r => r.json()),
-  fetch("./data/radar.json?v=4").then(r => r.json()),
+  fetch("./data/radar.json?v=5").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => [])
 ];
 if (WATCHLIST_MODE) {

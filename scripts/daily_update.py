@@ -177,7 +177,7 @@ def send_email_digest(
     picks = sorted(tier1, key=rank_key)[:5]
     sch_cnt  = sum(1 for r in picks if r.get("fs"))
     core_cnt = len(picks) - sch_cnt
-    venues   = ", ".join(list(dict.fromkeys(r.get("jc") or r.get("j", "")[:12] for r in picks))[:3])
+    venues   = ", ".join(list(dict.fromkeys((r.get("jc") if r.get("jc") and r.get("jc") != "SCHOLAR_EXT" else (r.get("j") or "Working Paper")[:18]) for r in picks))[:3])
 
     prefix = "[TEST] " if is_test else ""
     parts = []

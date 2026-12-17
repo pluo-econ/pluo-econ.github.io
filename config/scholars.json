@@ -183,6 +183,42 @@
       "openalex_id": "A5109582727",
       "orcid": null,
       "homepage": "https://economics.illinois.edu/profile/dcreal"
+    },
+    {
+      "id": "andrew_patton",
+      "name": "Andrew J. Patton",
+      "cn_name": null,
+      "affiliation": "Duke University",
+      "openalex_id": "A5071417682",
+      "orcid": "0000-0002-6985-6216",
+      "homepage": "https://public.econ.duke.edu/~ap172/"
+    },
+    {
+      "id": "tim_bollerslev",
+      "name": "Tim Bollerslev",
+      "cn_name": null,
+      "affiliation": "Duke University",
+      "openalex_id": "A5102799463",
+      "orcid": "0000-0003-2743-3087",
+      "homepage": "https://public.econ.duke.edu/~boller/"
+    },
+    {
+      "id": "kevin_sheppard",
+      "name": "Kevin Sheppard",
+      "cn_name": null,
+      "affiliation": "University of Oxford",
+      "openalex_id": "A5074480488",
+      "orcid": "0000-0001-8700-2292",
+      "homepage": "https://www.kevinsheppard.com/"
+    },
+    {
+      "id": "robert_engle",
+      "name": "Robert F. Engle",
+      "cn_name": null,
+      "affiliation": "New York University (Stern)",
+      "openalex_id": "A5047040699",
+      "orcid": "0009-0009-9491-1510",
+      "homepage": "https://www.stern.nyu.edu/faculty/bio/robert-engle"
     }
   ]
 }
