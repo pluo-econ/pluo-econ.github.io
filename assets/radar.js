@@ -299,6 +299,13 @@ function renderHeader() {
     if (PROFILE.email) parts.push(`<a href="mailto:${esc(PROFILE.email)}" style="color:var(--muted);border-bottom:1px dotted #b8c4cf">${esc(PROFILE.email)}</a>`);
     byline.innerHTML = parts.join(" &middot; ");
   }
+  const collabEl = $("author-collab");
+  if (collabEl) {
+    const collabTxt = PROFILE.collab ? (typeof PROFILE.collab === "object" ? PROFILE.collab[lang] : PROFILE.collab) : "";
+    collabEl.textContent = collabTxt;
+    collabEl.style.fontStyle = lang === "en" ? "italic" : "normal";
+    collabEl.style.display = collabTxt ? "" : "none";
+  }
   $("interests-list").innerHTML = ints.map(x => `<li>${esc(x)}</li>`).join("");
 }
 
@@ -777,18 +784,78 @@ for (const id of ["cd-q", "cd-lang", "cd-sort"]) {
 
 function renderDaily() {
   const box = $("daily-container");
+  const t = UI[lang];
   if (!DAILY_INDEX.length) {
-    box.innerHTML = `<div class="paper"><p style="margin:0;color:var(--muted)">${esc(UI[lang].daily_empty)}</p></div>`;
+    box.innerHTML = `<div class="paper"><p style="margin:0;color:var(--muted)">${esc(t.daily_empty)}</p></div>`;
     return;
   }
-  box.innerHTML = DAILY_INDEX.map(d => `
-    <article class="paper">
-      <div class="paper-title">${esc(d.date)} · ${d.tier1_count} ${lang === "zh" ? "篇必看" : "Must-Read"} · ${d.tier2_count} ${lang === "zh" ? "篇速览" : "Quick Scan"}</div>
-      <div class="paper-meta"><a href="./data/daily/${esc(d.date)}.md" target="_blank">Markdown</a> · <a href="./data/daily/${esc(d.date)}.ris" download>RIS</a></div>
-      ${(d.highlights || []).map(h => `<div style="margin:6px 0">• <a href="${esc(h.url)}" target="_blank" rel="noopener"><strong>${esc(h.title)}</strong></a> — ${esc(h.authors)} (<em>${esc(h.journal)}</em>)</div>`).join("")}
-    </article>
-  `).join("");
+  box.innerHTML = DAILY_INDEX.map((d, dIdx) => {
+    const scans = d.quick_scan || [];
+    return `
+    <section class="daily-entry">
+      <div class="daily-head">
+        <div class="daily-date-group">
+          <span class="daily-date">${esc(d.date)}</span>
+          <span class="daily-counts">
+            <strong>${d.tier1_count}</strong> ${lang === "zh" ? "篇精读" : "Must-Read"}
+            &middot;
+            <strong>${d.tier2_count}</strong> ${lang === "zh" ? "篇速览" : "Quick Scan"}
+          </span>
+        </div>
+        <div class="daily-tools">
+          <a class="small-btn" href="./data/daily/${esc(d.date)}.ris" download style="text-decoration:none">${lang === "zh" ? "导出整期 RIS" : "Export RIS"}</a>
+          <a class="small-btn" href="./data/daily/${esc(d.date)}.md" target="_blank" rel="noopener" style="text-decoration:none">Markdown ↗</a>
+        </div>
+      </div>
+      ${(d.highlights || []).map((h, hIdx) => {
+        const topics = (h.topics || []).filter(x => x !== "关注学者").map(mapTopic);
+        return `
+        <article class="daily-item">
+          <a class="daily-item-title" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(fmtTitle(h.title))}</a>
+          <div class="daily-item-meta">
+            ${esc(h.authors)} &middot; <strong>${esc(h.journal)}</strong>
+          </div>
+          ${topics.length ? `<div class="kw-row" style="margin-top:6px">${topics.map(tp => `<span class="kw-chip" style="cursor:default">${esc(tp)}</span>`).join("")}</div>` : ""}
+          <div class="lit-actions" style="margin-top:8px">
+            <button class="act-btn" type="button" data-dailyris="${dIdx}:${hIdx}">${t.zotero_ris}</button>
+            <a class="act-link" href="${esc(h.url)}" target="_blank" rel="noopener">${t.publisher}</a>
+            ${h.oa ? `<a class="act-link oa" href="${esc(h.oa)}" target="_blank" rel="noopener">${t.free_pdf}</a>` : ""}
+          </div>
+        </article>`;
+      }).join("")}
+      ${scans.length ? `
+      <details class="daily-scan">
+        <summary>${lang === "zh" ? `展开其余 ${scans.length} 篇速览` : `Show ${scans.length} Quick Scan papers`}</summary>
+        <ul class="daily-scan-list">
+          ${scans.map(s => `
+            <li>
+              <span class="daily-scan-j">${esc(s.jc || s.journal || "")}</span>
+              <div>
+                <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(fmtTitle(s.title))}</a>
+                ${(s.topics && s.topics.length) ? `<span style="margin-left:8px;font-size:12px;color:var(--muted)">${esc(s.topics.filter(x => x !== "关注学者").map(mapTopic).join(" · "))}</span>` : ""}
+              </div>
+            </li>
+          `).join("")}
+        </ul>
+      </details>` : ""}
+    </section>`;
+  }).join("");
 }
+
+$("daily-container")?.addEventListener("click", e => {
+  const rb = e.target.closest("button[data-dailyris]");
+  if (!rb) return;
+  const [di, hi] = rb.dataset.dailyris.split(":").map(Number);
+  const d = DAILY_INDEX[di];
+  const h = d && d.highlights && d.highlights[hi];
+  if (!h) return;
+  const fakeRow = {
+    t: h.title, a: h.authors, j: h.journal, y: (d.date || "").slice(0, 4),
+    doi: h.doi || (h.url || "").replace(/^https?:\/\/doi\.org\//i, ""),
+    u: h.url, oa: h.oa || "", ab: "", tp: h.topics || [], kw: []
+  };
+  downloadRis([fakeRow], `daily_${d.date}_${hi + 1}.ris`);
+});
 
 $("lang-btn").addEventListener("click", () => {
   lang = lang === "en" ? "zh" : "en";
@@ -884,9 +951,9 @@ $("prev").addEventListener("click", () => { if (page > 0) { page--; renderList()
 $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderList(); window.scrollTo(0, 0); } });
 
 const loaders = [
-  fetch("./data/profile.json?v=3").then(r => r.json()),
-  fetch("./data/radar.json?v=8").then(r => r.json()),
-  fetch("./data/daily/index.json").then(r => r.json()).catch(() => []),
+  fetch("./data/profile.json?v=4").then(r => r.json()),
+  fetch("./data/radar.json?v=9").then(r => r.json()),
+  fetch("./data/daily/index.json?v=2").then(r => r.json()).catch(() => []),
   fetch("./data/code_data.json?v=4").then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
 ];
 if (WATCHLIST_MODE) {

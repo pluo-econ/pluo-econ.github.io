@@ -9,13 +9,266 @@
         "title": "A HARQ-based framework for forecasting large covariance matrices using high-frequency data",
         "authors": "Jinyu Kang; Cheng Liu; Jiarao Li",
         "journal": "Economics Letters",
-        "url": "https://doi.org/10.1016/j.econlet.2026.113363"
+        "url": "https://doi.org/10.1016/j.econlet.2026.113363",
+        "topics": [
+          "协方差矩阵"
+        ],
+        "oa": "https://doi.org/10.2139/ssrn.6595777"
       },
       {
         "title": "High-dimensional portfolio optimization with weight constraints: Forecasting models utilizing GARCH-EVT, R-vine copula, and SCAD penalty",
         "authors": "Jian Lv; Chenxu Wang; Wenyong Yuan",
         "journal": "International Journal of Forecasting",
-        "url": "https://doi.org/10.1016/j.ijforecast.2026.08.007"
+        "url": "https://doi.org/10.1016/j.ijforecast.2026.08.007",
+        "topics": [
+          "波动率 / GARCH",
+          "相关矩阵 / 依赖",
+          "组合风险 / 对冲"
+        ],
+        "oa": "https://doi.org/10.2139/ssrn.6292962"
+      }
+    ],
+    "quick_scan": [
+      {
+        "jc": "JoE",
+        "journal": "JoE",
+        "title": "Ordering-invariant multivariate stochastic volatility with applications to TVP-VARs",
+        "url": "https://doi.org/10.1016/j.jeconom.2026.106367",
+        "topics": [
+          "波动率",
+          "GARCH"
+        ]
+      },
+      {
+        "jc": "JoE",
+        "journal": "JoE",
+        "title": "Clustered network connectedness: A new measurement framework with application to global equity markets",
+        "url": "https://doi.org/10.1016/j.jeconom.2026.106243",
+        "topics": [
+          "组合风险",
+          "对冲"
+        ]
+      },
+      {
+        "jc": "JoE",
+        "journal": "JoE",
+        "title": "Long-term volatility shapes the stock market’s sensitivity to news",
+        "url": "https://doi.org/10.1016/j.jeconom.2025.106148",
+        "topics": [
+          "波动率",
+          "GARCH"
+        ]
+      },
+      {
+        "jc": "JoE",
+        "journal": "JoE",
+        "title": "What drives the volatility of professional stock return forecasts? Causal evidence from macro shocks",
+        "url": "https://doi.org/10.1016/j.jeconom.2026.106318",
+        "topics": [
+          "波动率",
+          "GARCH"
+        ]
+      },
+      {
+        "jc": "FRL",
+        "journal": "FRL",
+        "title": "Investor sentiment and corporate downside risk: evidence from machine-learning analysis of chinese listed firms",
+        "url": "https://doi.org/10.1016/j.frl.2026.111132",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "FRL",
+        "journal": "FRL",
+        "title": "The expected worst of 56: A sampling rule for expected shortfall",
+        "url": "https://doi.org/10.1016/j.frl.2026.111225",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "EL",
+        "journal": "EL",
+        "title": "Nonparametric systemic risk-driven portfolio selection",
+        "url": "https://doi.org/10.1016/j.econlet.2026.113349",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "IJF",
+        "journal": "IJF",
+        "title": "Combining value-at-risk and expected-shortfall forecasts via the model confidence set",
+        "url": "https://doi.org/10.1016/j.ijforecast.2026.09.011",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "IJF",
+        "journal": "IJF",
+        "title": "Modeling uncertainty in the covariance matrix for probabilistic forecast reconciliation",
+        "url": "https://doi.org/10.1016/j.ijforecast.2026.07.003",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "jc": "IJF",
+        "journal": "IJF",
+        "title": "Quantile forecast combination: An application to forecasting US GDP growth",
+        "url": "https://doi.org/10.1016/j.ijforecast.2026.06.003",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "CSDA",
+        "journal": "CSDA",
+        "title": "A penalized least-squares estimator for extreme-value models with multiple extreme directions",
+        "url": "https://doi.org/10.1016/j.csda.2026.108460",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "CSDA",
+        "journal": "CSDA",
+        "title": "A Bayesian multivariate extreme value mixture model",
+        "url": "https://doi.org/10.1016/j.csda.2026.108497",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险",
+          "相关矩阵",
+          "依赖"
+        ]
+      },
+      {
+        "jc": "JEF",
+        "journal": "JEF",
+        "title": "Chronicle of a death foretold: Does higher volatility anticipate corporate default?",
+        "url": "https://doi.org/10.1016/j.jempfin.2026.101811",
+        "topics": [
+          "波动率",
+          "GARCH"
+        ]
+      },
+      {
+        "jc": "JEF",
+        "journal": "JEF",
+        "title": "Forecasting state-level realized covariance with economic uncertainty",
+        "url": "https://doi.org/10.1016/j.jempfin.2026.101812",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "jc": "JEF",
+        "journal": "JEF",
+        "title": "Enhancing portfolio resilience to systemic risk: A neural network approach",
+        "url": "https://doi.org/10.1016/j.jempfin.2026.101798",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险",
+          "波动率",
+          "GARCH",
+          "相关矩阵",
+          "依赖"
+        ]
+      },
+      {
+        "jc": "JEF",
+        "journal": "JEF",
+        "title": "Beyond conditional second moments: Does nonparametric density modelling matter to portfolio allocation?",
+        "url": "https://doi.org/10.1016/j.jempfin.2026.101785",
+        "topics": [
+          "组合风险",
+          "对冲"
+        ]
+      },
+      {
+        "jc": "JBF",
+        "journal": "JBF",
+        "title": "Structural changes in energy commodity correlations and macroeconomic fundamentals: Advancing risk management in turbulent times",
+        "url": "https://doi.org/10.1016/j.jbankfin.2026.107866",
+        "topics": [
+          "相关矩阵",
+          "依赖",
+          "波动率",
+          "GARCH",
+          "VaR",
+          "ES",
+          "尾部风险",
+          "组合风险",
+          "对冲"
+        ]
+      },
+      {
+        "jc": "JBF",
+        "journal": "JBF",
+        "title": "Safe distance to systemic risk",
+        "url": "https://doi.org/10.1016/j.jbankfin.2026.107865",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "JBF",
+        "journal": "JBF",
+        "title": "Robust portfolio choice under a continuum of downside risk preferences",
+        "url": "https://doi.org/10.1016/j.jbankfin.2026.107845",
+        "topics": [
+          "VaR",
+          "ES",
+          "尾部风险"
+        ]
+      },
+      {
+        "jc": "IRFA",
+        "journal": "IRFA",
+        "title": "Beyond aggregate connectedness: Macro-financial shocks and the structural reorganization of cross-market tail spillover networks in China",
+        "url": "https://doi.org/10.1016/j.irfa.2026.105544",
+        "topics": [
+          "组合风险",
+          "对冲"
+        ]
+      },
+      {
+        "jc": "ET",
+        "journal": "ET",
+        "title": "SERIAL DEPENDENCE AND PERSISTENCE ROBUST INFERENCE IN PREDICTIVE REGRESSIONS",
+        "url": "https://doi.org/10.1017/s0266466626100747",
+        "topics": [
+          "波动率",
+          "GARCH"
+        ]
+      },
+      {
+        "jc": "JEDC",
+        "journal": "JEDC",
+        "title": "Cognitive biases generate endogenous volatility in welfare",
+        "url": "https://doi.org/10.1016/j.jedc.2026.105475",
+        "topics": [
+          "波动率",
+          "GARCH"
+        ]
       }
     ]
   }

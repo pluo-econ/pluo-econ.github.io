@@ -19,6 +19,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 ROOT      = Path(__file__).resolve().parents[1]
 CFG_DIR   = ROOT / "config"
@@ -263,6 +264,232 @@ def send_email_digest(
     print(f"[EMAIL] Sent digest to {email_to}: {subject}", flush=True)
 
 
+def harvest_working_papers(
+    seen_dois: set[str],
+    existing_titles: set[str],
+    start_date: str,
+    errors: list[str],
+    max_per_source: int = 120,
+) -> tuple[list[dict], int]:
+    """Harvest recent English working papers from arXiv, NBER, Tinbergen Institute, and SSRN.
+
+    Uses strict title-level keyword matching to keep high signal-to-noise ratio.
+    """
+    results: list[dict] = []
+    wp_ok = 0
+
+    def maybe_add(
+        title: str,
+        authors: str,
+        venue: str,
+        jc: str,
+        pub_date: str,
+        doi: str,
+        url: str,
+        oa: str,
+        abstract: str,
+        kws: list[str] | None = None,
+    ) -> None:
+        ti = plain(title)
+        if not ti or EXCLUDE.search(ti):
+            return
+        dl = (doi or "").strip().lower()
+        tl = re.sub(r"\W+", "", ti.lower())
+        if (dl and dl in seen_dois) or (tl in existing_titles):
+            return
+        # Strict title-level match for working papers to prevent catalog noise
+        tm = [k for k, rx in RE.items() if rx.search(ti)]
+        if not tm:
+            return
+        ab = plain(abstract)
+        tags, priority, basis = classify(ti, ab, is_scholar=False)
+        if not tags:
+            return
+        if dl:
+            seen_dois.add(dl)
+        existing_titles.add(tl)
+        results.append({
+            "t": ti,
+            "a": authors,
+            "j": venue,
+            "jc": jc,
+            "d": pub_date or TODAY_CST,
+            "y": (pub_date or TODAY_CST)[:4],
+            "doi": dl,
+            "u": url or (f"https://doi.org/{dl}" if dl else ""),
+            "oa": oa,
+            "c": None,
+            "p": priority,
+            "tp": tags,
+            "kw": (kws or [])[:5],
+            "sc": f"工作论文（{jc}）",
+            "fs": [],
+            "ab": ab[:900],
+            "ev": basis,
+            "rec": False,
+            "rn": "",
+            "gi": False,
+        })
+
+    # 1. arXiv (econ.EM, q-fin.ST, q-fin.RM, stat.ME)
+    try:
+        q = urllib.parse.quote("(cat:econ.EM OR cat:q-fin.ST OR cat:q-fin.RM OR cat:stat.ME)")
+        arxiv_url = (
+            f"http://export.arxiv.org/api/query?search_query={q}"
+            f"&sortBy=submittedDate&sortOrder=descending&start=0&max_results={min(max_per_source, 200)}"
+        )
+        req = urllib.request.Request(
+            arxiv_url,
+            headers={"User-Agent": "PluoEconLiteratureRadar/1.0 (mailto:pluoszu@gmail.com)"},
+        )
+        with urllib.request.urlopen(req, timeout=35) as r:
+            xml_bytes = r.read()
+        root = ET.fromstring(xml_bytes)
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        for entry in root.findall("a:entry", ns):
+            pub = (entry.findtext("a:published", "", ns) or "")[:10]
+            if pub and pub < start_date:
+                continue
+            eid = (entry.findtext("a:id", "", ns) or "").strip()
+            aid = eid.split("/abs/")[-1].split("v")[0] if "/abs/" in eid else ""
+            title = entry.findtext("a:title", "", ns) or ""
+            summary = entry.findtext("a:summary", "", ns) or ""
+            authors = "; ".join(
+                (au.findtext("a:name", "", ns) or "").strip()
+                for au in entry.findall("a:author", ns)
+                if (au.findtext("a:name", "", ns) or "").strip()
+            )
+            cats = [c.attrib.get("term", "") for c in entry.findall("a:category", ns)][:3]
+            doi = f"10.48550/arxiv.{aid}" if aid else ""
+            pdf_u = f"https://arxiv.org/pdf/{aid}.pdf" if aid else ""
+            maybe_add(
+                title=title,
+                authors=authors,
+                venue=f"arXiv ({cats[0]})" if cats else "arXiv",
+                jc="arXiv",
+                pub_date=pub,
+                doi=doi,
+                url=eid,
+                oa=pdf_u,
+                abstract=summary,
+                kws=cats,
+            )
+        wp_ok += 1
+    except Exception as e:
+        errors.append(f"WP arXiv: {str(e)[:80]}")
+
+    # 2. NBER Working Papers (Crossref prefix 10.3386)
+    try:
+        nber_url = "https://api.crossref.org/prefixes/10.3386/works?" + urllib.parse.urlencode({
+            "filter": f"from-pub-date:{start_date}",
+            "rows": min(max_per_source, 200),
+            "sort": "published",
+            "order": "desc",
+            "select": "DOI,title,author,published,issued,abstract",
+        })
+        raw = get_json(nber_url, timeout=40)
+        for x in raw.get("message", {}).get("items", []):
+            doi = (x.get("DOI") or "").strip().lower()
+            title = " ".join(x.get("title", []))
+            authors = "; ".join(
+                " ".join(filter(None, [a.get("given"), a.get("family")])) or a.get("name", "")
+                for a in x.get("author", [])
+            )
+            pub = get_date(x, "published") or get_date(x, "issued") or TODAY_CST
+            maybe_add(
+                title=title,
+                authors=authors,
+                venue="NBER Working Paper",
+                jc="NBER",
+                pub_date=pub,
+                doi=doi,
+                url=f"https://doi.org/{doi}" if doi else "",
+                oa="",
+                abstract=x.get("abstract", ""),
+            )
+        wp_ok += 1
+    except Exception as e:
+        errors.append(f"WP NBER: {str(e)[:80]}")
+
+    # 3. Tinbergen Institute Discussion Papers (OpenAlex)
+    try:
+        ti_url = "https://api.openalex.org/works?" + urllib.parse.urlencode({
+            "filter": f"from_publication_date:{start_date},primary_location.source.id:S4306401271",
+            "search": "volatility OR GARCH OR covariance OR correlation OR score-driven OR tail risk OR VaR",
+            "per-page": min(max_per_source, 100),
+            "sort": "publication_date:desc",
+            "select": "id,doi,title,publication_date,authorships,open_access,primary_location,abstract_inverted_index,keywords",
+        })
+        raw = get_json(ti_url, timeout=35)
+        for w in raw.get("results", []):
+            doi = (w.get("doi") or "").replace("https://doi.org/", "").replace("http://doi.org/", "").strip().lower()
+            loc = w.get("primary_location") or {}
+            authors = "; ".join(
+                (a.get("author") or {}).get("display_name", "")
+                for a in w.get("authorships", [])
+                if (a.get("author") or {}).get("display_name")
+            )
+            kws = [k.get("display_name", "").strip() for k in (w.get("keywords") or []) if k.get("display_name")][:5]
+            maybe_add(
+                title=w.get("title") or "",
+                authors=authors,
+                venue="Tinbergen Institute / RePEc",
+                jc="Tinbergen",
+                pub_date=w.get("publication_date") or TODAY_CST,
+                doi=doi,
+                url=f"https://doi.org/{doi}" if doi else (loc.get("landing_page_url") or w.get("id", "")),
+                oa=(w.get("open_access") or {}).get("oa_url") or loc.get("pdf_url") or "",
+                abstract=reconstruct_abstract(w.get("abstract_inverted_index")),
+                kws=kws,
+            )
+        wp_ok += 1
+    except Exception as e:
+        errors.append(f"WP Tinbergen: {str(e)[:80]}")
+
+    # 4. SSRN Working Papers (Crossref prefix 10.2139, focused econometrics queries)
+    try:
+        ssrn_queries = [
+            "GARCH MGARCH score-driven GAS volatility",
+            "covariance matrix correlation matrix high-dimensional",
+            "value-at-risk expected shortfall tail risk connectedness",
+        ]
+        for sq in ssrn_queries:
+            ssrn_url = "https://api.crossref.org/prefixes/10.2139/works?" + urllib.parse.urlencode({
+                "query.title": sq,
+                "filter": f"from-pub-date:{start_date}",
+                "rows": 50,
+                "sort": "published",
+                "order": "desc",
+                "select": "DOI,title,author,published,issued,abstract",
+            })
+            raw = get_json(ssrn_url, timeout=40)
+            for x in raw.get("message", {}).get("items", []):
+                doi = (x.get("DOI") or "").strip().lower()
+                title = " ".join(x.get("title", []))
+                authors = "; ".join(
+                    " ".join(filter(None, [a.get("given"), a.get("family")])) or a.get("name", "")
+                    for a in x.get("author", [])
+                )
+                pub = get_date(x, "published") or get_date(x, "issued") or TODAY_CST
+                maybe_add(
+                    title=title,
+                    authors=authors,
+                    venue="SSRN Working Paper",
+                    jc="SSRN",
+                    pub_date=pub,
+                    doi=doi,
+                    url=f"https://doi.org/{doi}" if doi else "",
+                    oa="",
+                    abstract=x.get("abstract", ""),
+                )
+            time.sleep(0.25)
+        wp_ok += 1
+    except Exception as e:
+        errors.append(f"WP SSRN: {str(e)[:80]}")
+
+    return results, wp_ok
+
+
 def main() -> None:
     if "--test-email" in sys.argv:
         radar = json.loads((DATA_DIR / "radar.json").read_text(encoding="utf-8"))
@@ -423,8 +650,14 @@ def main() -> None:
         except Exception as e:
             errors.append(f"OpenAlex {s['name']}: {str(e)[:80]}")
 
+    # 3. English working papers (arXiv, NBER, Tinbergen/RePEc, SSRN)
+    existing_titles = {re.sub(r"\W+", "", (r.get("t") or "").lower()) for r in radar["rows"]}
+    for r in new_scholar_works + new_journal_candidates:
+        existing_titles.add(re.sub(r"\W+", "", (r.get("t") or "").lower()))
+    new_wp_works, wp_ok = harvest_working_papers(seen_dois, existing_titles, START_DATE, errors)
+
     # Merge new items
-    all_new = new_scholar_works + [x for x in new_journal_candidates if x["doi"] not in existing_row_dois]
+    all_new = new_scholar_works + [x for x in new_journal_candidates if x["doi"] not in existing_row_dois] + new_wp_works
     tier1 = [x for x in all_new if x["fs"] or x["p"].startswith("A")]
     tier2 = [x for x in all_new if x not in tier1]
 
@@ -441,7 +674,7 @@ def main() -> None:
         radar["stats"]["retrieved_unique"] = len(seen_dois)
     (DATA_DIR / "radar.json").write_text(json.dumps(radar, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    health = f"检查完成：{j_ok}/{len(journals_cfg)} 刊、{s_ok}/{len(scholars_cfg)} 学者"
+    health = f"检查完成：{j_ok}/{len(journals_cfg)} 刊、{s_ok}/{len(scholars_cfg)} 学者、{wp_ok}/4 工作论文源"
     if errors:
         health += f"（{len(errors)} 项接口异常）"
 
@@ -544,8 +777,26 @@ def main() -> None:
         "tier2_count": len(tier2),
         "health": health,
         "highlights": [
-            {"title": r["t"], "authors": r["a"], "journal": r["j"], "url": r["u"]}
-            for r in tier1[:5]
+            {
+                "title": r["t"],
+                "authors": r["a"],
+                "journal": r["j"],
+                "url": r["u"],
+                "doi": r.get("doi", ""),
+                "oa": r.get("oa", ""),
+                "topics": r.get("tp", []),
+            }
+            for r in tier1[:8]
+        ],
+        "quick_scan": [
+            {
+                "jc": r.get("jc", ""),
+                "journal": r.get("j", ""),
+                "title": r["t"],
+                "url": r["u"],
+                "topics": r.get("tp", []),
+            }
+            for r in tier2[:50]
         ],
     })
     idx_file.write_text(json.dumps(daily_idx[:90], ensure_ascii=False, indent=2), encoding="utf-8")

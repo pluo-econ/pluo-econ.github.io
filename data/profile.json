@@ -9,6 +9,10 @@
     "zh": "深圳大学经济学院 博士后"
   },
   "email": "pluoszu@gmail.com",
+  "collab": {
+    "en": "Open to research collaboration — feel free to reach out by email if our research interests align.",
+    "zh": "欢迎研究兴趣相近的学者与同行交流合作，随时邮件联系。"
+  },
   "visitor_api": "https://pluo-visitor-log.pluoszu.workers.dev",
   "title": {
     "en": "Financial Econometrics & Risk Research",
