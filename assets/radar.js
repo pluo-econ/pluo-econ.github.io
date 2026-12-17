@@ -17,6 +17,98 @@ const PRIO_EN = {
   "C 索引补漏待核验": "C · Index Match"
 };
 
+const UI = {
+  en: {
+    lang_btn: "中文",
+    lbl_interests: "Research Interests",
+    lbl_total: "29-Journal Records",
+    lbl_sel: "Screened Candidates",
+    lbl_core: "Core Method (A)",
+    lbl_gas: "GAS / ISD Hits",
+    tab_catalog: "Catalog",
+    tab_daily: "Daily Digests",
+    tab_scholars: "20 Scholars",
+    q_ph: "Search title, authors, DOI, GAS, ISD...",
+    f_scholar: "All Scholars",
+    f_scholar_any: "★ Watchlist Only",
+    f_scholar_ext: "Working Papers & External",
+    f_topic: "All Topics",
+    f_year: "All Years",
+    f_priority: "All Priorities",
+    sort_new: "Newest First",
+    sort_old: "Oldest First",
+    sort_priority: "Core Method First",
+    sort_cited: "Most Cited",
+    lbl_rec: "Priority Reading",
+    reading_list: n => `Reading List (${n})`,
+    showing_list: n => `Showing Reading List (${n}) ×`,
+    copy_dois: "Copy DOIs (Zotero)",
+    copied_dois: n => `Copied ${n} DOIs!`,
+    export_ris: "Export RIS",
+    prev: "Prev",
+    next: "Next",
+    matched: n => `${n.toLocaleString()} matching papers`,
+    cited: n => `Cited ${n}`,
+    view_abs: "View abstract",
+    add_list: "+ Reading List",
+    saved: "✓ Saved",
+    copy_doi: "Copy DOI",
+    copied: "Copied!",
+    zotero_ris: "Zotero (.ris)",
+    publisher: "Publisher ↗",
+    free_pdf: "Free PDF ↗",
+    gscholar: "Google Scholar ↗",
+    daily_empty: "No incremental daily digests yet. The automated GitHub Action runs daily at 13:00 CST (05:00 UTC) and publishes new papers here whenever detected.",
+    filter_papers: "Filter papers →",
+    updated: d => `Updated ${d || "—"}`
+  },
+  zh: {
+    lang_btn: "EN",
+    lbl_interests: "研究兴趣",
+    lbl_total: "29 刊去重题录",
+    lbl_sel: "筛选文献总数",
+    lbl_core: "核心方法 (A)",
+    lbl_gas: "GAS / ISD 命中",
+    tab_catalog: "文献目录",
+    tab_daily: "每日简报",
+    tab_scholars: "20 位学者",
+    q_ph: "搜索标题、作者、DOI、GAS、ISD...",
+    f_scholar: "全部学者",
+    f_scholar_any: "★ 仅看关注学者",
+    f_scholar_ext: "工作论文与刊外文献",
+    f_topic: "全部主题",
+    f_year: "全部年份",
+    f_priority: "全部优先级",
+    sort_new: "按日期最新",
+    sort_old: "按日期最早",
+    sort_priority: "按核心方法优先",
+    sort_cited: "按被引数最高",
+    lbl_rec: "优先阅读",
+    reading_list: n => `想读清单 (${n})`,
+    showing_list: n => `仅看想读清单 (${n}) ×`,
+    copy_dois: "复制 DOI (Zotero)",
+    copied_dois: n => `已复制 ${n} 条 DOI！`,
+    export_ris: "导出 RIS",
+    prev: "上一页",
+    next: "下一页",
+    matched: n => `共匹配 ${n.toLocaleString()} 篇文献`,
+    cited: n => `被引 ${n}`,
+    view_abs: "查看摘要",
+    add_list: "+ 想读清单",
+    saved: "✓ 已加入",
+    copy_doi: "复制 DOI",
+    copied: "已复制！",
+    zotero_ris: "导入 Zotero (.ris)",
+    publisher: "出版社 ↗",
+    free_pdf: "免费 PDF ↗",
+    gscholar: "谷歌学术 ↗",
+    daily_empty: "暂无增量日报记录。每日北京时间 13:00（UTC 05:00）云端自动检查 29 刊与关注学者的新增论文，有新增时自动发布到此页面。",
+    filter_papers: "查看论文 →",
+    updated: d => `更新于 ${d || "—"}`
+  }
+};
+
+let lang = localStorage.getItem("pluo_lang") || "en";
 let PROFILE = null;
 let DATA = null;
 let SCHOLARS = [];
@@ -29,7 +121,43 @@ const PAGE_SIZE = 35;
 const SAVED_KEY = "luopan_zotero_saved_v1";
 let savedSet = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
 
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
 const rowKey = r => (r.doi ? r.doi.toLowerCase() : r.t);
+
+const mapTopic = t => (lang === "zh" ? t : (TOPIC_EN[t] || t));
+const mapPrio  = p => (lang === "zh" ? (p === "B 关注学者论文" ? "B 主题相关候选" : p) : (PRIO_EN[p] || p));
+const cleanAbs = s => String(s || "").replace(/^(?:abstract|summary)\s*[:.\-–—]?\s+/i, "").trim();
+
+const MINOR_WORDS = new Set(["of", "and", "in", "on", "for", "to", "the", "with", "by", "at", "a", "an", "from", "as", "or", "nor", "but", "per", "via", "into", "over", "under"]);
+function capToken(token, forceCap) {
+  if (!token) return "";
+  if (/[A-Z]{2,}/.test(token) || /^[a-z][A-Z]/.test(token)) return token;
+  if (token.includes("-") || token.includes("‐") || token.includes("–")) {
+    return token.split(/([-‐–])/).map((part, i) => {
+      if (part === "-" || part === "‐" || part === "–") return part;
+      return capToken(part, forceCap && i === 0);
+    }).join("");
+  }
+  const m = token.match(/^([^A-Za-z]*)([A-Za-z]+)(.*)$/);
+  if (!m) return token;
+  const [, pre, core, post] = m;
+  if (!forceCap && MINOR_WORDS.has(core.toLowerCase())) return pre + core.toLowerCase() + post;
+  return pre + core.charAt(0).toUpperCase() + core.slice(1) + post;
+}
+function fmtTitle(s) {
+  const words = String(s || "").trim().split(/\s+/);
+  let afterColon = false;
+  return words.map((w, idx) => {
+    const forceCap = idx === 0 || idx === words.length - 1 || afterColon;
+    const out = capToken(w, forceCap);
+    afterColon = /[:?!—]$/.test(w);
+    return out;
+  }).join(" ");
+}
+function fmtKw(s) { return fmtTitle(s); }
 
 function persistSaved() {
   localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet]));
@@ -39,9 +167,8 @@ function persistSaved() {
 function updateSavedBtn() {
   const btn = $("btn-toggle-saved");
   if (!btn) return;
-  btn.textContent = showSavedOnly
-    ? `Showing Reading List (${savedSet.size}) ×`
-    : `Reading List (${savedSet.size})`;
+  const t = UI[lang];
+  btn.textContent = showSavedOnly ? t.showing_list(savedSet.size) : t.reading_list(savedSet.size);
   btn.style.background = showSavedOnly ? "var(--accent)" : "var(--surface)";
   btn.style.color = showSavedOnly ? "#ffffff" : "var(--accent)";
 }
@@ -53,7 +180,7 @@ function buildRisItem(r) {
   if (r.oa) out += `L1  - ${r.oa}\n`;
   if (r.ab) out += `AB  - ${cleanAbs(r.ab).replace(/\r?\n/g, " ")}\n`;
   for (const a of (r.a || "").split("; ")) if (a) out += `AU  - ${a}\n`;
-  const kws = (r.kw && r.kw.length) ? r.kw : (r.tp || []).filter(x => x !== "关注学者").map(mapTopic);
+  const kws = (r.kw && r.kw.length) ? r.kw : (r.tp || []).filter(x => x !== "关注学者").map(x => TOPIC_EN[x] || x);
   for (const k of kws) out += `KW  - ${fmtKw(k)}\n`;
   return out + "ER  - \n";
 }
@@ -81,62 +208,30 @@ function buildCoins(r) {
   return params.toString();
 }
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-}[c]));
-
-const mapTopic = t => TOPIC_EN[t] || t;
-const cleanAbs = s => String(s || "").replace(/^(?:abstract|summary)\s*[:.\-–—]?\s+/i, "").trim();
-const mapPrio  = p => PRIO_EN[p] || p;
-const MINOR_WORDS = new Set(["of", "and", "in", "on", "for", "to", "the", "with", "by", "at", "a", "an", "from", "as", "or", "nor", "but", "per", "via", "into", "over", "under"]);
-function capToken(token, forceCap) {
-  if (!token) return "";
-  if (/[A-Z]{2,}/.test(token) || /^[a-z][A-Z]/.test(token)) return token;
-  if (token.includes("-") || token.includes("‐") || token.includes("–")) {
-    return token.split(/([-‐–])/).map((part, i) => {
-      if (part === "-" || part === "‐" || part === "–") return part;
-      return capToken(part, forceCap && i === 0);
-    }).join("");
-  }
-  const m = token.match(/^([^A-Za-z]*)([A-Za-z]+)(.*)$/);
-  if (!m) return token;
-  const [, pre, core, post] = m;
-  if (!forceCap && MINOR_WORDS.has(core.toLowerCase())) return pre + core.toLowerCase() + post;
-  return pre + core.charAt(0).toUpperCase() + core.slice(1) + post;
-}
-function fmtTitle(s) {
-  const words = String(s || "").trim().split(/\s+/);
-  let afterColon = false;
-  return words.map((w, idx) => {
-    const forceCap = idx === 0 || idx === words.length - 1 || afterColon;
-    const out = capToken(w, forceCap);
-    afterColon = /[:?!—]$/.test(w);
-    return out;
-  }).join(" ");
-}
-function fmtKw(s) {
-  return fmtTitle(s);
-}
-
 function renderHeader() {
   if (!PROFILE) return;
-  document.title = `${PROFILE.name} · ${PROFILE.title}`;
-  $("radar-title").textContent = PROFILE.title;
+  const name = typeof PROFILE.name === "object" ? PROFILE.name[lang] : PROFILE.name;
+  const title = typeof PROFILE.title === "object" ? PROFILE.title[lang] : PROFILE.title;
+  const aff = typeof PROFILE.affiliation === "object" ? PROFILE.affiliation[lang] : PROFILE.affiliation;
+  const ints = Array.isArray(PROFILE.interests) ? PROFILE.interests : (PROFILE.interests[lang] || []);
+
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = `${name} · ${title}`;
+  $("radar-title").textContent = title;
   const byline = $("author-byline");
   if (byline) {
-    const parts = [esc(PROFILE.name)];
-    if (PROFILE.affiliation) parts.push(esc(PROFILE.affiliation));
+    const parts = [esc(name)];
+    if (aff) parts.push(esc(aff));
     if (PROFILE.email) parts.push(`<a href="mailto:${esc(PROFILE.email)}" style="color:var(--muted);border-bottom:1px dotted #b8c4cf">${esc(PROFILE.email)}</a>`);
     byline.innerHTML = parts.join(" &middot; ");
   }
-  $("interests-list").innerHTML = (PROFILE.interests || [])
-    .map(x => `<li>${esc(x)}</li>`)
-    .join("");
+  $("interests-list").innerHTML = ints.map(x => `<li>${esc(x)}</li>`).join("");
 }
 
 function populateFilters() {
   const rows = DATA.rows;
+  const prevTopic = $("f-topic").value;
+  const prevPrio  = $("f-priority").value;
   const fill = (id, vals, rev = false) => {
     const sel = $(id);
     while (sel.options.length > 1) sel.remove(1);
@@ -153,9 +248,50 @@ function populateFilters() {
     const names = [...new Set(rows.flatMap(r => r.fs || []))].sort();
     for (const n of names) sel.add(new Option(n, n));
   }
+  if (prevTopic) $("f-topic").value = "";
+  if (prevPrio) $("f-priority").value = "";
+}
+
+function applyLang() {
+  const t = UI[lang];
+  $("lang-btn").textContent = t.lang_btn;
+  $("lbl-interests").textContent = t.lbl_interests;
+  $("lbl-total").textContent = t.lbl_total;
+  $("lbl-sel").textContent = t.lbl_sel;
+  $("lbl-core").textContent = t.lbl_core;
+  $("lbl-gas").textContent = t.lbl_gas;
+  $("tab-catalog").textContent = t.tab_catalog;
+  $("tab-daily").textContent = t.tab_daily;
+  $("tab-scholars").textContent = t.tab_scholars;
+  $("q").placeholder = t.q_ph;
+  $("f-scholar").options[0].text = t.f_scholar;
+  $("f-scholar").options[1].text = t.f_scholar_any;
+  $("f-scholar").options[2].text = t.f_scholar_ext;
+  $("f-topic").options[0].text = t.f_topic;
+  $("f-year").options[0].text = t.f_year;
+  $("f-priority").options[0].text = t.f_priority;
+  $("f-sort").options[0].text = t.sort_new;
+  $("f-sort").options[1].text = t.sort_old;
+  $("f-sort").options[2].text = t.sort_priority;
+  $("f-sort").options[3].text = t.sort_cited;
+  $("lbl-rec").textContent = t.lbl_rec;
+  $("btn-copy-dois").textContent = t.copy_dois;
+  $("btn-export-ris").textContent = t.export_ris;
+  $("prev").textContent = t.prev;
+  $("next").textContent = t.next;
+  renderHeader();
+  updateSavedBtn();
+  if (DATA) {
+    $("footer-updated").textContent = t.updated(DATA.updated_at);
+    populateFilters();
+    renderScholars();
+    renderDaily();
+    renderList();
+  }
 }
 
 function renderList() {
+  const t = UI[lang];
   const q = $("q").value.trim().toLowerCase();
   const scholar = WATCHLIST_MODE ? $("f-scholar").value : "";
   const topic = $("f-topic").value;
@@ -165,8 +301,8 @@ function renderList() {
   const sort = $("f-sort").value;
 
   filtered = DATA.rows.filter(r => {
-    const topicsEn = (r.tp || []).filter(x => x !== "关注学者").map(mapTopic);
-    const prioEn   = mapPrio(r.p);
+    const topicsLbl = (r.tp || []).filter(x => x !== "关注学者").map(mapTopic);
+    const prioLbl   = mapPrio(r.p);
     const scholarMatch =
       !scholar ||
       (scholar === "__ANY__" ? (r.fs && r.fs.length > 0) :
@@ -175,11 +311,11 @@ function renderList() {
     return (
       (!showSavedOnly || savedSet.has(rowKey(r))) &&
       scholarMatch &&
-      (!topic || topicsEn.includes(topic)) &&
+      (!topic || topicsLbl.includes(topic)) &&
       (!year || r.y === year) &&
-      (!prio || prioEn === prio) &&
+      (!prio || prioLbl === prio) &&
       (!rec || r.rec) &&
-      (!q || [r.t, r.a, r.doi, r.ab, topicsEn.join(" "), (r.kw || []).join(" ")].join(" ").toLowerCase().includes(q))
+      (!q || [r.t, r.a, r.doi, r.ab, topicsLbl.join(" "), (r.kw || []).join(" ")].join(" ").toLowerCase().includes(q))
     );
   });
 
@@ -192,14 +328,14 @@ function renderList() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   if (page >= totalPages) page = totalPages - 1;
-  $("match-count").textContent = `${filtered.length.toLocaleString()} matching papers`;
+  $("match-count").textContent = t.matched(filtered.length);
   $("page-info").textContent = `${page + 1} / ${totalPages}`;
   $("prev").disabled = page === 0;
   $("next").disabled = (page + 1) * PAGE_SIZE >= filtered.length;
 
   const slice = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
   $("lit-list").innerHTML = slice.map(r => {
-    const topicsEn = (r.tp || []).filter(x => x !== "关注学者").map(mapTopic);
+    const topicsEn = (r.tp || []).filter(x => x !== "关注学者").map(x => TOPIC_EN[x] || x);
     const kwsShow  = (r.kw && r.kw.length) ? r.kw.slice(0, 5) : topicsEn.slice(0, 4);
     const key      = rowKey(r);
     const isSaved  = savedSet.has(key);
@@ -210,7 +346,7 @@ function renderList() {
       <div class="lit-meta">
         ${esc(r.a)}<br>
         <strong>${esc(r.j)}</strong> · ${esc(r.d)}
-        ${r.c != null ? ` · Cited ${r.c}` : ""}
+        ${r.c != null ? ` · ${t.cited(r.c)}` : ""}
       </div>
       ${kwsShow.length ? `
       <div class="kw-row">
@@ -218,16 +354,16 @@ function renderList() {
       </div>` : ""}
       ${r.ab ? `
       <details>
-        <summary>View abstract</summary>
+        <summary>${t.view_abs}</summary>
         <p class="lit-abs">${esc(cleanAbs(r.ab))}</p>
       </details>` : ""}
       <div class="lit-actions">
-        <button class="act-btn${isSaved ? " saved" : ""}" type="button" data-save="${esc(key)}">${isSaved ? "✓ Saved" : "+ Reading List"}</button>
-        ${r.doi ? `<button class="act-btn" type="button" data-copydoi="${esc(r.doi)}">Copy DOI</button>` : ""}
-        <button class="act-btn" type="button" data-ris="${esc(key)}" title="Download RIS with metadata, abstract, keywords & PDF link for Zotero">Zotero (.ris)</button>
-        <a class="act-link" href="${esc(r.u)}" target="_blank" rel="noopener">Publisher ↗</a>
-        ${r.oa ? `<a class="act-link oa" href="${esc(r.oa)}" target="_blank" rel="noopener">Free PDF ↗</a>` : ""}
-        <a class="act-link muted" href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.t)}" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <button class="act-btn${isSaved ? " saved" : ""}" type="button" data-save="${esc(key)}">${isSaved ? t.saved : t.add_list}</button>
+        ${r.doi ? `<button class="act-btn" type="button" data-copydoi="${esc(r.doi)}">${t.copy_doi}</button>` : ""}
+        <button class="act-btn" type="button" data-ris="${esc(key)}">${t.zotero_ris}</button>
+        <a class="act-link" href="${esc(r.u)}" target="_blank" rel="noopener">${t.publisher}</a>
+        ${r.oa ? `<a class="act-link oa" href="${esc(r.oa)}" target="_blank" rel="noopener">${t.free_pdf}</a>` : ""}
+        <a class="act-link muted" href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.t)}" target="_blank" rel="noopener">${t.gscholar}</a>
       </div>
     </article>
   `;
@@ -244,7 +380,7 @@ function renderScholars() {
       <td>${esc(s.affiliation)}</td>
       <td style="font-family:var(--font-mono);font-size:12.5px"><a href="https://openalex.org/${esc(s.openalex_id)}" target="_blank" rel="noopener">${esc(s.openalex_id)}</a></td>
       <td>${counts[s.id] ?? "—"}</td>
-      <td><button class="small-btn" type="button" onclick="jumpScholar('${esc(s.name).replace(/'/g, "\\'")}')">Filter papers →</button></td>
+      <td><button class="small-btn" type="button" onclick="jumpScholar('${esc(s.name).replace(/'/g, "\\'")}')">${esc(UI[lang].filter_papers)}</button></td>
     </tr>
   `).join("");
 }
@@ -258,33 +394,26 @@ window.jumpScholar = function (name) {
   window.scrollTo(0, 0);
 };
 
-function renderJournals() {
-  const jc = DATA.stats.journal_counts || {};
-  $("journals-tbody").innerHTML = Object.entries(jc).map(([code, s]) => `
-    <tr>
-      <td style="font-family:var(--font-mono);font-weight:600">${esc(code)}</td>
-      <td>${esc(s.journal)}</td>
-      <td>${s.retrieved.toLocaleString()}</td>
-      <td>${s.selected.toLocaleString()}</td>
-      <td>${s.with_abstract.toLocaleString()}</td>
-    </tr>
-  `).join("");
-}
-
 function renderDaily() {
   const box = $("daily-container");
   if (!DAILY_INDEX.length) {
-    box.innerHTML = `<div class="paper"><p style="margin:0;color:var(--muted)">No incremental daily digests yet. The automated GitHub Action runs daily at 13:00 CST (05:00 UTC) and publishes new papers here whenever detected.</p></div>`;
+    box.innerHTML = `<div class="paper"><p style="margin:0;color:var(--muted)">${esc(UI[lang].daily_empty)}</p></div>`;
     return;
   }
   box.innerHTML = DAILY_INDEX.map(d => `
     <article class="paper">
-      <div class="paper-title">${esc(d.date)} · ${d.tier1_count} Must-Read · ${d.tier2_count} Quick Scan</div>
+      <div class="paper-title">${esc(d.date)} · ${d.tier1_count} ${lang === "zh" ? "篇必看" : "Must-Read"} · ${d.tier2_count} ${lang === "zh" ? "篇速览" : "Quick Scan"}</div>
       <div class="paper-meta"><a href="./data/daily/${esc(d.date)}.md" target="_blank">Markdown</a> · <a href="./data/daily/${esc(d.date)}.ris" download>RIS</a></div>
       ${(d.highlights || []).map(h => `<div style="margin:6px 0">• <a href="${esc(h.url)}" target="_blank" rel="noopener"><strong>${esc(h.title)}</strong></a> — ${esc(h.authors)} (<em>${esc(h.journal)}</em>)</div>`).join("")}
     </article>
   `).join("");
 }
+
+$("lang-btn").addEventListener("click", () => {
+  lang = lang === "en" ? "zh" : "en";
+  localStorage.setItem("pluo_lang", lang);
+  applyLang();
+});
 
 $("lit-list").addEventListener("click", e => {
   const kwBtn = e.target.closest("button[data-kw]");
@@ -318,9 +447,8 @@ $("lit-list").addEventListener("click", e => {
   if (doiBtn) {
     const doi = doiBtn.dataset.copydoi;
     navigator.clipboard?.writeText(doi).then(() => {
-      const old = doiBtn.textContent;
-      doiBtn.textContent = "Copied!";
-      setTimeout(() => { doiBtn.textContent = old; }, 1200);
+      doiBtn.textContent = UI[lang].copied;
+      setTimeout(() => { doiBtn.textContent = UI[lang].copy_doi; }, 1200);
     });
   }
 });
@@ -340,8 +468,8 @@ $("btn-copy-dois").addEventListener("click", () => {
   if (!dois) return;
   navigator.clipboard?.writeText(dois).then(() => {
     const btn = $("btn-copy-dois");
-    btn.textContent = `Copied ${dois.split("\n").length} DOIs!`;
-    setTimeout(() => { btn.textContent = "Copy DOIs (Zotero)"; }, 1800);
+    btn.textContent = UI[lang].copied_dois(dois.split("\n").length);
+    setTimeout(() => { btn.textContent = UI[lang].copy_dois; }, 1800);
   });
 });
 
@@ -374,7 +502,7 @@ $("prev").addEventListener("click", () => { if (page > 0) { page--; renderList()
 $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderList(); window.scrollTo(0, 0); } });
 
 const loaders = [
-  fetch("./data/profile.json").then(r => r.json()),
+  fetch("./data/profile.json?v=2").then(r => r.json()),
   fetch("./data/radar.json?v=4").then(r => r.json()),
   fetch("./data/daily/index.json").then(r => r.json()).catch(() => [])
 ];
@@ -397,12 +525,6 @@ Promise.all(loaders).then(([profileData, radarData, dailyIdx, scholarsCfg]) => {
   $("st-sel").textContent = DATA.rows.length.toLocaleString();
   $("st-core").textContent = DATA.rows.filter(r => (r.p || "").startsWith("A")).length.toLocaleString();
   $("st-gas").textContent = DATA.rows.filter(r => (r.tp || []).some(t => t.startsWith("GAS /") || t.startsWith("ISD"))).length.toLocaleString();
-  $("footer-updated").textContent = `Updated ${DATA.updated_at || "—"}`;
 
-  renderHeader();
-  populateFilters();
-  renderScholars();
-  renderDaily();
-  updateSavedBtn();
-  renderList();
+  applyLang();
 });

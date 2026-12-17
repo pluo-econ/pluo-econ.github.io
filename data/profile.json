@@ -1,15 +1,32 @@
 {
   "site_domain": "pluo-econ.github.io",
-  "name": "Pan Luo",
-  "affiliation": "Postdoctoral Researcher, College of Economics, Shenzhen University",
+  "name": {
+    "en": "Pan Luo",
+    "zh": "罗攀"
+  },
+  "affiliation": {
+    "en": "Postdoctoral Researcher, College of Economics, Shenzhen University",
+    "zh": "深圳大学经济学院 博士后"
+  },
   "email": "pluoszu@gmail.com",
-  "title": "Financial Econometrics & Risk Research",
-  "subtitle": "",
-  "interests": [
-    "GARCH / MGARCH",
-    "Correlation & Block Correlation Matrices",
-    "Score-Driven (GAS) & Implicit Score-Driven (ISD) Models",
-    "Heavy Tails & Tail Risk (VaR / ES)",
-    "Risk Networks & Tail Connectedness"
-  ]
+  "title": {
+    "en": "Financial Econometrics & Risk Research",
+    "zh": "金融计量与风险研究文献"
+  },
+  "interests": {
+    "en": [
+      "GARCH / MGARCH",
+      "Correlation & Block Correlation Matrices",
+      "Score-Driven (GAS) & Implicit Score-Driven (ISD) Models",
+      "Heavy Tails & Tail Risk (VaR / ES)",
+      "Risk Networks & Tail Connectedness"
+    ],
+    "zh": [
+      "GARCH / MGARCH",
+      "相关矩阵与块相关矩阵",
+      "得分驱动（GAS）与隐式得分驱动（ISD）模型",
+      "厚尾分布与尾部风险（VaR / ES）",
+      "风险网络与尾部连通性"
+    ]
+  }
 }
