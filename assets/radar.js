@@ -307,7 +307,7 @@ function renderHeader() {
       const linkText = lang === "zh" ? "邮件联系" : "get in touch";
       collabEl.innerHTML = lang === "zh"
         ? `如果对以上方向感兴趣，欢迎随时 <a href="mailto:${esc(PROFILE.email)}" style="color:var(--accent);border-bottom:1px dotted var(--accent)">${linkText}</a> 交流与合作。`
-        : `Always happy to connect and collaborate on these topics &mdash; feel free to <a href="mailto:${esc(PROFILE.email)}" style="color:var(--accent);border-bottom:1px dotted var(--accent)">${linkText}</a>.`;
+        : `Always happy to discuss ideas or collaborate on these topics &mdash; feel free to <a href="mailto:${esc(PROFILE.email)}" style="color:var(--accent);border-bottom:1px dotted var(--accent)">${linkText}</a>.`;
     } else {
       collabEl.textContent = collabTxt;
     }
