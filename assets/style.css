@@ -110,7 +110,7 @@ main {
 }
 
 .motto-quote {
-  margin: 14px 0 22px;
+  margin: 14px 0 10px;
   padding: 0;
   text-align: left;
   border: none;
@@ -126,6 +126,71 @@ main {
 }
 .motto-quote span + span {
   margin-top: 2px;
+}
+
+.poem-box {
+  margin: 0 0 22px;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+}
+.poem-box summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--accent);
+  transition: opacity 0.15s;
+}
+.poem-box summary::-webkit-details-marker { display: none; }
+.poem-box summary:hover { opacity: 0.8; }
+.poem-box summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 2px;
+}
+.poem-box[open] summary::after {
+  content: "▴";
+}
+.poem-line {
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.poem-attr {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.poem-body {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, rgba(15, 98, 102, 0.035) 0%, rgba(15, 98, 102, 0) 90%);
+  max-width: 520px;
+}
+.poem-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+}
+.poem-date {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.poem-body p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: #243742;
+  letter-spacing: 0.05em;
+}
+.poem-body p:last-child {
+  margin-bottom: 0;
 }
 
 .interests-row {
