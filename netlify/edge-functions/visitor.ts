@@ -9,6 +9,7 @@ import { getStore } from "https://esm.sh/@netlify/blobs@8";
 
 const ALLOWED_ORIGINS = new Set([
   "https://pluo-econ.github.io",
+  "https://pluo-econ-github-io.netlify.app",
   "http://localhost:8765",
   "http://127.0.0.1:8765",
 ]);

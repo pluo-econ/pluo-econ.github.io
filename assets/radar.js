@@ -953,27 +953,41 @@ for (const id of ["q", "f-scholar", "f-journal", "f-topic", "f-year", "f-priorit
 $("prev").addEventListener("click", () => { if (page > 0) { page--; renderList(); window.scrollTo(0, 0); } });
 $("next").addEventListener("click", () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderList(); window.scrollTo(0, 0); } });
 
-const loaders = [
-  fetch("./data/profile.json?v=5", { cache: "no-cache" }).then(r => r.json()),
-  fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json())),
-  fetch("./data/daily/index.json", { cache: "no-cache" }).then(r => r.json()).catch(() => []),
-  fetch("./data/code_data.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ updated_at: "", rows: [] }))
-];
-if (WATCHLIST_MODE) {
-  loaders.push(fetch("./config/scholars.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ scholars: [] })));
-  loaders.push(fetch("./config/journals.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ journals: [] })));
-  loaders.push(fetch("./data/zh_radar.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ updated_at: "", rows: [] })));
+let FULL_ARCHIVE_PROMISE = null;
+function loadFullArchive() {
+  if (FULL_ARCHIVE_LOADED || FULL_ARCHIVE_PROMISE) return FULL_ARCHIVE_PROMISE;
+  FULL_ARCHIVE_PROMISE = fetch("./data/radar.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(full => {
+      if (!full || !Array.isArray(full.rows)) return;
+      const prevTopic = $("f-topic").value;
+      const prevYear = $("f-year").value;
+      const prevPrio = $("f-priority").value;
+      const prevSch = $("f-scholar") ? $("f-scholar").value : "";
+      const prevJ = $("f-journal") ? $("f-journal").value : "";
+      DATA = full;
+      FULL_ARCHIVE_LOADED = true;
+      populateFilters();
+      if (prevTopic) $("f-topic").value = prevTopic;
+      if (prevYear) $("f-year").value = prevYear;
+      if (prevPrio) $("f-priority").value = prevPrio;
+      if (prevSch && $("f-scholar")) $("f-scholar").value = prevSch;
+      if (prevJ && $("f-journal")) $("f-journal").value = prevJ;
+      renderJournals();
+      renderList();
+    })
+    .catch(() => {});
+  return FULL_ARCHIVE_PROMISE;
 }
 
-Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholarsCfg, journalsCfg, zhData]) => {
+// Fast first paint: ONLY block on profile.json + lightweight radar_recent.json (~38 KB gzipped)
+Promise.all([
+  fetch("./data/profile.json?v=5", { cache: "no-cache" }).then(r => r.json()),
+  fetch("./data/radar_recent.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : fetch("./data/radar.json").then(x => x.json()))
+]).then(([profileData, radarData]) => {
   PROFILE = profileData;
   DATA = radarData;
   FULL_ARCHIVE_LOADED = !radarData.is_recent_slice;
-  DAILY_INDEX = dailyIdx || [];
-  CODE_DATA = codeData || { updated_at: "", rows: [] };
-  SCHOLARS = (scholarsCfg && scholarsCfg.scholars) || [];
-  JOURNALS = (journalsCfg && journalsCfg.journals) || [];
-  ZH_DATA = zhData || { updated_at: "", rows: [] };
 
   if (WATCHLIST_MODE) {
     $("f-scholar").style.display = "";
@@ -989,33 +1003,20 @@ Promise.all(loaders).then(([profileData, radarData, dailyIdx, codeData, scholars
   $("st-core").textContent = (st.core_count != null ? st.core_count : DATA.rows.filter(r => (r.p || "").startsWith("A")).length).toLocaleString();
   $("st-gas").textContent = (st.gas_count != null ? st.gas_count : DATA.rows.filter(r => (r.tp || []).some(t => t.startsWith("GAS /") || t.startsWith("ISD"))).length).toLocaleString();
 
-  populateCodeFilters();
-  populateZhFilters();
   applyLang();
   initVisitors();
 
-  // Silently hydrate full 1982-2026 archive in the background after instant first paint
+  // Load secondary tabs asynchronously without blocking first paint
+  fetch("./data/daily/index.json", { cache: "no-cache" }).then(r => r.json()).then(d => { DAILY_INDEX = d || []; renderDaily(); }).catch(() => {});
+  fetch("./data/code_data.json", { cache: "no-cache" }).then(r => r.json()).then(d => { CODE_DATA = d || { updated_at: "", rows: [] }; populateCodeFilters(); applyLang(); }).catch(() => {});
+  if (WATCHLIST_MODE) {
+    fetch("./config/scholars.json", { cache: "no-cache" }).then(r => r.json()).then(d => { SCHOLARS = (d && d.scholars) || []; renderScholars(); }).catch(() => {});
+    fetch("./config/journals.json", { cache: "no-cache" }).then(r => r.json()).then(d => { JOURNALS = (d && d.journals) || []; populateFilters(); renderJournals(); }).catch(() => {});
+    fetch("./data/zh_radar.json", { cache: "no-cache" }).then(r => r.json()).then(d => { ZH_DATA = d || { updated_at: "", rows: [] }; populateZhFilters(); renderZh(); }).catch(() => {});
+  }
+
+  // Hydrate full 1982-2026 archive after 1.5s idle (so it never competes with first paint or Visitor Log)
   if (!FULL_ARCHIVE_LOADED) {
-    fetch("./data/radar.json")
-      .then(r => r.ok ? r.json() : null)
-      .then(full => {
-        if (!full || !Array.isArray(full.rows)) return;
-        const prevTopic = $("f-topic").value;
-        const prevYear = $("f-year").value;
-        const prevPrio = $("f-priority").value;
-        const prevSch = $("f-scholar") ? $("f-scholar").value : "";
-        const prevJ = $("f-journal") ? $("f-journal").value : "";
-        DATA = full;
-        FULL_ARCHIVE_LOADED = true;
-        populateFilters();
-        if (prevTopic) $("f-topic").value = prevTopic;
-        if (prevYear) $("f-year").value = prevYear;
-        if (prevPrio) $("f-priority").value = prevPrio;
-        if (prevSch && $("f-scholar")) $("f-scholar").value = prevSch;
-        if (prevJ && $("f-journal")) $("f-journal").value = prevJ;
-        renderJournals();
-        renderList();
-      })
-      .catch(() => {});
+    setTimeout(loadFullArchive, 1500);
   }
 });

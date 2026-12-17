@@ -676,8 +676,8 @@ def main() -> None:
     radar["stats"]["gas_count"]  = sum(1 for r in radar["rows"] if any(t.startswith("GAS /") or t.startswith("ISD") for t in (r.get("tp") or [])))
     (DATA_DIR / "radar.json").write_text(json.dumps(radar, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # Write lightweight first-paint slice (~400 newest rows) for fast loading in mainland China
-    recent_rows = sorted(radar["rows"], key=lambda r: r.get("d") or "", reverse=True)[:400]
+    # Write lightweight first-paint slice (~120 newest rows, ~38 KB gzipped) for instant loading in mainland China
+    recent_rows = sorted(radar["rows"], key=lambda r: r.get("d") or "", reverse=True)[:120]
     radar_recent = {
         "updated_at": radar["updated_at"],
         "is_recent_slice": True,
