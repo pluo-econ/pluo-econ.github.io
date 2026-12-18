@@ -2,10 +2,10 @@ name: Daily Literature Radar Update
 
 on:
   schedule:
-    # 01:00 Beijing Time (UTC+8) = 17:00 UTC -> silent website update (queues Tier-1 for 13:00 email)
-    - cron: "0 17 * * *"
-    # 13:00 Beijing Time (UTC+8) = 05:00 UTC -> website update + single daily email digest
-    - cron: "0 5 * * *"
+    # 00:23 Beijing Time (UTC+8) = 16:23 UTC -> silent website update (queues Tier-1 for 12:23 email)
+    - cron: "23 16 * * *"
+    # 12:23 Beijing Time (UTC+8) = 04:23 UTC -> website update + Data & Code + single daily email digest
+    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       send_test_email:
@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run incremental update (29 journals + 24 scholars + 13:00 Data & Code)
+      - name: Run incremental update (39 journals + 24 scholars + 4 WP sources + daily Data & Code)
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
@@ -38,7 +38,7 @@ jobs:
         run: |
           if [ "${{ inputs.send_test_email }}" = "true" ]; then
             python3 scripts/daily_update.py --test-email
-          elif [ "${{ github.event.schedule }}" = "0 17 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "23 16 * * *" ]; then
             python3 scripts/daily_update.py --no-email
           else
             python3 scripts/daily_update.py
