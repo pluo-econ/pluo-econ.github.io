@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-19",
+    "tier1_count": 0,
+    "tier2_count": 2,
+    "health": "检查完成：39/39 刊、24/24 学者、4/4 工作论文源",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "StatComp",
+        "journal": "Statistics and Computing",
+        "title": "Scan statistics for nonhomogeneous Poisson processes with extreme-value calibration and application to CNV detection",
+        "url": "https://doi.org/10.1007/s11222-026-11074-6",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (econ.EM)",
+        "title": "The Discrete-Continuous Choice Neural Network (DCC-NN): A Neural Network-Assisted Kuhn-Tucker Demand Model",
+        "url": "http://arxiv.org/abs/2612.29377v1",
+        "topics": [
+          "波动率 / GARCH",
+          "VaR / ES / 尾部风险"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "tier1_count": 2,
     "tier2_count": 7,

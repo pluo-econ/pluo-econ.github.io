@@ -1,0 +1,23 @@
+TY  - JOUR
+TI  - Scan statistics for nonhomogeneous Poisson processes with extreme-value calibration and application to CNV detection
+JO  - Statistics and Computing
+PY  - 2026
+DO  - 10.1007/s11222-026-11074-6
+UR  - https://doi.org/10.1007/s11222-026-11074-6
+AU  - Asanka R. Duwage
+AU  - Tung-Lung Wu
+KW  - VaR / ES / 尾部风险
+ER  - 
+
+TY  - JOUR
+TI  - The Discrete-Continuous Choice Neural Network (DCC-NN): A Neural Network-Assisted Kuhn-Tucker Demand Model
+JO  - arXiv (econ.EM)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.29377
+UR  - http://arxiv.org/abs/2612.29377v1
+L1  - https://arxiv.org/pdf/2612.29377.pdf
+AB  - Kuhn-Tucker demand models, such as the multiple discrete-continuous extreme value (MDCEV) model, require the analyst to fix the baseline utility a priori, and a misspecification carries over to predicted demand, corners, elasticities and welfare. This paper proposes the discrete-continuous choice neural network (DCC-NN), which adds a neural network shared across goods to the baseline utility of the MDCEV and keeps its likelihood, error term and budget constraint, hence its corner probabilities and compensating variation, so that it nests the MDCEV. It is compared with the MDCEV on eight synthetic datasets and three observed datasets (UK time use, Canadian recreation and Chilean food expenditure), each with a pseudo-synthetic twin. Where only the baseline utility of the MDCEV is misspecified, the DCC-NN recovers 77% to 91% of the log-likelihood that the MDCEV loses against the true model 
+AU  - José Ignacio Hernández
+KW  - econ.EM
+KW  - stat.ML
+ER  - 
