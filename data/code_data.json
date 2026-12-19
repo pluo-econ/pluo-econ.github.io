@@ -1,9 +1,62 @@
 {
-  "updated_at": "2026-12-17",
-  "count": 258,
-  "paper_replications": 217,
+  "updated_at": "2026-12-19",
+  "count": 270,
+  "paper_replications": 229,
   "model_packages": 41,
   "rows": [
+    {
+      "id": "zenodo:25404153",
+      "title": "Derived data and analysis code for a compartment-resolved joint-support framework for eGFR loci across the renal tubule and glomerulus",
+      "desc": "Lu, Beiji; Cheng, Jian; Han, Meng; Ma, Cao; Zhao, Yunlong · Version 2.1.0 replaces the genome-wide LD-aware (GLS) refit with a layer that is reproducible from the archived code and that reports the numerical conditioning of every estimate. Changes relative to 1.0.0 data/gls_refit",
+      "url": "https://zenodo.org/records/25404153",
+      "paper_url": "",
+      "author": "Lu, Beiji",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-19",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:25292762",
+      "title": "Replication Package for A Frequency-Decomposed Time-Varying Connectedness Algorithm for Systemic Risk Spillover Estimation in Financial Return Networks",
+      "desc": "Heryana, Nono; Mayasari, Rini · This replication package accompanies the research article entitled “A Frequency-Decomposed Time-Varying Connectedness Algorithm for Systemic Risk Spillover Estimation in Financial Return Networks.” It supports computational reproducibility, methodo",
+      "url": "https://zenodo.org/records/25292762",
+      "paper_url": "",
+      "author": "Heryana, Nono",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "2026-12-16",
+      "topics": [
+        "Volatility / GARCH",
+        "Risk Networks"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:25240302",
+      "title": "MacroEconometricModels.jl",
+      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
+      "url": "https://zenodo.org/records/25240302",
+      "paper_url": "",
+      "author": "Chung, Wookyung",
+      "category": "Paper Replication",
+      "lang": "Julia",
+      "stars": null,
+      "updated": "2026-12-15",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk",
+        "Risk Networks"
+      ],
+      "source": "Zenodo"
+    },
     {
       "id": "gh:bashtage/arch",
       "title": "bashtage/arch",
@@ -13,12 +66,78 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1721,
+      "stars": 1723,
       "updated": "2026-12-14",
       "topics": [
         "Volatility / GARCH"
       ],
       "source": "GitHub"
+    },
+    {
+      "id": "zenodo:25183581",
+      "title": "Replication package for: Tail connectedness in quantile VARs: a calibrated benchmark, with an application to geopolitical risk and Turkish and global assets",
+      "desc": "YOLCU, MEHMET · Replication code for the manuscript \"Tail connectedness in quantile VARs: a calibrated benchmark, with an application to geopolitical risk and Turkish and global assets\", submitted to Computational Economics (manuscript submitted for publication).",
+      "url": "https://zenodo.org/records/25183581",
+      "paper_url": "",
+      "author": "YOLCU, MEHMET",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-14",
+      "topics": [
+        "Risk Networks"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:25179513",
+      "title": "Replication code and results for \"Spectral distances to criticality measure damping, not proximity to a bifurcation\"",
+      "desc": "Li, Yuhong · Scripts and numerical results reproducing every number in the Letter to the Editor \"Spectral distances to criticality measure damping, not proximity to a bifurcation\", a comment on Sooter et al., Proc. Natl. Acad. Sci. U.S.A. 123, e2526984123 (2026). The archive cont",
+      "url": "https://zenodo.org/records/25179513",
+      "paper_url": "",
+      "author": "Li, Yuhong",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-14",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:25046397",
+      "title": "Replication materials for Energy-Stock Co-movement in the Early 2020 Equity Sell-Off",
+      "desc": "Rahman, Md Ashikur; Hossain, Md. Javed; Tuhin, Md Kamrul Hasan; Nobi, Ashadun · Manuscript and replication materials for the revised study of weekly energy-stock co-movement and portfolio diversification in early 2020. Version 3 adds model-based interval calibration under stochas",
+      "url": "https://zenodo.org/records/25046397",
+      "paper_url": "",
+      "author": "Rahman, Md Ashikur",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-10",
+      "topics": [
+        "Volatility / GARCH",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:25046806",
+      "title": "Replication package for \"The three dividends of American energy dominance: Economic, consumer, and strategic returns to the U.S. energy boom, with a forecast to 2027\"",
+      "desc": "Sikder, Pranta · Replication package for Sikder, P. (2026), \"The three dividends of American energy dominance: Economic, consumer, and strategic returns to the U.S. energy boom, with a forecast to 2027\", Energy Sources, Part B: Economics, Planning, and Policy, 21(1), 2767057. The",
+      "url": "https://zenodo.org/records/25046806",
+      "paper_url": "",
+      "author": "Sikder, Pranta",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "2026-12-10",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "Zenodo"
     },
     {
       "id": "dv:doi:10.7910/DVN/9CAKEQ",
@@ -54,6 +173,22 @@
       "source": "ZBW / JAE Data Archive"
     },
     {
+      "id": "zenodo:24772089",
+      "title": "Replication package for \"The Price of Conditional Independence: Structural Model Risk in Credit Portfolios\"",
+      "desc": "Goudarzi, Mostafa · Code, archived results and data for the paper \"The Price of Conditional Independence: Structural Model Risk in Credit Portfolios\" (Mostafa Goudarzi). The package reproduces the theory checks for the expected-shortfall ceiling and floor of exchangeable default ",
+      "url": "https://zenodo.org/records/24772089",
+      "paper_url": "",
+      "author": "Goudarzi, Mostafa",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-03",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo"
+    },
+    {
       "id": "dv:doi:10.7910/DVN/J7JWXM",
       "title": "Replication Data for: Specification Choices and the Interpretation of Predictive Evidence",
       "desc": "Cid Moreno, Jorge; Cid Moreno, Jorge · Two competent researchers using the same data can defend different headlines about an information source. We examine how this happens when their benchmarks and representations answer different predictive questions. A claim–comparison protoco",
@@ -85,6 +220,72 @@
         "VaR / ES / Tail Risk"
       ],
       "source": "Harvard Dataverse"
+    },
+    {
+      "id": "zenodo:24718580",
+      "title": "Replication code and summary covariance matrix for: Dual Filial Piety, Relational Interdependence, and Bidimensional Resilience in Japanese Adolescents",
+      "desc": "Xu, Ziwei · Self-contained Python 3.12.11 analysis code and summary-moment verification package accompanying the manuscript Dual Filial Piety, Relational Interdependence, and Bidimensional Resilience in Japanese Adolescents: A Three-Wave Multi-Informant RI-CLPM and Latent Discrep",
+      "url": "https://zenodo.org/records/24718580",
+      "paper_url": "",
+      "author": "Xu, Ziwei",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "2026-12-01",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:24616044",
+      "title": "Replication-support data for: Social Interaction Deficiency in Human-AI Collaboration: An Empirical Study of Design Professionals Using Structural Equation Modeling and Machine Learning",
+      "desc": "Teng, Jian; Lee, Shaw-mung · Aggregated and derived replication-support data for the manuscript \"Social Interaction Deficiency in Human-AI Collaboration: An Empirical Study of Design Professionals Using Structural Equation Modeling and Machine Learning\" (N = 536 design profession",
+      "url": "https://zenodo.org/records/24616044",
+      "paper_url": "",
+      "author": "Teng, Jian",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-11-28",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:24535691",
+      "title": "Territorial health-professional training capacity and health-system activity in Chile, 2009-2025: analytic panel, analysis code and documentation",
+      "desc": "Suazo Galdames, Iván Claudio; Chaple Gil, Alain Manuel · Region-by-professional-area-by-year panel for the 16 Chilean regions, 2009 to 2025, built to test whether the territorial expansion of health-professional education translates into profession-specific health-service activit",
+      "url": "https://zenodo.org/records/24535691",
+      "paper_url": "",
+      "author": "Suazo Galdames, Iván Claudio",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-11-25",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zenodo:24443331",
+      "title": "Replication code for \"Regime Information in Minimum-Variance Portfolio Selection: Characterisation, Statistical Tests and Empirical Assessment\"",
+      "desc": "Ozon, Rodrigo Hermont; Reynoso-Meza, Gilberto · R code and result tables that reproduce every number of the paper \"Regime Information in Minimum-Variance Portfolio Selection: Characterisation, Statistical Tests and Empirical Assessment\" (Rodrigo Hermont Ozon and Gilberto Reynoso-",
+      "url": "https://zenodo.org/records/24443331",
+      "paper_url": "",
+      "author": "Ozon, Rodrigo Hermont",
+      "category": "Paper Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "2026-11-22",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo"
     },
     {
       "id": "dv:doi:10.7910/DVN/JQHEP8",
