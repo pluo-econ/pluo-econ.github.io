@@ -1,0 +1,16 @@
+TY  - JOUR
+TI  - Predicting Inflation Using Observation-Driven Neural Network Ensembles
+JO  - VU Research Portal
+PY  - 2026
+UR  - https://hdl.handle.net/1871.1/98b4e19b-8734-42bc-9566-cef5b5f8e89e
+L1  - https://hdl.handle.net/1871.1/98b4e19b-8734-42bc-9566-cef5b5f8e89e
+AB  - We propose an observation-driven neural network framework in which the parameters change over time using an updating scheme based on past forecast errors. The framework combines the flexibility of neural networks with observation-driven parameter dynamics, allowing for online learning without repeated re-estimation. To address sensitivity to hyperparameter choices, we combine neural networks with different configurations using weights estimated by recursive least squares. We derive sufficient conditions for invertibility of a restricted neural network filter and establish consistency and asymptotic forecast optimality of the recursively estimated combination weights. We apply the framework to multi-horizon U.S. inflation forecasting using predictors from FRED-MD and evaluate its performance against a broad set of machine learning benchmarks. Our method improves out-of-sample forecast acc
+AU  - Sicco Kooiker
+AU  - Janneke van Brummelen
+AU  - Julia Schaumburg
+KW  - inflation forecasting
+KW  - observation-driven models
+KW  - neural network ensembles
+KW  - recursive least squares
+KW  - multi-horizon forecasting
+ER  - 

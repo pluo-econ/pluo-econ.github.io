@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-20",
+    "tier1_count": 1,
+    "tier2_count": 0,
+    "health": "检查完成：39/39 刊、24/24 学者、4/4 工作论文源",
+    "highlights": [
+      {
+        "title": "Predicting Inflation Using Observation-Driven Neural Network Ensembles",
+        "authors": "Sicco Kooiker; Janneke van Brummelen; Julia Schaumburg",
+        "journal": "VU Research Portal",
+        "url": "https://hdl.handle.net/1871.1/98b4e19b-8734-42bc-9566-cef5b5f8e89e",
+        "doi": "",
+        "oa": "https://hdl.handle.net/1871.1/98b4e19b-8734-42bc-9566-cef5b5f8e89e",
+        "topics": [
+          "关注学者"
+        ]
+      }
+    ],
+    "quick_scan": []
+  },
+  {
     "date": "2026-12-19",
     "tier1_count": 0,
     "tier2_count": 2,
