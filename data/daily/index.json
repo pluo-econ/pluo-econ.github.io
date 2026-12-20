@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-21",
+    "tier1_count": 0,
+    "tier2_count": 1,
+    "health": "检查完成：39/39 刊、24/24 学者、4/4 工作论文源",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "AE",
+        "journal": "Applied Economics",
+        "title": "Connectedness and portfolio implications in the digital finance ecosystem: cryptocurrencies, FinTech, and gold during major crises",
+        "url": "https://doi.org/10.1080/00036846.2026.2780704",
+        "topics": [
+          "组合风险 / 对冲"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "tier1_count": 1,
     "tier2_count": 0,
