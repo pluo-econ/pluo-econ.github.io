@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
 Incremental daily updater for luopan.com/radar.
-Checks the last 30 days of 29 target journals (Crossref, print + electronic ISSNs)
-and 20 followed scholars (OpenAlex), deduplicates against data/baseline.json,
+Checks the last 30 days of configured target journals (Crossref, print + electronic ISSNs)
+and followed scholars (OpenAlex), deduplicates against data/baseline.json,
 enriches missing abstracts via OpenAlex, updates data/radar.json, and writes
 a structured daily digest to data/daily/YYYY-MM-DD.{md,ris} when new items arrive.
 """
+
+from __future__ import annotations
 
 from email.message import EmailMessage
 from pathlib import Path
@@ -543,7 +545,7 @@ def main() -> None:
             TODAY_CST,
             sample,
             total_new=len(sample),
-            health="测试模式：29/29 刊、20/20 学者正常",
+            health="测试模式：仅测试邮件投递，未执行本次来源抓取",
             ris_bytes=ris_bytes,
             is_test=True,
         )
