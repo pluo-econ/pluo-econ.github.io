@@ -1,14 +1,530 @@
 TY  - JOUR
-TI  - Connectedness and portfolio implications in the digital finance ecosystem: cryptocurrencies, FinTech, and gold during major crises
-JO  - Applied Economics
+TI  - Dynamic graph-attention forecasting of bank tail risk: Evidence from Chinese listed banks
+JO  - Finance Research Letters
+PY  - 2027
+DO  - 10.1016/j.frl.2026.110609
+UR  - https://doi.org/10.1016/j.frl.2026.110609
+AU  - Shuyun Wu
+AU  - Qiang Guo
+AU  - Chengfeng Tao
+AU  - Weiwei Zhu
+KW  - Chinese listed banks
+KW  - early warning indicators
+KW  - banking supervision
+KW  - financial contagion
+KW  - multimodal fusion
+ER  - 
+
+TY  - JOUR
+TI  - Reassessing inference on ESG portfolio frontiers: Dependence and statistical significance
+JO  - Finance Research Letters
+PY  - 2027
+DO  - 10.1016/j.frl.2026.111179
+UR  - https://doi.org/10.1016/j.frl.2026.111179
+L1  - https://www.sciencedirect.com/science/article/pii/S1544612326017058/pdf
+AB  - Studies of ESG and portfolio performance often compare efficient frontiers of ESG-sorted portfolios and test differences across frontier points. We show that treating these points as independent observations can produce misleading significance. Using daily data for 50 NYSE and 50 Borsa Italiana stocks over 2021–2025, we build frontiers by market, year, ESG pillar and decile and estimate decile associations with causal forests and OLS. Denser frontier grids inflate naïve t -statistics approximately in proportion to the square root of the number of points, without adding return data. When firms’ ESG trajectories are randomly reassigned, naïve inference finds at least one significant pillar–market interaction in 90%–95% of samples. Portfolio-level clustering reduces grid sensitivity and rejection rates but leaves residual distortions. We propose a simple diagnostic protocol: vary grid densi
+AU  - Fabio Demaria
+KW  - ESG portfolios
+KW  - efficient frontier
+KW  - permutation tests
+KW  - grid density
+KW  - statistical significance
+ER  - 
+
+TY  - JOUR
+TI  - Cross‐sectional Gravity Models, PPML Estimation, and the Bias Correction of the Two‐Way Cluster‐Robust Standard Errors*
+JO  - Oxford Bulletin of Economics and Statistics
+PY  - 2023
+DO  - 10.1111/obes.12553
+UR  - https://doi.org/10.1111/obes.12553
+L1  - https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/obes.12553
+AB  - In cross‐section gravity models the two‐way cluster‐robust standard errors of the Poisson pseudo maximum likelihood (PPML) estimates tend to be considerably downward biased. However, two‐way clustering can be avoided if intra‐cluster correlation is induced by country‐specific trade shocks with uniform pass through (equi‐correlation) and the gravity model includes exporter and importer country fixed effects. In this case the pseudo‐within‐transformation of the PPML estimator projects out the corresponding components of the disturbances. In Monte Carlo simulations the Pustejovsky and Tipton (2018) bias correction for independent disturbances (i.e. ignoring clustering) reveals just a small downward bias of the estimated standard errors and confidence intervals with nearly correct coverage rates. Under deviations from equi‐correlation the bias is somewhat larger, but still comparable to the 
+AU  - Michael Pfaffermayr
+KW  - Poisson pseudo-maximum likelihood
+KW  - intra-cluster correlation
+KW  - Monte Carlo simulation
+KW  - international trade
+ER  - 
+
+TY  - JOUR
+TI  - Cross‐sectional Gravity Models, PPML Estimation, and the Bias Correction of the Two‐Way Cluster‐Robust Standard Errors*
+JO  - Oxford Bulletin of Economics and Statistics
+PY  - 2023
+DO  - 10.1111/obes.12553
+UR  - https://doi.org/10.1111/obes.12553
+L1  - https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/obes.12553
+AB  - In cross‐section gravity models the two‐way cluster‐robust standard errors of the Poisson pseudo maximum likelihood (PPML) estimates tend to be considerably downward biased. However, two‐way clustering can be avoided if intra‐cluster correlation is induced by country‐specific trade shocks with uniform pass through (equi‐correlation) and the gravity model includes exporter and importer country fixed effects. In this case the pseudo‐within‐transformation of the PPML estimator projects out the corresponding components of the disturbances. In Monte Carlo simulations the Pustejovsky and Tipton (2018) bias correction for independent disturbances (i.e. ignoring clustering) reveals just a small downward bias of the estimated standard errors and confidence intervals with nearly correct coverage rates. Under deviations from equi‐correlation the bias is somewhat larger, but still comparable to the 
+AU  - Michael Pfaffermayr
+KW  - Poisson pseudo-maximum likelihood
+KW  - intra-cluster correlation
+KW  - Monte Carlo simulation
+KW  - international trade
+ER  - 
+
+TY  - JOUR
+TI  - Tensor decomposed factor loadings for time-varying covariance estimation and counterfactual imputation
+JO  - arXiv (stat.ME)
 PY  - 2026
-DO  - 10.1080/00036846.2026.2780704
-UR  - https://doi.org/10.1080/00036846.2026.2780704
-AU  - Mrs Faryal
-AU  - Ifran Khan
-AU  - Chin Man Chui
-AU  - Cody Yu-Ling Hsiao
-AU  - Huangbao Gui
-AU  - Ziqi Chen
-KW  - 组合风险 / 对冲
+DO  - 10.48550/arxiv.2612.16609
+UR  - http://arxiv.org/abs/2612.16609v1
+L1  - https://arxiv.org/pdf/2612.16609.pdf
+AB  - Factor models are a common tool for covariance estimation and counterfactual imputation in panel data settings, where data are assumed to depend on a small number of latent factors. A standard assumption of this approach is that the unit specific loadings remain constant in time, implying the same between-unit covariance structure at all time points. When this assumption fails, covariance estimates and estimates of causal effects will be biased. We propose a novel factor analysis model that incorporates a smoothly varying time-varying factor loadings matrix. The main contribution is to model this temporal variation using tensor decomposition techniques and B-spline approximations, retaining a parsimonious and low-dimensional representation of the time-varying loadings. We show how standard shrinkage priors can be adapted to jointly infer the number of factors and the tensor rank, and out
+AU  - Luke Hardcastle
+AU  - Arkaprava Roy
+AU  - Pantelis Samartsidis
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Quantum Algorithms for High-Dimensional Covariance Matrix Estimation: Statistical Accuracy and Computational Cost
+JO  - arXiv (quant-ph)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.14825
+UR  - http://arxiv.org/abs/2612.14825v1
+L1  - https://arxiv.org/pdf/2612.14825.pdf
+AB  - We review quantum algorithms for estimating high-dimensional covariance matrices from classical observations. Using principal orthogonal complement thresholding (POET) as a benchmark, we compare quantum and classical costs at numerical tolerances derived from statistical error rates. We derive entrywise error bounds for two ways of using an approximate factor subspace. When the leading eigenvalues dominate, our bound for least-squares regression on the estimated scores allows larger subspace errors than our bound for direct reconstruction. In 100 simulated panels, we rotated the leading subspace towards three variables. Under the default hard threshold, subtracting the directly fitted common covariance yielded six positive-definite estimates. Projecting out the factors or refitting the loadings by least squares yielded 100 each. With few factors, forming all residual covariances can cost
+AU  - Ali Habibnia
+AU  - Houman Kazemzadeh
+KW  - quant-ph
+KW  - stat.CO
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Random-Subspace Ensembles for Hierarchical Archimedean Copulas
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.14769
+UR  - http://arxiv.org/abs/2612.14769v1
+L1  - https://arxiv.org/pdf/2612.14769.pdf
+AB  - Hierarchical Archimedean copulas (HACs) provide an interpretable representation of non-exchangeable multivariate dependence, but estimating a full hierarchy can become statistically unstable and computationally demanding in high dimensions. We propose a random-subspace ensemble of HACs fitted to subsets of variables and embedded into the full dimension by adding independent margins. The resulting copula mixture provides both a regularized dependence estimator and structural diagnostics based on co-clustering and subtree frequencies. We establish its validity and characterize the shrinkage induced by the independence embedding. Simulations demonstrate potential accuracy gains under sparse and weak dependence, while an empirical application to anthropometric data illustrates the additional structural information provided by the ensemble.
+AU  - Ostap Okhrin
+KW  - stat.ME
+KW  - math.ST
+ER  - 
+
+TY  - JOUR
+TI  - Persistent and Changing Higher-Order Dependence in Dynamic Vine Copulas
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.14404
+UR  - http://arxiv.org/abs/2612.14404v1
+L1  - https://arxiv.org/pdf/2612.14404.pdf
+AB  - A change in association between two signals can reflect a change in their conditional relationship or in the mix of shared states. A dynamic vine copula builds a joint distribution from time-varying pair copulas. Our extension, DVC-modulation, fits separate temporal paths for a pair's baseline association and its modulation by conditioning variables within a switching vine. It compares absent, persistent and changing modulation while the surrounding dependence evolves. In simulations it recovered a conditional reversal that left every pairwise distribution unchanged. For a specified trio with 100 training observations per window, it localized abrupt episodes more accurately than segmented moment regression or a generalized additive pair copula. Among 50 variables, the search identified the participants, detected change and recovered every active and inactive window for 104 of 138 planted
+AU  - Houman Safaai
+KW  - stat.ME
+KW  - q-bio.QM
+ER  - 
+
+TY  - JOUR
+TI  - Robust Rao's score tests on correlation matrices under elliptical distributions
+JO  - arXiv (math.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.12504
+UR  - http://arxiv.org/abs/2612.12504v1
+L1  - https://arxiv.org/pdf/2612.12504.pdf
+AB  - Rao's $β$-score tests on correlation matrices, built from restricted minimum density power divergence estimators with tuning parameter $β\geq0$, were derived under the multivariate normal model. Over the elliptical family their asymptotic theory is governed by two scalars, which coincide in the likelihood case $β=0$ and differ in general for $β>0$. The constant of Tyler (1983) determines the efficiency of the tests, whereas the factor by which the distribution of the test-statistic under the null hypothesis departs from the chi-square distribution is the relative variance of the off-diagonal part of the estimating function. Correcting by Tyler's constant, the natural extension of the likelihood theory, does not restore the nominal size. We give explicit expressions of both scalars and estimate the correct factor by cross moments of the standardized observations. Under regularity conditio
+AU  - Nirian Martin
+AU  - J. Miguel Marin
+KW  - math.ST
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Blocked Cross-Validation for Generalized Additive Extreme Value Models of Dependent Data
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.10966
+UR  - http://arxiv.org/abs/2612.10966v1
+L1  - https://arxiv.org/pdf/2612.10966.pdf
+AB  - Generalized additive model forms let the parameters of extreme value distributions vary with covariates, and their smoothing parameters are typically estimated by restricted maximum likelihood (REML). Environmental extremes are rarely independent, and REML then smooths too little. Smoothing parameters are estimated here by blocked cross-validation, in which folds comprise approximately independent clusters, such as years. As the support of extreme value distributions depends on their parameters, a training fit can exclude validation data, whose likelihood is then zero. This is overcome by giving validation data a small weight in each training fit, so that the criterion is finite and smooth, and its gradient requires only first and second derivatives of the log-likelihood. The same clusters give a one-step jackknife covariance matrix with an allowance for smoothing bias, so no model for d
+AU  - Benjamin D. Youngman
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Copula E-values for Conditional Independence, with Error Control on the Causal Skeleton
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.10837
+UR  - http://arxiv.org/abs/2612.10837v1
+L1  - https://arxiv.org/pdf/2612.10837.pdf
+AB  - Constraint-based causal discovery reconstructs the skeleton of a causal DAG from a sequence of adaptive, dependent conditional-independence (CI) tests, with unknown conditional laws. We propose copula e-values, nonparametric estimates of the growth-rate optimal model-X e-value: on the uniform scale of the conditional probability integral transforms, this e-value is the likelihood ratio given by the copula density of the transformed pair. We instantiate this idea in three variants. e-Lancaster estimates the copula density with a tensor-product Legendre expansion, capturing dependence in spread and skewness as well as in the mean; e-Lancaster-Z lets the expansion coefficients vary with the conditioning variables; and e-NCP uses a learned low-rank expansion. When the conditional laws are estimated, a doubly normalised e-value is doubly robust: an exact identity links its mean inflation to t
+AU  - Elena Bortolato
+AU  - Enrico Roma
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Compound copulas: A unifying theory for major dependence model constructions
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.09772
+UR  - http://arxiv.org/abs/2612.09772v1
+L1  - https://arxiv.org/pdf/2612.09772.pdf
+AB  - The class of compound copulas (CCs) is introduced, in which each component of a vector of dependent random variables is linked to a subset of dependent latent variables through linking functions. CCs have a mixture representation and intuitive stochastic representation suitable for sampling. Fundamental dependence properties of CCs are derived analytically, along with a general tail copula formula under a tail scaling condition, by which the multivariate maximal tail concordance measure for capturing asymmetric tail dependence can be determined. Major and frequently used copula classes and transformations can be recovered as special cases of CCs, including elliptical copulas, Archimax (and thus Archimedean and extreme value) copulas, factor copulas, Liebscher copulas, Bernstein copulas, and smooth empirical copulas. As an example of the remarkable modeling flexibility brought by CCs, a s
+AU  - Marius Hofert
+AU  - Zhiyuan Pang
+KW  - stat.ME
+KW  - math.PR
+ER  - 
+
+TY  - JOUR
+TI  - High-dimensional factor and clustering analysis via projected and truncated sample covariance matrix
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.07692
+UR  - http://arxiv.org/abs/2612.07692v1
+L1  - https://arxiv.org/pdf/2612.07692.pdf
+AB  - This paper addresses spike identification in high-dimensional mixture factor models, where the spiked eigenvalues of the covariance matrix may arise from clustered mean vectors and/or latent common factors. The magnitudes of the eigenvalues from these two sources can be comparable, posing a significant challenge to model identification and estimation. We introduce a novel projected and truncated sample covariance matrix which, with suitable thresholding, consistently recovers the factor loading space regardless of the relative strength of the cluster-driven eigenvalues. Importantly, this consistency holds even when the subspaces induced by the factor structure and the clustered means are partially confounded. Given this estimated factor space, we propose a projected spectral clustering procedure that removes the factor component and reveals the underlying cluster structure. Furthermore, 
+AU  - Yiming Liu
+AU  - Long Yu
+AU  - Peng Zhao
+AU  - Wang Zhou
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Efficient Nested Simulation for Estimating the Conditional Value-at-Risk of a Conditional Expectation
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.06986
+UR  - http://arxiv.org/abs/2612.06986v1
+L1  - https://arxiv.org/pdf/2612.06986.pdf
+AB  - In this paper, we study conditional value-at-risk (CVaR) of a conditional expectation that is available only through simulation. Conventional nested simulation estimators balance outer sampling error against inner simulation bias and attain mean-square error (MSE) of order $Γ^{-2/3}$ for simulation budget $Γ$ under standard smoothness conditions. To recover the canonical Monte Carlo rate, we first construct an unbiased estimator of the hockey-stick transform of a conditional expectation by randomizing the number of inner replications. Exploiting the variational representation of CVaR in terms of the hockey-stick loss, we then develop estimators of CVaR. Our procedure combines median-based localization, which guards against occasional poorly localized VaR estimates, with cross-fitting, which separates threshold estimation from value evaluation. Under suitable regularity conditions, we pro
+AU  - Guo Liang
+AU  - Shaochong Lin
+AU  - Zuo-Jun Max Shen
+AU  - Kun Zhang
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Detecting Multiple Structural Shifts in Gaussian Mixture Time Series with Copula-Based Markov Models
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.05099
+UR  - http://arxiv.org/abs/2612.05099v1
+L1  - https://arxiv.org/pdf/2612.05099.pdf
+AB  - Financial time series often undergo abrupt changes in serial dependence as market conditions evolve, but many changepoint methods focus mainly on shifts in means or variances. To address the data with feature on accommodate multimodality, skewness, heavy tails, and asymmetric serial dependence, we propose the copula-based Markov model combining combines rotated BB1 copula Markov models with two component Gaussian Mixture Models (GMM). Furthermore, a maximum likelihood based Pruned Exact Linear Time (PELT) algorithm through maximum likelihood estimation (MLE) is developed for detecting multiple changes in dependence regimes without requiring the number or locations of changepoints to be specified in advance. Monte Carlo simulations evaluate detection accuracy across different sample sizes, dependence patterns, and regime configurations. Applications to the S&P 500 and Bitcoin returns iden
+AU  - Li-Hsien Sun
+AU  - Cathy W. S. Chen
+AU  - Travis C. Y. Hu
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Reinforcement Learning of Active Weights for Portfolio Optimization
+JO  - arXiv (q-fin.CP)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.04137
+UR  - http://arxiv.org/abs/2612.04137v1
+L1  - https://arxiv.org/pdf/2612.04137.pdf
+AB  - While most work on reinforcement learning for portfolio optimization assumes an action space of next-timestep portfolio weights, this study explores a novel approach in which the action space consists of recommended active weights with respect to a given benchmark. By asking the RL agent to learn only tilts with respect to a given set of benchmark weights rather than full portfolio weights, this approach reduces the burden placed on the RL agent in its goal to surpass the benchmark. Focusing on information ratio as the central measure of out-of-sample performance, we introduce the differential information ratio - a straightforward generalization to the context of active management of (Moody & Saffell, 1998)'s differential Sharpe ratio - as our reward function. Like (Sood et al, 2026), who use the differential Sharpe ratio for their RL reward, we compare our RL approach to strategies base
+AU  - Joshua Rosaler
+AU  - Keiko Kimura
+AU  - Hanyi Chen
+AU  - Guanchao Feng
+AU  - Dan Mbanga
+KW  - q-fin.CP
+KW  - cs.LG
+KW  - q-fin.PM
+ER  - 
+
+TY  - JOUR
+TI  - Robust Online Estimation and Inference for High-Dimensional Expected Shortfall Regression with Streaming Data
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.03673
+UR  - http://arxiv.org/abs/2612.03673v1
+L1  - https://arxiv.org/pdf/2612.03673.pdf
+AB  - We study high-dimensional expected shortfall regression for data arriving in batches without retaining past individual observations. Our two-step procedure combines convolution-smoothed quantile Lasso with adaptive Huber regression on generated responses. We replace historical losses by renewable quadratic summaries that retain both scores and generalized curvature, since the loss gradient need not vanish at an $\ell_1$-penalized estimate. We derive non-asymptotic oracle inequalities accounting for sampling variability, smoothing and Huber biases, first-stage estimation error, and accumulated Taylor remainders. A renewable one-step estimator uses the transported Huber score and a Dantzig estimate of an inverse-curvature direction. We establish its asymptotic normality and construct pointwise confidence intervals. Simulations and an application to flood-insurance claims show that the proc
+AU  - Yue Wang
+AU  - Ling Peng
+AU  - Yan Yu
+AU  - Heng Lian
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.03168
+UR  - http://arxiv.org/abs/2612.03168v1
+L1  - https://arxiv.org/pdf/2612.03168.pdf
+AB  - Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer's rebounding or a rookie's inefficiency can define one. We propose a two-tier Bayesian mixture that separates size and career stage from roles. Branch probabilities depend on height and weight, role probabilities on career stage. A copula is essential to what a role means: the statistics have skewed, bounded margins that shift with size and career stage, while playing style lies in their dependence, including trade-offs such as three-point shooting against drawing fouls. A Gaussian copula models this dependence separately from the margins, and each branch has a prior on its number of roles. Computation is the main obstacle; our first contribution is three algorithms that make the posterior tractab
+AU  - Yue Yu
+AU  - Hou-Cheng Yang
+AU  - Yujian Liu
+AU  - Guanyu Hu
+KW  - stat.ME
+KW  - stat.AP
+KW  - stat.CO
+ER  - 
+
+TY  - JOUR
+TI  - Modeling and Forecasting Financial Tail Risk with Scale-Mixture Skew-t Innovations
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.02999
+UR  - http://arxiv.org/abs/2612.02999v2
+L1  - https://arxiv.org/pdf/2612.02999.pdf
+AB  - This study proposes a generalized skewed distribution based on a scale mixture of normals, combined with exponential GARCH dynamics, to capture volatility persistence, skewness, and heavy tails within a coherent framework for joint Value-at-Risk (VaR) and Expected Shortfall (ES) forecasting. By estimating the skewness parameter separately from the target quantile, while retaining the asymmetric Laplace distribution as a special case, the proposed framework provides greater flexibility in capturing tail asymmetry and improves tail-risk characterization. We adopt a Bayesian approach for parameter estimation and forecasting, which accounts for parameter uncertainty. In addition, we introduce a penalized quantile score with a data-driven calibration of the penalty weight, improving tail-risk evaluation by jointly accounting for loss magnitude and violation-rate accuracy. A simulation study i
+AU  - Cathy W. S. Chen
+AU  - Edward M. H. Lin
+AU  - Yasuhiro Omori
+KW  - stat.ME
+KW  - q-fin.RM
+ER  - 
+
+TY  - JOUR
+TI  - Does End-to-End Portfolio Optimization Always Need Constrained Decision-Focused Learning?
+JO  - arXiv (q-fin.PM)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.02021
+UR  - http://arxiv.org/abs/2612.02021v2
+L1  - https://arxiv.org/pdf/2612.02021.pdf
+AB  - End-to-end portfolio learning trains a covariance model directly on the realized risk of the portfolio it produces. When an investor cannot sell short, it feels natural to place a long-only optimizer inside the training loop so the model learns from the exact rule it will face in practice. We test whether this alignment actually helps or whether forbidding short sales instead blocks the learning signal. Because a long-only minimum-variance portfolio holds only a small fraction of the stocks in a large market, small changes to the predicted risk or correlations of excluded stocks do not move the weights; as a result, most entries of the covariance matrix receive zero direct gradient during training. We test this effect over 26 years of US equities (2000-2025, 1,000 stocks per rebalance), comparing identical covariance networks trained under three rules: unconstrained (allowing short sales
+AU  - Christian Abou Hamad
+AU  - Dorian Delacour
+AU  - Theodore Gourgues-Nassans
+AU  - Carl Handouka
+AU  - Lucien Pena
+AU  - Christian Bongiorno
+KW  - q-fin.PM
+KW  - cs.LG
+KW  - q-fin.ST
+ER  - 
+
+TY  - JOUR
+TI  - Copula-Based Dependent Censoring with a Partially Activated Marshall--Olkin Common Shock
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.01691
+UR  - http://arxiv.org/abs/2612.01691v1
+L1  - https://arxiv.org/pdf/2612.01691.pdf
+AB  - We propose a partially activated common-shock Marshall-Olkin model for dependent right censoring. The model combines a parametric copula for the idiosyncratic event and censoring times with a common-shock mechanism that is active with an unknown probability. We establish sufficient conditions under which the copula association parameter, the activation probability, and the shock-time distribution parameters are jointly identifiable from the distribution of the censored observations. These conditions are verified for several copula and parametric marginal families. We develop maximum likelihood estimation and establish consistency and asymptotic normality under suitable regularity conditions. Under copula misspecification, the corresponding results concern a pseudo-true parameter, with a sandwich form for the asymptotic covariance matrix. Simulations assess finite-sample estimation and in
+AU  - Meng Chen
+AU  - Wenhao Gui
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Nonparametric identification and estimation of Archimedean copula models for dependent censoring with one excluded covariate
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.01374
+UR  - http://arxiv.org/abs/2612.01374v1
+L1  - https://arxiv.org/pdf/2612.01374.pdf
+AB  - In survival analysis the event of interest is often censored by another event that depends on it. On a transplant waiting list, for instance, death is censored by transplantation, and the sickest patients are transplanted first. The distribution of the event time is then not identified, and Kaplan-Meier is biased. We show that a single covariate solves the problem if it affects the censoring time but neither the event time nor the dependence between the two. When the dependence is described by an Archimedean copula, the copula and the distributions of both times are then identified over the observed follow-up, without parametric assumptions. A continuous covariate needs no condition on the copula beyond the Archimedean form; a categorical one, such as a blood group, needs a mild condition on the copula, which a counterexample shows cannot simply be dropped. The result leads to a simple e
+AU  - Lorenzo Tedesco
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Volatility of volatility and leverage under infinite-variation jumps: a square-root law
+JO  - arXiv (math.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.00542
+UR  - http://arxiv.org/abs/2612.00542v1
+L1  - https://arxiv.org/pdf/2612.00542.pdf
+AB  - We determine the minimax rates for estimating the volatility of volatility $\langle c,c\rangle_1$ (under a standard regularity condition on the volatility coefficients) and the leverage $\langle X,c\rangle_1$ from $n$ high-frequency observations of an Itô semimartingale whose jump compensator is bounded in the Blumenthal-Getoor norm of index $β<2$. The rates depend on how the compensator may vary in time. Over the standard nonparametric class, which leaves this variation unrestricted, the minimax rate is $n^{-1/4}\vee n^{-(2-β)/4}$. Its jump term is the square root of the jump bias of spot-variance estimation at a fixed frequency, so the jump-free rate $n^{-1/4}$ is attained only for $β\le1$. If the compensator is an Itô process this critical index rises to $3/2$, and Lévy jumps impose no barrier. Whether the logarithm of the Jacod-Reiss rate for integrated volatility enters these rates 
+AU  - Yi Liu
+KW  - math.ST
+KW  - q-fin.ST
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Root-$n$ Asymptotically Normal Estimation of Unconditional Quantile Partial Effects
+JO  - arXiv (econ.EM)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.00350
+UR  - http://arxiv.org/abs/2612.00350v1
+L1  - https://arxiv.org/pdf/2612.00350.pdf
+AB  - The state-of-the-art quantile-regression approach to estimating the unconditional quantile partial effect (UQPE) converges at the nonparametric $\sqrt{nh}$ rate. We show that, within the same quantile regression framework and under suitable regularity conditions, the UQPE can be estimated at the parametric $\sqrt{n}$ rate. While the existing estimator relies on local information from observed outcomes, our approach exploits global information by integrating over the conditional quantile index, without changing the estimand or the underlying model. We derive the influence function, establish $\sqrt{n}$ asymptotic normality, and provide plug-in standard errors. Monte Carlo simulations corroborate the asymptotic theory, and an application to the Current Population Survey demonstrates sizable gains in precision.
+AU  - Ryutah Kato
+AU  - Yuya Sasaki
+KW  - econ.EM
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Asymptotic Diversification of Value-at-Risk with Heterogeneous Tails
+JO  - arXiv (math.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.41694
+UR  - http://arxiv.org/abs/2611.41694v1
+L1  - https://arxiv.org/pdf/2611.41694.pdf
+AB  - In this article, we develop a general asymptotic diversification theory for Value-at-Risk (V@R) in heterogeneous portfolios without imposing global tail equivalence among the marginal risks. When several risks dominating the portfolio tail belong to the Fréchet maximum domain of attraction with a common tail index $α$, and their survival copula is Archimedean with a strict generator regularly varying at zero, V@R is asymptotically: i) superadditive if $0 1$; at the same time, all lighter-tailed risks are asymptotically negligible. Moreover, under the same Archimedean dependence assumption, with generator index $-γ 1$. Under the same Archimedean dependence assumption as above, we also show that aggregation preserves the corresponding Fréchet maximum domain of attraction for common-index marginals. For heterogeneous risks in the Gumbel maximum domain of attraction with infinite right endpo
+AU  - Yongzhao Chen
+AU  - Ka Chun Cheung
+AU  - Hok Kan Ling
+AU  - Qihe Tang
+AU  - Sheung Chi Phillip Yam
+KW  - math.ST
+KW  - q-fin.RM
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - A Partial Correlation Spike-and-Slab Estimator for Sparse Gaussian Graphical Models
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.41577
+UR  - http://arxiv.org/abs/2611.41577v2
+L1  - https://arxiv.org/pdf/2611.41577.pdf
+AB  - We propose the partial correlation spike-and-slab (PCSS) estimator of a sparse Gaussian graphical model, which places a spike-and-slab prior on the partial correlations. Because partial correlations are bounded, the slab can be uniform, leaving a single hyperparameter, while the mixture weight of the slab is inferred from the data. Large partial correlations are then nearly unpenalized, and the estimated graph is invariant to rescaling the variables. We select the hyperparameter so that, when the variables are independent, the estimator favours the empty graph. The selected value depends only on the sample size and the number of variables, so a single fit suffices. Under a weak-coupling condition, and from an initial estimate that separates true edges from other pairs, the fitting algorithm recovers the support with errors bounded by a multiple of the sampling error that does not depend 
+AU  - Bautista Arenaza
+AU  - Inés Samengo
+AU  - Sebastián Risau-Gusman
+KW  - stat.ME
+KW  - math.ST
+KW  - stat.CO
+ER  - 
+
+TY  - JOUR
+TI  - Portfolio Optimisation with Causal Networks
+JO  - arXiv (q-fin.PM)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.39911
+UR  - http://arxiv.org/abs/2611.39911v2
+L1  - https://arxiv.org/pdf/2611.39911.pdf
+AB  - Hierarchical portfolio allocators typically take the return correlation matrix as their input, but correlation carries no notion of direction or causality. Causal discovery algorithms supply this as a directed acyclic graph (DAG), which can be decomposed into a skeleton (which assets are linked) and edge orientations (which assets affect which). This paper asks whether replacing the correlation matrix in hierarchical allocation with a causal graph improves performance, and how much of any improvement comes from the skeleton rather than the orientations. I feed an identical DAG to two classes of allocators: one that uses only the graph's skeleton, and a new family that also uses its edge orientations. Comparing them with each other and with standard Hierarchical Risk Parity (HRP) decomposes the effect of the graph into its two components. I estimate this decomposition on a 99-asset subset
+AU  - Joshua Muthu
+KW  - q-fin.PM
+KW  - cs.LG
+KW  - q-fin.ST
+ER  - 
+
+TY  - JOUR
+TI  - When Does Learning Improve Correlation Mixtures for Value-at-Risk and Expected Shortfall?
+JO  - arXiv (q-fin.RM)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.39301
+UR  - http://arxiv.org/abs/2611.39301v1
+L1  - https://arxiv.org/pdf/2611.39301.pdf
+AB  - Does learning the weights of two correlation estimators improve one-day Value-at-Risk and Expected Shortfall forecasts over equal mixing? Using a retrospective evaluation of four portfolios of exchange-traded funds over 3,772 dates, we find that the incremental improvement from learning mixture weights over equal mixing is statistically inconclusive, even for the stock--bond portfolio, where the learned mixture substantially improves forecast accuracy relative to the equally weighted correlation estimator. These findings distinguish the benefits of combining correlation estimators from the additional value of learning their weights. We establish that two conditional loss laws can have identical endpoint forecasts and expected endpoint-score differences yet different optimal interior mixture weights. We further characterize the population-optimal weight along the variance-mixture forecast
+AU  - Yifan He
+AU  - Svetlozar T. Rachev
+KW  - q-fin.RM
+KW  - q-fin.ST
+ER  - 
+
+TY  - JOUR
+TI  - Conditional Extreme Market Risk Forecasting from Intraday Return Curves
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.38974
+UR  - http://arxiv.org/abs/2611.38974v1
+L1  - https://arxiv.org/pdf/2611.38974.pdf
+AB  - We develop a semiparametric framework for forecasting extreme conditional Value-at-Risk (VaR) and Expected Shortfall (ES) using intraday return curves rather than daily summary statistics. Under a functional location-scale model, the conditional mean and volatility of next-day returns are estimated by local linear regression, while extreme tail risk is estimated through the Hill estimator and Weissman extrapolation applied to standardized residuals. We establish consistency and asymptotic normality under stationary, ergodic functional processes and show that location and scale estimation is asymptotically negligible relative to the extreme-value step. Monte Carlo experiments confirm that the feasible estimator approaches its oracle counterpart as probability levels become more extreme and tails become heavier, whereas operator estimation remains a significant source of error at moderate 
+AU  - Mohamed Chaouch
+AU  - Amina Angelika Bouchentouf
+KW  - stat.ME
+KW  - q-fin.RM
+KW  - q-fin.ST
+ER  - 
+
+TY  - JOUR
+TI  - Environmental Effect Compensation in SHM through Conditional Covariances: Application to the Icebreaker "Polarstern"
+JO  - arXiv (stat.AP)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.37038
+UR  - http://arxiv.org/abs/2611.37038v1
+L1  - https://arxiv.org/pdf/2611.37038.pdf
+AB  - In structural health monitoring (SHM) systems, data is collected from a multitude of sensors measuring, for example, vibration, the strain on the structure, and potentially multiple different, additional features holding environmental or operational information. Notably, changes in the measured output do not necessarily originate from structural damage but are often induced by environmental changes. Accurately determining these confounding factors -- and subsequently removing their influence -- is therefore of high importance for reliable diagnostics. Many current methods for compensating environmental or operational effects rely on various forms of so-called response surface modeling, which, however, overlook possible variations in higher-order statistical moments. To address this issue, changes in the (conditional) covariance can be analyzed and quantified using a suitable non-parametr
+AU  - Simon Schlumbohm
+AU  - Lizzie Neumann
+AU  - Philipp Wittenberg
+AU  - Jan Gertheiss
+KW  - stat.AP
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Expected Shortfall under the Asymmetric Laplace Working Likelihood in Bayesian Quantile Regression
+JO  - arXiv (q-fin.RM)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.36770
+UR  - http://arxiv.org/abs/2611.36770v2
+L1  - https://arxiv.org/pdf/2611.36770.pdf
+AB  - Bayesian quantile regression usually uses an asymmetric Laplace (AL) working likelihood, and it can be used to estimate Value-at-Risk (VaR), the $τ$-quantile of the returns for a small $τ$. Each posterior draw of the AL's location $ω$ and scale $σ$ also gives an expected shortfall (ES), the mean return at or below VaR, which under the AL is $ω-σ/(1-τ)$, so the same fit gives a credible interval for ES. For a continuous distribution ES equals the conditional Value-at-Risk (CVaR), the name we use for its true and historical values. We show that this interval is centred in the wrong place, although the posterior for VaR is centred close to the historical VaR. For daily SPY returns ($n=2512$, $τ=0.05$), the posterior mean VaR is $-0.017353$ against a historical VaR of $-0.017444$, $0.29$ posterior standard deviations away, while the posterior mean ES is $-0.018868$ against a historical CVaR 
+AU  - Darshan Giri
+AU  - Songfeng Zheng
+KW  - q-fin.RM
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - From Sparse Precision to Sparse Covariance Factors: Nearest-Neighbor Vecchia for High-Dimensional Spatio-Temporal Filtering
+JO  - arXiv (stat.CO)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.36692
+UR  - http://arxiv.org/abs/2611.36692v2
+L1  - https://arxiv.org/pdf/2611.36692.pdf
+AB  - Nearest-neighbor Vecchia approximations are accurate and scalable for spatial inference, but yield sparse precision factors, whereas filtering in high-dimensional state-space models requires covariances. Moving from sparse precision to sparse covariance factors, we propose the nearest-neighbor Vecchia (NNV) filter. Its three-stage sparse Cholesky decomposition turns conditional into generative sparsity: a forward-KL-optimal Vecchia factor approximates the prior precision, incomplete Cholesky factorizes the sparse posterior precision, and a sparse approximate inverse recovers a sparse posterior covariance factor via small parallel closed-form least-squares problems, controlling the reverse KL divergence. This yields forecast covariances and samples at quasilinear cost without global solves, and an approximate filtering likelihood for parameter estimation. NNV avoids the boundary artifacts
+AU  - Pratik Nag
+AU  - Matthias Katzfuss
+KW  - stat.CO
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Bayesian Neural Factor Copula Model for Spatial Data
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.36610
+UR  - http://arxiv.org/abs/2611.36610v1
+L1  - https://arxiv.org/pdf/2611.36610.pdf
+AB  - Factor copulas extend Gaussian process models for replicated spatial data by adding a common latent factor to a Gaussian process. The resulting copulas can be asymmetric and tail dependent, with densities that require only one-dimensional integrals. Their tail behavior is, however, fixed by a parametric factor family that must be chosen in advance, and the factor affects every location in the same way. We propose the Bayesian neural factor copula (BNFC), in which the factor is a neural network of a single uniform random variable and of the location, so that its effect can change in strength, shape and sign over space; a stationary version without the location input is a special case. The construction keeps the one-dimensional integrals, can approximate any factor distribution and, in its location-dependent form, induces factor covariances that can be any positive semidefinite matrix, so 
+AU  - Pratik Nag
+AU  - David Gunawan
+AU  - Nadja Klein
+KW  - stat.ME
+KW  - stat.ML
+ER  - 
+
+TY  - JOUR
+TI  - A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.36600
+UR  - http://arxiv.org/abs/2611.36600v1
+L1  - https://arxiv.org/pdf/2611.36600.pdf
+AB  - The asymmetric Laplace distribution (ALD) is widely used as a working likelihood in Bayesian quantile regression. Its connection to the check loss facilitates quantile estimation, but its fixed shape and exponential tails may limit density forecasts for financial losses. In this paper, we propose a family that preserves the $τ$-quantile of the error distribution at zero while allowing its shape and tail behaviour to vary. Raising the check loss to a power $r>0$ yields a power asymmetric Laplace distribution (PALD), which includes the ALD and approaches a uniform distribution as $r\to\infty$. Mixing its scale over an inverse-gamma distribution yields a power-scale mixture of asymmetric Laplace distributions (PSMALD), whose survival exponent depends on the mixing shape, while the power controls the body and tail behaviors. We derive the distribution and quantile functions and moments of PA
+AU  - Nikita Rawat
+AU  - Rishikesh Yadav
+AU  - Deepak Prajapati
+KW  - stat.ME
+KW  - stat.AP
+ER  - 
+
+TY  - JOUR
+TI  - Portfolio-Implied Contests, with an Application to Tail Risk
+JO  - arXiv (q-fin.MF)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.10722
+UR  - http://arxiv.org/abs/2612.10722v1
+L1  - https://arxiv.org/pdf/2612.10722.pdf
+AB  - We use a recently developed contest inversion algorithm as a device for portfolio construction and augmentation, and in particular we demonstrate how an investor can inject views about tail dependence into an existing portfolio by this means. Each asset is a runner in a Thurstone race whose noisy performances may be correlated through factor or hierarchical structure, and its weight is the probability that it finishes first. A fast deterministic inverse recovers abilities from benchmark weights, and a simulation re-runs the race under new dependence. Neither inverts a covariance or solves an optimization. Given a factor model the cost is linear in the number of assets, and thousands of names fit in seconds. Near-duplicates split a position rather than double it. We prove benchmark reproduction, an implied convex objective and a turnover bound.
+AU  - Peter Cotton
+KW  - q-fin.MF
+KW  - q-fin.PM
+KW  - q-fin.RM
+ER  - 
+
+TY  - JOUR
+TI  - Modeling Joint Tail Risk and Dependence for Cryptocurrencies via a Copula-Based Semiparametric Framework
+JO  - arXiv (q-fin.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.28524
+UR  - http://arxiv.org/abs/2611.28524v1
+L1  - https://arxiv.org/pdf/2611.28524.pdf
+AB  - This study proposes a Bayesian copula-based bivariate semiparametric framework for jointly forecasting Value-at-Risk (VaR) and Expected Shortfall (ES) while modeling cross-asset tail dependence. The marginal dynamics are specified using four ES-CAViaR-type models, including extensions incorporating Rogers-Satchell and Garman-Klass volatility measures. To construct the copula inputs, we use the empirical ranks of standardized residuals, which depend on the marginal parameters, thereby linking marginal tail dynamics and dependence modeling without requiring fully specified marginal distributions. Clayton and BB1 copulas are considered, and adaptive Markov chain Monte Carlo methods are used for estimation and joint tail-risk forecasting. A simulation study under a DCC-GARCH-$t$ data-generating process evaluates the finite-sample forecasting performance of the proposed framework. Using Bitco
+AU  - Cathy W. S. Chen
+AU  - Takaaki Koike
+AU  - Aaron E. P. Lin
+KW  - q-fin.ST
 ER  - 

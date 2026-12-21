@@ -1,18 +1,361 @@
 [
   {
     "date": "2026-12-21",
-    "tier1_count": 0,
-    "tier2_count": 1,
-    "health": "检查完成：39/39 刊、24/24 学者、4/4 工作论文源",
-    "highlights": [],
+    "tier1_count": 6,
+    "tier2_count": 30,
+    "health": "检查完成：39/39 刊、24/24 学者、2/4 工作论文源（2 项接口异常）",
+    "highlights": [
+      {
+        "title": "Tensor decomposed factor loadings for time-varying covariance estimation and counterfactual imputation",
+        "authors": "Luke Hardcastle; Arkaprava Roy; Pantelis Samartsidis",
+        "journal": "arXiv (stat.ME)",
+        "url": "http://arxiv.org/abs/2612.16609v1",
+        "doi": "10.48550/arxiv.2612.16609",
+        "oa": "https://arxiv.org/pdf/2612.16609.pdf",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "title": "Quantum Algorithms for High-Dimensional Covariance Matrix Estimation: Statistical Accuracy and Computational Cost",
+        "authors": "Ali Habibnia; Houman Kazemzadeh",
+        "journal": "arXiv (quant-ph)",
+        "url": "http://arxiv.org/abs/2612.14825v1",
+        "doi": "10.48550/arxiv.2612.14825",
+        "oa": "https://arxiv.org/pdf/2612.14825.pdf",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "title": "High-dimensional factor and clustering analysis via projected and truncated sample covariance matrix",
+        "authors": "Yiming Liu; Long Yu; Peng Zhao; Wang Zhou",
+        "journal": "arXiv (stat.ME)",
+        "url": "http://arxiv.org/abs/2612.07692v1",
+        "doi": "10.48550/arxiv.2612.07692",
+        "oa": "https://arxiv.org/pdf/2612.07692.pdf",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "title": "A Partial Correlation Spike-and-Slab Estimator for Sparse Gaussian Graphical Models",
+        "authors": "Bautista Arenaza; Inés Samengo; Sebastián Risau-Gusman",
+        "journal": "arXiv (stat.ME)",
+        "url": "http://arxiv.org/abs/2611.41577v2",
+        "doi": "10.48550/arxiv.2611.41577",
+        "oa": "https://arxiv.org/pdf/2611.41577.pdf",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "title": "From Sparse Precision to Sparse Covariance Factors: Nearest-Neighbor Vecchia for High-Dimensional Spatio-Temporal Filtering",
+        "authors": "Pratik Nag; Matthias Katzfuss",
+        "journal": "arXiv (stat.CO)",
+        "url": "http://arxiv.org/abs/2611.36692v2",
+        "doi": "10.48550/arxiv.2611.36692",
+        "oa": "https://arxiv.org/pdf/2611.36692.pdf",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "title": "Bayesian Neural Factor Copula Model for Spatial Data",
+        "authors": "Pratik Nag; David Gunawan; Nadja Klein",
+        "journal": "arXiv (stat.ME)",
+        "url": "http://arxiv.org/abs/2611.36610v1",
+        "doi": "10.48550/arxiv.2611.36610",
+        "oa": "https://arxiv.org/pdf/2611.36610.pdf",
+        "topics": [
+          "相关矩阵 / 依赖",
+          "协方差矩阵"
+        ]
+      }
+    ],
     "quick_scan": [
       {
-        "jc": "AE",
-        "journal": "Applied Economics",
-        "title": "Connectedness and portfolio implications in the digital finance ecosystem: cryptocurrencies, FinTech, and gold during major crises",
-        "url": "https://doi.org/10.1080/00036846.2026.2780704",
+        "jc": "FRL",
+        "journal": "Finance Research Letters",
+        "title": "Dynamic graph-attention forecasting of bank tail risk: Evidence from Chinese listed banks",
+        "url": "https://doi.org/10.1016/j.frl.2026.110609",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "FRL",
+        "journal": "Finance Research Letters",
+        "title": "Reassessing inference on ESG portfolio frontiers: Dependence and statistical significance",
+        "url": "https://doi.org/10.1016/j.frl.2026.111179",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "OBES",
+        "journal": "Oxford Bulletin of Economics and Statistics",
+        "title": "Cross‐sectional Gravity Models, PPML Estimation, and the Bias Correction of the Two‐Way Cluster‐Robust Standard Errors*",
+        "url": "https://doi.org/10.1111/obes.12553",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "OBES",
+        "journal": "Oxford Bulletin of Economics and Statistics",
+        "title": "Cross‐sectional Gravity Models, PPML Estimation, and the Bias Correction of the Two‐Way Cluster‐Robust Standard Errors*",
+        "url": "https://doi.org/10.1111/obes.12553",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Random-Subspace Ensembles for Hierarchical Archimedean Copulas",
+        "url": "http://arxiv.org/abs/2612.14769v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Persistent and Changing Higher-Order Dependence in Dynamic Vine Copulas",
+        "url": "http://arxiv.org/abs/2612.14404v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (math.ST)",
+        "title": "Robust Rao's score tests on correlation matrices under elliptical distributions",
+        "url": "http://arxiv.org/abs/2612.12504v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Blocked Cross-Validation for Generalized Additive Extreme Value Models of Dependent Data",
+        "url": "http://arxiv.org/abs/2612.10966v1",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "协方差矩阵"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Copula E-values for Conditional Independence, with Error Control on the Causal Skeleton",
+        "url": "http://arxiv.org/abs/2612.10837v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Compound copulas: A unifying theory for major dependence model constructions",
+        "url": "http://arxiv.org/abs/2612.09772v1",
+        "topics": [
+          "相关矩阵 / 依赖",
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Efficient Nested Simulation for Estimating the Conditional Value-at-Risk of a Conditional Expectation",
+        "url": "http://arxiv.org/abs/2612.06986v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Detecting Multiple Structural Shifts in Gaussian Mixture Time Series with Copula-Based Markov Models",
+        "url": "http://arxiv.org/abs/2612.05099v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.CP)",
+        "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+        "url": "http://arxiv.org/abs/2612.04137v1",
         "topics": [
           "组合风险 / 对冲"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Robust Online Estimation and Inference for High-Dimensional Expected Shortfall Regression with Streaming Data",
+        "url": "http://arxiv.org/abs/2612.03673v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles",
+        "url": "http://arxiv.org/abs/2612.03168v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Modeling and Forecasting Financial Tail Risk with Scale-Mixture Skew-t Innovations",
+        "url": "http://arxiv.org/abs/2612.02999v2",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.PM)",
+        "title": "Does End-to-End Portfolio Optimization Always Need Constrained Decision-Focused Learning?",
+        "url": "http://arxiv.org/abs/2612.02021v2",
+        "topics": [
+          "组合风险 / 对冲",
+          "协方差矩阵",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Copula-Based Dependent Censoring with a Partially Activated Marshall--Olkin Common Shock",
+        "url": "http://arxiv.org/abs/2612.01691v1",
+        "topics": [
+          "相关矩阵 / 依赖",
+          "协方差矩阵"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Nonparametric identification and estimation of Archimedean copula models for dependent censoring with one excluded covariate",
+        "url": "http://arxiv.org/abs/2612.01374v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (math.ST)",
+        "title": "Volatility of volatility and leverage under infinite-variation jumps: a square-root law",
+        "url": "http://arxiv.org/abs/2612.00542v1",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (econ.EM)",
+        "title": "Root-$n$ Asymptotically Normal Estimation of Unconditional Quantile Partial Effects",
+        "url": "http://arxiv.org/abs/2612.00350v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (math.ST)",
+        "title": "Asymptotic Diversification of Value-at-Risk with Heterogeneous Tails",
+        "url": "http://arxiv.org/abs/2611.41694v1",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.PM)",
+        "title": "Portfolio Optimisation with Causal Networks",
+        "url": "http://arxiv.org/abs/2611.39911v2",
+        "topics": [
+          "组合风险 / 对冲",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.RM)",
+        "title": "When Does Learning Improve Correlation Mixtures for Value-at-Risk and Expected Shortfall?",
+        "url": "http://arxiv.org/abs/2611.39301v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Conditional Extreme Market Risk Forecasting from Intraday Return Curves",
+        "url": "http://arxiv.org/abs/2611.38974v1",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.AP)",
+        "title": "Environmental Effect Compensation in SHM through Conditional Covariances: Application to the Icebreaker \"Polarstern\"",
+        "url": "http://arxiv.org/abs/2611.37038v1",
+        "topics": [
+          "协方差矩阵",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.RM)",
+        "title": "Expected Shortfall under the Asymmetric Laplace Working Likelihood in Bayesian Quantile Regression",
+        "url": "http://arxiv.org/abs/2611.36770v2",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting",
+        "url": "http://arxiv.org/abs/2611.36600v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.MF)",
+        "title": "Portfolio-Implied Contests, with an Application to Tail Risk",
+        "url": "http://arxiv.org/abs/2612.10722v1",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.ST)",
+        "title": "Modeling Joint Tail Risk and Dependence for Cryptocurrencies via a Copula-Based Semiparametric Framework",
+        "url": "http://arxiv.org/abs/2611.28524v1",
+        "topics": [
+          "相关矩阵 / 依赖",
+          "VaR / ES / 尾部风险",
+          "波动率 / GARCH"
         ]
       }
     ]
