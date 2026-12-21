@@ -433,8 +433,8 @@ def harvest_working_papers(
             maybe_add(
                 title=w.get("title") or "",
                 authors=authors,
-                venue="Tinbergen Institute / RePEc",
-                jc="Tinbergen",
+                venue="RePEc (Tinbergen membership unverified)",
+                jc="RePEc",
                 pub_date=w.get("publication_date") or TODAY_CST,
                 doi=doi,
                 url=f"https://doi.org/{doi}" if doi else (loc.get("landing_page_url") or w.get("id", "")),
@@ -490,6 +490,36 @@ def harvest_working_papers(
     return results, wp_ok
 
 
+def get_paginated_metadata(url):
+    """Collect all pages; a request failure aborts this source instead of claiming completeness."""
+    parts = urllib.parse.urlsplit(url)
+    params = dict(urllib.parse.parse_qsl(parts.query))
+    crossref = "api.crossref.org" in parts.netloc
+    cursor = "*"
+    items = []
+    first = None
+    for page in range(200):
+        params["cursor"] = cursor
+        request_url = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(params), parts.fragment))
+        data = get_json(request_url)
+        if first is None:
+            first = data
+        batch = data.get("message", {}).get("items", []) if crossref else data.get("results", [])
+        items.extend(batch)
+        if crossref:
+            cursor = data.get("message", {}).get("next-cursor")
+            if not cursor or len(batch) < int(params.get("rows", 200)):
+                first["message"]["items"] = items
+                return first
+        else:
+            cursor = data.get("meta", {}).get("next_cursor")
+            if not cursor or not batch:
+                first["results"] = items
+                return first
+        time.sleep(0.35)
+    raise RuntimeError("Pagination safety limit reached; source is incomplete")
+
+
 def main() -> None:
     if "--test-email" in sys.argv:
         radar = json.loads((DATA_DIR / "radar.json").read_text(encoding="utf-8"))
@@ -525,13 +555,13 @@ def main() -> None:
         j_failed = False
         for issn in issns:
             params = {
-                "filter": f"from-pub-date:{START_DATE},type:journal-article",
+                "filter": f"from-index-date:{START_DATE},from-pub-date:1982-01-01,type:journal-article",
                 "rows": 200,
                 "select": "DOI,title,author,container-title,published,published-online,published-print,issued,abstract",
             }
             url = f"https://api.crossref.org/journals/{issn}/works?" + urllib.parse.urlencode(params)
             try:
-                data = get_json(url)
+                data = get_paginated_metadata(url)
                 for x in data.get("message", {}).get("items", []):
                     doi = (x.get("DOI") or "").strip().lower()
                     if not doi or doi in seen_dois:
@@ -542,13 +572,16 @@ def main() -> None:
                         continue
                     abstract = plain(x.get("abstract", ""))
                     tags, priority, basis = classify(title, abstract, is_scholar=False)
-                    if not tags:
-                        continue
                     oa_url, cited, kws = "", None, []
                     ab_oa, oa_url, cited, kws = enrich_via_openalex(doi)
                     if not abstract and ab_oa:
                         abstract = ab_oa
                         tags, priority, basis = classify(title, abstract, is_scholar=False)
+                    if not tags:
+                        # Retry classification on later runs if the abstract is still missing.
+                        if not abstract:
+                            seen_dois.discard(doi)
+                        continue
                     dt = get_date(x, "published-online") or get_date(x, "published") or get_date(x, "issued") or TODAY_CST
                     authors = "; ".join(
                         " ".join(filter(None, [a.get("given"), a.get("family")])) or a.get("name", "")
@@ -594,7 +627,7 @@ def main() -> None:
         }
         url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
         try:
-            data = get_json(url)
+            data = get_paginated_metadata(url)
             for w in data.get("results", []):
                 oa_id = w.get("id", "")
                 doi   = (w.get("doi") or "").replace("https://doi.org/", "").replace("http://doi.org/", "").strip().lower()
