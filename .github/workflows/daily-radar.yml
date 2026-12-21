@@ -14,6 +14,10 @@ on:
         default: false
         type: boolean
 
+concurrency:
+  group: daily-literature-radar
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -45,13 +49,34 @@ jobs:
             python3 scripts/update_code_data.py
           fi
 
+      - name: Reassess historical missing abstracts (bounded, resumable, no email)
+        if: ${{ inputs.send_test_email != true }}
+        run: python3 scripts/reassess_history.py --limit 5000
+
+      - name: Validate persisted source and email health
+        if: ${{ always() && inputs.send_test_email != true }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          path = Path("data/health.json")
+          if not path.exists():
+              raise SystemExit("Missing source health report")
+          health = json.loads(path.read_text())
+          if health.get("errors") or health.get("email_error"):
+              print("::error::Literature radar source/email errors; inspect data/health.json")
+              sys.exit(1)
+          PYTHON
+
       - name: Commit and push if updated
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "radar: literature update ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."

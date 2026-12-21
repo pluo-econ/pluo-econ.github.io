@@ -158,7 +158,7 @@ def send_email_digest(
     health: str,
     ris_bytes: bytes,
     is_test: bool = False,
-) -> None:
+) -> bool:
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_PASS", "").strip()
     email_to  = os.environ.get("EMAIL_TO", "").strip() or smtp_user or "pluoszu@gmail.com"
@@ -166,8 +166,24 @@ def send_email_digest(
     smtp_port = int(os.environ.get("SMTP_PORT", "465"))
 
     if not smtp_user or not smtp_pass:
-        print("[EMAIL] Skipped: SMTP_USER / SMTP_PASS not configured.", flush=True)
-        return
+        raise RuntimeError("SMTP credentials unavailable; retaining pending digest")
+
+    receipt_path = DATA_DIR / "email_delivery.json"
+    receipts = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
+    previous = receipts.get(date_str, {}).get("status") if not is_test else None
+    if previous == "sent":
+        print("[EMAIL] Daily digest already sent; retaining new items for the next day.")
+        return False
+    if previous in ("sending", "delivery_unknown"):
+        raise RuntimeError("Prior SMTP delivery uncertain; check delivery before manually retrying")
+
+    def receipt(status):
+        if is_test:
+            return
+        receipts[date_str] = {"status": status, "at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        tmp = receipt_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(receipts, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(receipt_path)
 
     # Sort Tier 1: followed scholars first, then GAS/ISD, then newest; cap at 5
     def rank_key(r: dict) -> tuple:
@@ -260,8 +276,22 @@ def send_email_digest(
 
     with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=30) as server:
         server.login(smtp_user, smtp_pass)
-        server.send_message(msg)
+        receipt("sending")
+        try:
+            server.send_message(msg)
+        except Exception:
+            receipt("delivery_unknown")
+            raise
+    receipt("sent")
     print(f"[EMAIL] Sent digest to {email_to}: {subject}", flush=True)
+    return True
+
+
+def record_email_error(error):
+    path = DATA_DIR / "health.json"
+    report = json.loads(path.read_text()) if path.exists() else {}
+    report["email_error"] = str(error)[:300]
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def harvest_working_papers(
@@ -334,19 +364,29 @@ def harvest_working_papers(
     # 1. arXiv (econ.EM, q-fin.ST, q-fin.RM, stat.ME)
     try:
         q = urllib.parse.quote("(cat:econ.EM OR cat:q-fin.ST OR cat:q-fin.RM OR cat:stat.ME)")
-        arxiv_url = (
-            f"http://export.arxiv.org/api/query?search_query={q}"
-            f"&sortBy=submittedDate&sortOrder=descending&start=0&max_results={min(max_per_source, 200)}"
-        )
-        req = urllib.request.Request(
-            arxiv_url,
-            headers={"User-Agent": "PluoEconLiteratureRadar/1.0 (mailto:pluoszu@gmail.com)"},
-        )
-        with urllib.request.urlopen(req, timeout=35) as r:
-            xml_bytes = r.read()
-        root = ET.fromstring(xml_bytes)
         ns = {"a": "http://www.w3.org/2005/Atom"}
-        for entry in root.findall("a:entry", ns):
+        entries = []
+        page_size = min(max_per_source, 200)
+        for page in range(200):
+            arxiv_url = (
+                f"https://export.arxiv.org/api/query?search_query={q}"
+                f"&sortBy=submittedDate&sortOrder=descending&start={page * page_size}&max_results={page_size}"
+            )
+            req = urllib.request.Request(arxiv_url, headers={"User-Agent": "PluoEconLiteratureRadar/1.0"})
+            with urllib.request.urlopen(req, timeout=35) as response:
+                root = ET.fromstring(response.read())
+            batch = root.findall("a:entry", ns)
+            # Atom errors can also be encoded as an entry; do not count them as success.
+            if any((e.findtext("a:id", "", ns) or "").endswith('/errors') for e in batch):
+                raise RuntimeError("arXiv API error feed")
+            entries.extend(batch)
+            dates = [(e.findtext("a:published", "", ns) or "")[:10] for e in batch]
+            if len(batch) < page_size or any(d and d < start_date for d in dates):
+                break
+            time.sleep(3)
+        else:
+            raise RuntimeError("arXiv pagination limit reached; incomplete source")
+        for entry in entries:
             pub = (entry.findtext("a:published", "", ns) or "")[:10]
             if pub and pub < start_date:
                 continue
@@ -387,7 +427,7 @@ def harvest_working_papers(
             "order": "desc",
             "select": "DOI,title,author,published,issued,abstract",
         })
-        raw = get_json(nber_url, timeout=40)
+        raw = get_paginated_metadata(nber_url)
         for x in raw.get("message", {}).get("items", []):
             doi = (x.get("DOI") or "").strip().lower()
             title = " ".join(x.get("title", []))
@@ -411,40 +451,14 @@ def harvest_working_papers(
     except Exception as e:
         errors.append(f"WP NBER: {str(e)[:80]}")
 
-    # 3. Tinbergen Institute Discussion Papers (OpenAlex)
+    # 3. Independent official Tinbergen catalogue, with year-aware pagination.
     try:
-        ti_url = "https://api.openalex.org/works?" + urllib.parse.urlencode({
-            "filter": f"from_publication_date:{start_date},primary_location.source.id:S4306401271",
-            "search": "volatility OR GARCH OR covariance OR correlation OR score-driven OR tail risk OR VaR",
-            "per-page": min(max_per_source, 100),
-            "sort": "publication_date:desc",
-            "select": "id,doi,title,publication_date,authorships,open_access,primary_location,abstract_inverted_index,keywords",
-        })
-        raw = get_json(ti_url, timeout=35)
-        for w in raw.get("results", []):
-            doi = (w.get("doi") or "").replace("https://doi.org/", "").replace("http://doi.org/", "").strip().lower()
-            loc = w.get("primary_location") or {}
-            authors = "; ".join(
-                (a.get("author") or {}).get("display_name", "")
-                for a in w.get("authorships", [])
-                if (a.get("author") or {}).get("display_name")
-            )
-            kws = [k.get("display_name", "").strip() for k in (w.get("keywords") or []) if k.get("display_name")][:5]
-            maybe_add(
-                title=w.get("title") or "",
-                authors=authors,
-                venue="RePEc (Tinbergen membership unverified)",
-                jc="RePEc",
-                pub_date=w.get("publication_date") or TODAY_CST,
-                doi=doi,
-                url=f"https://doi.org/{doi}" if doi else (loc.get("landing_page_url") or w.get("id", "")),
-                oa=(w.get("open_access") or {}).get("oa_url") or loc.get("pdf_url") or "",
-                abstract=reconstruct_abstract(w.get("abstract_inverted_index")),
-                kws=kws,
-            )
+        from tinbergen_source import harvest
+        for paper in harvest(start_date, lambda title: any(rx.search(title) for rx in RE.values())):
+            maybe_add(**paper)
         wp_ok += 1
     except Exception as e:
-        errors.append(f"WP Tinbergen: {str(e)[:80]}")
+        errors.append(f"WP Tinbergen: {str(e)[:160]}")
 
     # 4. SSRN Working Papers (Crossref prefix 10.2139, focused econometrics queries)
     try:
@@ -462,7 +476,7 @@ def harvest_working_papers(
                 "order": "desc",
                 "select": "DOI,title,author,published,issued,abstract",
             })
-            raw = get_json(ssrn_url, timeout=40)
+            raw = get_paginated_metadata(ssrn_url)
             for x in raw.get("message", {}).get("items", []):
                 doi = (x.get("DOI") or "").strip().lower()
                 title = " ".join(x.get("title", []))
@@ -544,6 +558,7 @@ def main() -> None:
     seen_oa_ids = set(x for x in baseline.get("scholar_openalex_ids", []) if x)
     existing_row_dois = set(r.get("doi", "").lower() for r in radar["rows"] if r.get("doi"))
 
+    existing_rows_by_doi = {r.get("doi", "").lower(): r for r in radar["rows"] if r.get("doi")}
     errors = []
     new_journal_candidates = []
     new_scholar_works      = []
@@ -564,8 +579,19 @@ def main() -> None:
                 data = get_paginated_metadata(url)
                 for x in data.get("message", {}).get("items", []):
                     doi = (x.get("DOI") or "").strip().lower()
-                    if not doi or doi in seen_dois:
+                    if not doi:
                         continue
+                    if doi in seen_dois:
+                        old = existing_rows_by_doi.get(doi)
+                        indexed_abstract = plain(x.get("abstract", ""))
+                        if old is not None:
+                            if not old.get("ab") and indexed_abstract:
+                                tags, priority, basis = classify(old.get("t", ""), indexed_abstract, is_scholar=bool(old.get("fs")))
+                                old.update(ab=indexed_abstract[:900], tp=tags, p=priority, ev=basis,
+                                           abstract_reassessment={"at": TODAY_CST, "source": "Crossref indexed update"})
+                            continue
+                        if not indexed_abstract:
+                            continue
                     seen_dois.add(doi)
                     title = plain(" ".join(x.get("title", [])))
                     if EXCLUDE.search(title):
@@ -689,6 +715,15 @@ def main() -> None:
         existing_titles.add(re.sub(r"\W+", "", (r.get("t") or "").lower()))
     new_wp_works, wp_ok = harvest_working_papers(seen_dois, existing_titles, START_DATE, errors)
 
+    # Persist health even when no candidates were discovered.
+    (DATA_DIR / "health.json").write_text(json.dumps({
+        "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "journals_ok": j_ok, "journals_total": len(journals_cfg),
+        "scholars_ok": s_ok, "scholars_total": len(scholars_cfg),
+        "working_paper_sources_ok": wp_ok, "working_paper_sources_total": 4,
+        "errors": errors,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
     # Merge new items
     all_new = new_scholar_works + [x for x in new_journal_candidates if x["doi"] not in existing_row_dois] + new_wp_works
     tier1 = [x for x in all_new if x["fs"] or x["p"].startswith("A")]
@@ -731,15 +766,17 @@ def main() -> None:
             pending_list = json.loads(pending_file.read_text(encoding="utf-8"))
             if pending_list:
                 try:
-                    send_email_digest(
+                    sent = send_email_digest(
                         TODAY_CST,
                         pending_list,
                         total_new=len(pending_list),
                         health=health,
                         ris_bytes=build_ris_text(pending_list[:5]).encode("utf-8"),
                     )
-                    pending_file.write_text("[]", encoding="utf-8")
+                    if sent:
+                        pending_file.write_text("[]", encoding="utf-8")
                 except Exception as e:
+                    record_email_error(e)
                     print(f"[EMAIL] Error flushing pending digest: {e}", flush=True)
         return
 
@@ -793,21 +830,25 @@ def main() -> None:
             pending_list.append(r)
             seen_pending.add(k)
 
+    # Persist before SMTP so authentication/transport failures never lose new items.
+    pending_file.write_text(json.dumps(pending_list, ensure_ascii=False, indent=2), encoding="utf-8")
     no_email = "--no-email" in sys.argv
     if no_email:
         pending_file.write_text(json.dumps(pending_list, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[{TODAY_CST}] Silent crawl (--no-email): queued {len(pending_list)} Tier-1 items for 13:00 CST email.", flush=True)
     elif pending_list:
         try:
-            send_email_digest(
+            sent = send_email_digest(
                 TODAY_CST,
                 pending_list,
                 total_new=max(len(all_new), len(pending_list)),
                 health=health,
                 ris_bytes=build_ris_text(pending_list[:5]).encode("utf-8"),
             )
-            pending_file.write_text("[]", encoding="utf-8")
+            if sent:
+                pending_file.write_text("[]", encoding="utf-8")
         except Exception as e:
+            record_email_error(e)
             print(f"[EMAIL] Error sending digest: {e}", flush=True)
     else:
         print(f"[{TODAY_CST}] No Tier-1 items to email; email suppressed.", flush=True)
