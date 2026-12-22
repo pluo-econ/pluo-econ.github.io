@@ -1,9 +1,97 @@
 TY  - JOUR
-TI  - When is Currency Volatility Excessive? The Practice of Integrated Policy Frameworks in Asia
-JO  - Journal of International Money and Finance
+TI  - Forecasting Realized Volatility and Trading Volume in China With Fractional Ornstein–Uhlenbeck Processes
+JO  - Journal of Forecasting
 PY  - 2026
-DO  - 10.1016/j.jimonfin.2026.103733
-UR  - https://doi.org/10.1016/j.jimonfin.2026.103733
-AU  - Dong He
+DO  - 10.1002/for.70254
+UR  - https://doi.org/10.1002/for.70254
+AB  - We forecast realized volatility for five Chinese cash indices and trading volume for five index ETFs using a spectral implementation of the fractional Ornstein–Uhlenbeck model, finding rough dynamics in both types of series. Across all series, the predictor remains in the 90% model confidence set under residual mean squared error at one‐, five‐, and 22‐day horizons. For forecasts of average future realized variance, accounting for the nonlinear transformation from log volatility to variance reduces QLIKE by 8% to 25% on average across indices relative to the original mapping. The corrected predictor also belongs to every QLIKE model confidence set, although HAR remains competitive on CSI 300 and SSE 50. Trading volume forecasts improve on the 22‐day moving average benchmark, with day‐ahead mean squared error lower by 21% to 39% across the five ETFs.
+AU  - Yifan Ye
+AU  - Zheqi Fan
 KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Forecasting Realized Volatility and Trading Volume in China With Fractional Ornstein–Uhlenbeck Processes
+JO  - Journal of Forecasting
+PY  - 2026
+DO  - 10.1002/for.70254
+UR  - https://doi.org/10.1002/for.70254
+AB  - We forecast realized volatility for five Chinese cash indices and trading volume for five index ETFs using a spectral implementation of the fractional Ornstein–Uhlenbeck model, finding rough dynamics in both types of series. Across all series, the predictor remains in the 90% model confidence set under residual mean squared error at one‐, five‐, and 22‐day horizons. For forecasts of average future realized variance, accounting for the nonlinear transformation from log volatility to variance reduces QLIKE by 8% to 25% on average across indices relative to the original mapping. The corrected predictor also belongs to every QLIKE model confidence set, although HAR remains competitive on CSI 300 and SSE 50. Trading volume forecasts improve on the 22‐day moving average benchmark, with day‐ahead mean squared error lower by 21% to 39% across the five ETFs.
+AU  - Yifan Ye
+AU  - Zheqi Fan
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Gaussian Quasi-Maximum Likelihood When the Mean and the Autocovariances Share Parameters
+JO  - arXiv (econ.EM)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.35247
+UR  - http://arxiv.org/abs/2612.35247v1
+L1  - https://arxiv.org/pdf/2612.35247.pdf
+AB  - Many models with a latent structure, such as models on a random clock and pulse models of rainfall, have intractable likelihoods and complicated higher-order moments, while their means and autocovariances are explicit and share parameters. The Gaussian quasi-maximum likelihood estimator uses only these two moments, and we extend its theory in two directions. First, we show that it is consistent and asymptotically normal for strongly mixing processes, without the linear or ARMA structure that earlier theory requires for asymptotic normality. Second, we let the mean share parameters with the autocovariances, whereas earlier theory mostly takes the mean as a nuisance parameter or as zero. A shared mean can identify parameters that the autocovariances alone cannot, but it also changes the asymptotic variance through third-order cumulants. We show that a HAC estimator of this variance is cons
+AU  - Anders Norlyk
+KW  - econ.EM
+KW  - math.ST
+ER  - 
+
+TY  - JOUR
+TI  - Markov-induced pair-copula Bayesian networks for copula-scale inference
+JO  - arXiv (stat.AP)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.34455
+UR  - http://arxiv.org/abs/2612.34455v1
+L1  - https://arxiv.org/pdf/2612.34455.pdf
+AB  - Markov processes provide a natural starting point for modelling temporal uncertainty because their states summarise predictive information and their transition laws connect observations across time. Yet translating these dynamics into flexible graphical dependence models, while retaining tractable conditional inference, remains challenging. Pair-copula Bayesian networks (PCBNs) can represent non-Gaussian dependence, although independently chosen factors need not preserve the specified process law. We develop a process-induced PCBN in which Markov order determines the chronological graph and the process distributions determine its pair-copula factors. Higher-order conditional copulae retain their conditioning-value dependence, which our second-order experiment shows to be important for conditional calibration. We then introduce Markov--Copula Bridge Inference to exploit the induced graph 
+AU  - Alex Kosgodagan-Dalla Torre
+AU  - Thomas G. Yeung
+AU  - Oswaldo Morales-Nápoles
+KW  - stat.AP
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Conditional Quantile Treatment Effects: Feasible Model Averaging under Model Uncertainty
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.33128
+UR  - http://arxiv.org/abs/2612.33128v1
+L1  - https://arxiv.org/pdf/2612.33128.pdf
+AB  - Targeting interventions requires understanding how treatment effects vary across the outcome distribution, but estimates of conditional quantile treatment effects (CQTEs) can be unstable under model uncertainty. We propose a data-driven model averaging framework for robust CQTE estimation. To address the infeasible optimal averaging criterion based on unobserved counterfactual outcomes, we construct a feasible proxy and choose averaging weights by cross-validation under quantile loss. We show that the procedure is asymptotically optimal when all candidate models are misspecified and consistent for the true CQTE when the candidate set contains correctly specified models. Simulations demonstrate improved performance relative to model selection and existing averaging methods. In an application to the Job Corps program, the method reveals substantial heterogeneity in earnings gains across qu
+AU  - Wei Zhao
+AU  - Hui Gong
+AU  - Jun Liao
+AU  - Alan T. K. Wan
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Complex phase retrieval via conditional quantiles: Finite-sample recovery without noise moments
+JO  - arXiv (stat.ML)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.32056
+UR  - http://arxiv.org/abs/2612.32056v1
+L1  - https://arxiv.org/pdf/2612.32056.pdf
+AB  - Phase retrieval becomes statistically fragile when response noise is heavy-tailed or asymmetric: mean-based objectives can be dominated by extreme observations or even lose their population interpretation, while median-based methods fix attention on a single response quantile. We instead formulate complex phase retrieval through a prescribed conditional quantile, \[ Q_τ(Y\mid a)=|a^*x_\star|^2, \] and propose robust quantile Wirtinger flow (RQWF). RQWF combines a clipped spectral estimate of the signal direction, quantile-based radial calibration, and bounded-score Wirtinger refinement, so that initialization and optimization target the same response functional. Under complex Gaussian sensing, we prove end-to-end finite-sample recovery assuming only local regularity of the noise distribution around the target quantile, with no noise-moment requirement. The resulting recovery rate is $\wi
+AU  - Xiaoqi Huang
+AU  - Zhanzimo Wu
+AU  - Yamin Wang
+AU  - Yibo Yan
+AU  - Ziliang Shen
+KW  - stat.ML
+KW  - cs.LG
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Laplace-Reference Split Hamiltonian Monte Carlo for Spatial Generalized Extreme-Value Models
+JO  - arXiv (stat.CO)
+PY  - 2026
+DO  - 10.48550/arxiv.2611.40183
+UR  - http://arxiv.org/abs/2611.40183v3
+L1  - https://arxiv.org/pdf/2611.40183.pdf
+AB  - Bayesian spatial models for annual maxima pool information across station networks. Joint posterior sampling is slow when several latent Gaussian fields and their hyperparameters are inferred together, and when the support of the generalized extreme-value (GEV) likelihood moves with the parameters. We develop Laplace-reference split Hamiltonian Monte Carlo (LR-S-HMC), which moves the latent fields by exact rotations under a Gaussian reference built from sparse conditional curvature, corrects for the non-Gaussian remainder with momentum kicks, and accepts or rejects using the exact GEV posterior. We compare centered fields with separate Matérn hyperparameter updates (C-S) and noncentered fields with joint updates (NC-J). On a 100-vertex benchmark, C-S and Stan NUTS agreed across 840 posterior quantities after accounting for Monte Carlo error. C-S gave about 167 times the median bulk effec
+AU  - James Chok
+KW  - stat.CO
+KW  - stat.ME
 ER  - 

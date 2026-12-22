@@ -1,9 +1,58 @@
 {
-  "updated_at": "2026-12-21",
-  "count": 270,
-  "paper_replications": 229,
+  "updated_at": "2026-12-22",
+  "count": 258,
+  "paper_replications": 217,
   "model_packages": 41,
   "rows": [
+    {
+      "id": "zenodo:25509085",
+      "title": "R code for \"Designing Short Forms\"",
+      "desc": "Carretero-Bravo, Jesús · R function and replication code for designing short forms of multidimensional screening scales under the graded response model. The function chooses items, their allocation across subscales and summed-score cut scores for two intended uses: separate subsc",
+      "url": "https://zenodo.org/records/25509085",
+      "paper_url": "",
+      "author": "Carretero-Bravo, Jesús",
+      "category": "Paper Replication",
+      "lang": "R",
+      "stars": null,
+      "updated": "2026-12-22",
+      "topics": [
+        "Correlation / Covariance"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "dv:doi:10.7910/DVN/JMQZCA",
+      "title": "Replication Data for: Setting the VIX Free: A Generalized Affine GARCH Model",
+      "desc": "Stentoft, Lars; Stentoft, Lars · Replication package for the paper \"Setting the VIX Free: A Generalized Affine GARCH Model\" accepted in Review of Asset Pricing Studies.",
+      "url": "https://doi.org/10.7910/DVN/JMQZCA",
+      "paper_url": "",
+      "author": "Stentoft, Lars",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-21",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Harvard Dataverse"
+    },
+    {
+      "id": "zenodo:25489218",
+      "title": "Forecasting Financial Tail Risk across Volatility Regimes-Comparative Evidence from South Africa, Germany, USA and Canada",
+      "desc": "Mpofu, Raphael Tabani · This repository provides the research data, computational code, statistical outputs and methodological documentation supporting the manuscript entitled Forecasting Financial Tail Risk across Volatility Regimes: Comparative Evidence from South Africa, Germa",
+      "url": "https://zenodo.org/records/25489218",
+      "paper_url": "",
+      "author": "Mpofu, Raphael Tabani",
+      "category": "Paper Replication",
+      "lang": "Python",
+      "stars": null,
+      "updated": "2026-12-21",
+      "topics": [
+        "Volatility / GARCH",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
     {
       "id": "zenodo:25404153",
       "title": "Derived data and analysis code for a compartment-resolved joint-support framework for eGFR loci across the renal tubule and glomerulus",
@@ -66,7 +115,7 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1729,
+      "stars": 1730,
       "updated": "2026-12-14",
       "topics": [
         "Volatility / GARCH"
@@ -251,23 +300,6 @@
       "updated": "2026-11-28",
       "topics": [
         "Correlation / Covariance"
-      ],
-      "source": "Zenodo"
-    },
-    {
-      "id": "zenodo:24535691",
-      "title": "Territorial health-professional training capacity and health-system activity in Chile, 2009-2025: analytic panel, analysis code and documentation",
-      "desc": "Suazo Galdames, Iván Claudio; Chaple Gil, Alain Manuel · Region-by-professional-area-by-year panel for the 16 Chilean regions, 2009 to 2025, built to test whether the territorial expansion of health-professional education translates into profession-specific health-service activit",
-      "url": "https://zenodo.org/records/24535691",
-      "paper_url": "",
-      "author": "Suazo Galdames, Iván Claudio",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-25",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
       ],
       "source": "Zenodo"
     },
@@ -1305,22 +1337,6 @@
         "Volatility / GARCH"
       ],
       "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/ZVX57V",
-      "title": "Editorial Foreward: Special Issue of Papers arising from the 18th International Workshop on H-mode Physics and Transport Barriers (Princeton, USA, 2022)",
-      "desc": "Jerry Hughes · This Special Issue of Nuclear Fusion collects papers from the 18th International Workshop on H-mode Physics and Transport Barriers, known more commonly as the 'H-mode Workshop', which was jointly hosted from 20–23 September 2022 by Princeton Plasma Physics Laborato",
-      "url": "https://doi.org/10.7910/DVN/ZVX57V",
-      "paper_url": "",
-      "author": "Jerry Hughes",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-06-19",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Plasma Science and Fusion Ce"
     },
     {
       "id": "dv:doi:10.7910/DVN/FADFGU",
@@ -3869,215 +3885,6 @@
         "Financial Econometrics"
       ],
       "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_Skewed_t_toolbox.zip",
-      "title": "This zip file contains 5 functions: the pdf, cdf, log-likelihood, inverse cdf and a function to generate...",
-      "desc": "Andrew J. Patton · This zip file contains 5 functions: the pdf, cdf, log-likelihood, inverse cdf and a function to generate random draws from the skewed t distribution. Hansen, Bruce E. , 1994, Autoregressive Conditional Density Estimation, International Econ",
-      "url": "https://public.econ.duke.edu/~ap172/Patton_Skewed_t_toolbox.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/exceedence_correls.zip",
-      "title": "This zip file contains code to compute the exceedence correlations used by Longin and Solnik (2001) and...",
-      "desc": "Andrew J. Patton · This zip file contains code to compute the exceedence correlations used by Longin and Solnik (2001) and Ang and Chen (2002). Code for the test that the exceedence correlation plot is symmetric recently proposed by Hong, Tu and Zhou (2003) i",
-      "url": "https://public.econ.duke.edu/~ap172/exceedence_correls.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_robust_loss_apr06.zip",
-      "title": "This zip file contains Matlab code to replicate the empirical section in Patton (2011) , on volatility...",
-      "desc": "Andrew J. Patton · This zip file contains Matlab code to replicate the empirical section in Patton (2011) , on volatility forecast comparison using imperfect volatility proxies. The main program is called \"robust_example_code.m\", which generates the figures a",
-      "url": "https://public.econ.duke.edu/~ap172/Patton_robust_loss_apr06.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_Timmermann_MR_test_toolbox.zip",
-      "title": "This zip file contains Matlab code to replicate the empirical results presented in Patton and Timmermann...",
-      "desc": "Andrew J. Patton · This zip file contains Matlab code to replicate the empirical results presented in Patton and Timmermann (2010) , on tests of monotonicity in asset returns. The main program is called \"sorts_example_code_100.m\", which loads the data, comput",
-      "url": "https://public.econ.duke.edu/~ap172/Patton_Timmermann_MR_test_toolbox.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://github.com/skoestlmeier/monotonicity",
-      "title": "R code for these tests, developed by Siegfried Köstlmeier, is available on his GitHub page here .",
-      "desc": "Andrew J. Patton · R code for these tests, developed by Siegfried Köstlmeier, is available on his GitHub page here .",
-      "url": "https://github.com/skoestlmeier/monotonicity",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Copula_Handbook_toolbox_14may13.zip",
-      "title": "This zip file (version 14may13) contains Matlab code to replicate almost all of the empirical results...",
-      "desc": "Andrew J. Patton · This zip file (version 14may13) contains Matlab code to replicate almost all of the empirical results presented in Patton (2013) . The main program is called \"AAA_empirical_work_CLEAN_14may13.m\". This code is broken into blocks to replicate",
-      "url": "https://public.econ.duke.edu/~ap172/Copula_Handbook_toolbox_14may13.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/PT_bounds_test_toolbox_feb14.zip",
-      "title": "This zip file (16feb14) contains Matlab code to implement the multi-horizon bounds tests of forecast...",
-      "desc": "Andrew J. Patton · This zip file (16feb14) contains Matlab code to implement the multi-horizon bounds tests of forecast rationality proposed in Patton and Timmermann (2012, JBES). The code is illustrated in \"bounds_tests_example_code_1.m\", and the main functi",
-      "url": "https://public.econ.duke.edu/~ap172/PT_bounds_test_toolbox_feb14.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/GAS_factor_copula_toolbox_17feb16.zip",
-      "title": "This zip file (17feb16) contains Matlab code to illustrate the estimation of a skew t-t factor copula with...",
-      "desc": "Andrew J. Patton · This zip file (17feb16) contains Matlab code to illustrate the estimation of a skew t-t factor copula with GAS dynamics on a sample of 10 variables. The main file is “AAA_main_GASFacCop_Skewtt_Ngroup.m”.",
-      "url": "https://public.econ.duke.edu/~ap172/GAS_factor_copula_toolbox_17feb16.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "GAS / Score-Driven",
-        "Correlation / Covariance"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/BPQ_replication_code_data_20170703.zip",
-      "title": "This zip file (3july17, 30.4MB) contains all data and Matlab code to replicate the empirical work in...",
-      "desc": "Andrew J. Patton · This zip file (3july17, 30.4MB) contains all data and Matlab code to replicate the empirical work in Bollerslev, Patton and Quaedvlieg (2015, JoE) . The zip file also contains a PDF file of the corrected tables for this paper, which differ ",
-      "url": "https://public.econ.duke.edu/~ap172/BPQ_replication_code_data_20170703.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Patton_Ziegel_Chen_replication_code_sep21.zip",
-      "title": "This zip file (30sep18, 97KB) contains S&P 500 index return data and Matlab code to replicate the...",
-      "desc": "Andrew J. Patton · This zip file (30sep18, 97KB) contains S&P 500 index return data and Matlab code to replicate the empirical work in Patton, Ziegel and Chen (2018, JoE). Please see the “readme” file for a detailed description of the contents. This toolbox i",
-      "url": "https://public.econ.duke.edu/~ap172/Patton_Ziegel_Chen_replication_code_sep21.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/HLLP_replication_code_data.zip",
-      "title": "This zip file (2jun21, 221MB) contains Matlab code and data to replicate the simulation study and...",
-      "desc": "Andrew J. Patton · This zip file (2jun21, 221MB) contains Matlab code and data to replicate the simulation study and empirical work in Horvath, Li, Liao and Patton (2021, Quantiative Economics ).",
-      "url": "https://public.econ.duke.edu/~ap172/HLLP_replication_code_data.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/Oh_Patton_copula_clustering_2022.zip",
-      "title": "This zip file (17jan23, 25KB) contains Matlab code to replicate the simulation study in Oh and Patton...",
-      "desc": "Andrew J. Patton · This zip file (17jan23, 25KB) contains Matlab code to replicate the simulation study in Oh and Patton (2023, Journal of Econometrics ). The two main files (for the static and dynamic cases) start with “AAA_...”.",
-      "url": "https://public.econ.duke.edu/~ap172/Oh_Patton_copula_clustering_2022.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "public.econ.duke.edu"
-    },
-    {
-      "id": "schpage:Andrew J. Patton:https://public.econ.duke.edu/~ap172/replication_code_MS_2022212.zip",
-      "title": "This zip file (22apr24, 1.85MB) contains Matlab code and data to replicate the main tables in Oh and...",
-      "desc": "Andrew J. Patton · This zip file (22apr24, 1.85MB) contains Matlab code and data to replicate the main tables in Oh and Patton (2024, Journal of Econometrics ).",
-      "url": "https://public.econ.duke.edu/~ap172/replication_code_MS_2022212.zip",
-      "paper_url": "https://public.econ.duke.edu/~ap172/code.html",
-      "author": "Andrew J. Patton",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "public.econ.duke.edu"
     },
     {
       "id": "gascode:0:",

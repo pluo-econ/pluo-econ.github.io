@@ -2,17 +2,71 @@
   {
     "date": "2026-12-22",
     "tier1_count": 0,
-    "tier2_count": 1,
+    "tier2_count": 7,
     "health": "检查完成：39/39 刊、24/24 学者、2/4 工作论文源（2 项接口异常）",
     "highlights": [],
     "quick_scan": [
       {
-        "jc": "JIMF",
-        "journal": "Journal of International Money and Finance",
-        "title": "When is Currency Volatility Excessive? The Practice of Integrated Policy Frameworks in Asia",
-        "url": "https://doi.org/10.1016/j.jimonfin.2026.103733",
+        "jc": "JoF",
+        "journal": "Journal of Forecasting",
+        "title": "Forecasting Realized Volatility and Trading Volume in China With Fractional Ornstein–Uhlenbeck Processes",
+        "url": "https://doi.org/10.1002/for.70254",
         "topics": [
           "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "JoF",
+        "journal": "Journal of Forecasting",
+        "title": "Forecasting Realized Volatility and Trading Volume in China With Fractional Ornstein–Uhlenbeck Processes",
+        "url": "https://doi.org/10.1002/for.70254",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (econ.EM)",
+        "title": "Gaussian Quasi-Maximum Likelihood When the Mean and the Autocovariances Share Parameters",
+        "url": "http://arxiv.org/abs/2612.35247v1",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.AP)",
+        "title": "Markov-induced pair-copula Bayesian networks for copula-scale inference",
+        "url": "http://arxiv.org/abs/2612.34455v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "Conditional Quantile Treatment Effects: Feasible Model Averaging under Model Uncertainty",
+        "url": "http://arxiv.org/abs/2612.33128v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ML)",
+        "title": "Complex phase retrieval via conditional quantiles: Finite-sample recovery without noise moments",
+        "url": "http://arxiv.org/abs/2612.32056v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.CO)",
+        "title": "Laplace-Reference Split Hamiltonian Monte Carlo for Spatial Generalized Extreme-Value Models",
+        "url": "http://arxiv.org/abs/2611.40183v3",
+        "topics": [
+          "VaR / ES / 尾部风险"
         ]
       }
     ]
