@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-24",
+    "tier1_count": 0,
+    "tier2_count": 1,
+    "health": "检查完成：39/39 刊、24/24 学者、2/4 工作论文源（2 项接口异常）",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "JEF",
+        "journal": "Journal of Empirical Finance",
+        "title": "Idiosyncratic Bond Volatility and Funding Liquidity†",
+        "url": "https://doi.org/10.1016/j.jempfin.2026.101818",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "tier1_count": 0,
     "tier2_count": 1,
