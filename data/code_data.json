@@ -1,9 +1,28 @@
 {
-  "updated_at": "2026-12-22",
-  "count": 258,
-  "paper_replications": 217,
+  "updated_at": "2026-12-23",
+  "count": 210,
+  "paper_replications": 169,
   "model_packages": 41,
   "rows": [
+    {
+      "id": "zenodo:25365205",
+      "title": "MacroEconometricModels.jl",
+      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
+      "url": "https://zenodo.org/records/25365205",
+      "paper_url": "",
+      "author": "Chung, Wookyung",
+      "category": "Paper Replication",
+      "lang": "Julia",
+      "stars": null,
+      "updated": "2026-12-23",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk",
+        "Risk Networks"
+      ],
+      "source": "Zenodo"
+    },
     {
       "id": "zenodo:25509085",
       "title": "R code for \"Designing Short Forms\"",
@@ -19,22 +38,6 @@
         "Correlation / Covariance"
       ],
       "source": "Zenodo"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/JMQZCA",
-      "title": "Replication Data for: Setting the VIX Free: A Generalized Affine GARCH Model",
-      "desc": "Stentoft, Lars; Stentoft, Lars · Replication package for the paper \"Setting the VIX Free: A Generalized Affine GARCH Model\" accepted in Review of Asset Pricing Studies.",
-      "url": "https://doi.org/10.7910/DVN/JMQZCA",
-      "paper_url": "",
-      "author": "Stentoft, Lars",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-12-21",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
     },
     {
       "id": "zenodo:25489218",
@@ -88,25 +91,6 @@
       "source": "Zenodo"
     },
     {
-      "id": "zenodo:25240302",
-      "title": "MacroEconometricModels.jl",
-      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
-      "url": "https://zenodo.org/records/25240302",
-      "paper_url": "",
-      "author": "Chung, Wookyung",
-      "category": "Paper Replication",
-      "lang": "Julia",
-      "stars": null,
-      "updated": "2026-12-15",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk",
-        "Risk Networks"
-      ],
-      "source": "Zenodo"
-    },
-    {
       "id": "gh:bashtage/arch",
       "title": "bashtage/arch",
       "desc": "ARCH models in Python",
@@ -115,7 +99,7 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1730,
+      "stars": 1732,
       "updated": "2026-12-14",
       "topics": [
         "Volatility / GARCH"
@@ -189,22 +173,6 @@
       "source": "Zenodo"
     },
     {
-      "id": "dv:doi:10.7910/DVN/9CAKEQ",
-      "title": "Replication Data for: Forecasting Realized Volatility from Option Prices: A Structural Approach",
-      "desc": "Kenichiro Shiraya; Tomohisa Yamakami; Akira Yamazaki · This replication package provides the code, data, and documentation for the Review of Finance article \"Forecasting Realized Volatility from Option Prices: A Structural Approach\" by Kenichiro Shiraya, Tomohisa Yamakami, and Ak",
-      "url": "https://doi.org/10.7910/DVN/9CAKEQ",
-      "paper_url": "",
-      "author": "Kenichiro Shiraya",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "2026-12-08",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Review of Finance"
-    },
-    {
       "id": "zbw:10.15456/gjae.2026329.2024440890",
       "title": "Tourism as a Complement to Agriculture (replication data)",
       "desc": "Alonso-Cienfuegos, Oscar Luis; Gonzalez-Iglesias, Andres · Rural areas in Europe face the dual challenge of depopulation and the contraction of agricultural employment. Economic diversification strategies are often presented as substitutes for traditional farming, but empirical e",
@@ -236,39 +204,6 @@
         "Volatility / GARCH"
       ],
       "source": "Zenodo"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/J7JWXM",
-      "title": "Replication Data for: Specification Choices and the Interpretation of Predictive Evidence",
-      "desc": "Cid Moreno, Jorge; Cid Moreno, Jorge · Two competent researchers using the same data can defend different headlines about an information source. We examine how this happens when their benchmarks and representations answer different predictive questions. A claim–comparison protoco",
-      "url": "https://doi.org/10.7910/DVN/J7JWXM",
-      "paper_url": "",
-      "author": "Cid Moreno, Jorge",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-12-02",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/VG0FU6",
-      "title": "Replication Data for Selection Confidence Sets for Equally Weighted Portfolios",
-      "desc": "Fulci, Alessandro · This dataset contains the replication materials for “Selection Confidence Sets for Equally Weighted Portfolios.” The file SCS_replication.tar.gz contains the R scripts, saved results, tables, and figures for the revised paper and its Supplementary Material. Th",
-      "url": "https://doi.org/10.7910/DVN/VG0FU6",
-      "paper_url": "",
-      "author": "Fulci, Alessandro",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-12-02",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Harvard Dataverse"
     },
     {
       "id": "zenodo:24718580",
@@ -320,39 +255,6 @@
       "source": "Zenodo"
     },
     {
-      "id": "dv:doi:10.7910/DVN/JQHEP8",
-      "title": "Forecasting Refining-Margin Volatility and Tail Risk: Evidence from the Gasoil–Brent Crack Spread",
-      "desc": "SALTOGLU, VAHAP BURAK; SALTOGLU, VAHAP BURAK; Kuzubaş, Tolga Umut; Kuzubaş, Tolga Umut; Göncü, Ahmet · This replication package accompanies \"Forecasting Refining-Margin Volatility and Tail Risk: Evidence from the Gasoil-Brent Crack Spread.\" It contains the code, documentation, ou",
-      "url": "https://doi.org/10.7910/DVN/JQHEP8",
-      "paper_url": "",
-      "author": "SALTOGLU, VAHAP BURAK",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-20",
-      "topics": [
-        "Volatility / GARCH",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/GORGLY",
-      "title": "SlangLane Action Lexicon: Quantitative Decision-Tree, Return-to-Player (RTP) & Expected-Value Dataset (2026 - Volume 1)",
-      "desc": "SlangLane Editorial, Sociology & Linguistics Lab · SlangLane Action & Expected-Value (EV) Reference Corpus (2026) (https://slanglane.com/action) documents 260+ probability, decision-tree, and risk-literacy expressions alongside 21 interactive mathematical calculators. Main Action",
-      "url": "https://doi.org/10.7910/DVN/GORGLY",
-      "paper_url": "",
-      "author": "SlangLane Editorial, Sociology & Linguistics Lab",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-15",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "SlangLane Quantitative Proba"
-    },
-    {
       "id": "rep:10.5281/zenodo.24076070",
       "title": "Replication package for Explosive Dynamics in Climate Time-Series: A Mixed Causal Non-Causal Model with Random-Walk Trend",
       "desc": "Gabriele Mingoli; Siem Jan Koopman; Francisco Blasques · Zenodo (CERN European Organization for Nuclear Research)",
@@ -367,122 +269,6 @@
         "Volatility / GARCH"
       ],
       "source": "Zenodo (CERN European Organization for Nuclear Research)"
-    },
-    {
-      "id": "dv:doi:10.5683/SP3/2AFG28",
-      "title": "An analysis of avian vocal performance at the note and song levels",
-      "desc": "Logue, David; Sheppard, Jacob; Walton, Bailey; Brinkman, Benjamin; Medina, Orlando · Abstract Sexual displays that require extreme feats of physiological performance have the potential to reliably indicate the signaller’s skill or motivation. We tested for evidence of performance",
-      "url": "https://doi.org/10.5683/SP3/2AFG28",
-      "paper_url": "",
-      "author": "Logue, David",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-11-08",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance"
-      ],
-      "source": "Borealis Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.5683/SP3/UIXUED",
-      "title": "Replication Data and Code for: Macroeconomic Tail Risk, Currency Crises, and the Inter-War Gold Standard",
-      "desc": "Duley, Chanelle; Gai, Prasanna · The data and programs replicate figures from \"Macroeconomic Tail Risk, Currency Crises, and the Inter-War Gold Standard\", by Duley and Gai. Please see the ReadMe file for additional details.",
-      "url": "https://doi.org/10.5683/SP3/UIXUED",
-      "paper_url": "",
-      "author": "Duley, Chanelle",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-08",
-      "topics": [
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Borealis Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.5683/SP2/VPF8J8",
-      "title": "Replication data for: Stochastic and Deterministic Modeling of the Future Price of Crude oil and Bottled Water",
-      "desc": "Yarmand,Shahram · Deterministic and stochastic are two methods for modeling of crude oil and bottled water market. Forecasting the price of the market directly affected energy producer and water user.There are two software, Tableau and Python, which are utilized to model and visu",
-      "url": "https://doi.org/10.5683/SP2/VPF8J8",
-      "paper_url": "",
-      "author": "Yarmand,Shahram",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "2026-11-07",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Borealis Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/GF3HT9",
-      "title": "Replication Data for: Revealing Volatility Dynamics in ARCH-GARCH Models",
-      "desc": "Benton, Allyson; Benton, Allyson; Jordan, Soren; Jordan, Soren; Philips, Andrew · This includes the data and scripts necessary to produce the analysis.",
-      "url": "https://doi.org/10.7910/DVN/GF3HT9",
-      "paper_url": "",
-      "author": "Benton, Allyson",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-07",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.5683/SP2/VSDXVK",
-      "title": "Data from: The relative power of genome scans to detect local adaptation depends on sampling design and statistical method",
-      "desc": "Lotterhos, Katie E.; Whitlock, Michael C. · Abstract Although genome scans have become a popular approach towards understanding the genetic basis of local adaptation, the field still does not have a firm grasp on how sampling design and demographic history affect the performance ",
-      "url": "https://doi.org/10.5683/SP2/VSDXVK",
-      "paper_url": "",
-      "author": "Lotterhos, Katie E.",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-07",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Borealis Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.5683/SP2/0BF8EV",
-      "title": "Data from: Immune response genes and pathogen presence predict migration survival in wild salmon smolts",
-      "desc": "Jeffries, Ken M.; Hinch, Scott G.; Gale, Marika Kirsten; Clark, Timothy D.; Lotto, Andrew G. · Abstract We present the first data to link physiological responses and pathogen presence with subsequent fate during migration of wild salmonid smolts. We tagged and non-lethally sample",
-      "url": "https://doi.org/10.5683/SP2/0BF8EV",
-      "paper_url": "",
-      "author": "Jeffries, Ken M.",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-11-07",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Borealis Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.5683/SP2/B95IFN",
-      "title": "Data from: Multiple plant traits shape the genetic basis of herbivore community assembly",
-      "desc": "Barbour, Matthew A.; Rodriguez-Cabal, Mariano A.; Wu, Elizabeth T.; Julkunen-Tiitto, Riitta; Ritland, Carol E. · Abstract 1. Community genetics research has posited a genetic basis to the assembly of ecological communities. For arthropod herbivores in particular, there is strong ",
-      "url": "https://doi.org/10.5683/SP2/B95IFN",
-      "paper_url": "",
-      "author": "Barbour, Matthew A.",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-11-07",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance"
-      ],
-      "source": "Borealis Harvested Dataverse"
     },
     {
       "id": "rep:10.5281/zenodo.23883155",
@@ -501,23 +287,6 @@
       "source": "Zenodo (CERN European Organization for Nuclear Research)"
     },
     {
-      "id": "dv:doi:10.7910/DVN/FBII8A",
-      "title": "Replication Data for: \"The world-economy of hunger in the 21st century: the differential effect of global food commodity prices on food access and availability across countries\"",
-      "desc": "Dias, Atos; Dias, Atos · The dataset provides data for the replication of the article entitled “The world-economy of hunger in the 21st century: the differential effect of global food commodity prices on food access and availability across countries.” To ensure full replicability",
-      "url": "https://doi.org/10.7910/DVN/FBII8A",
-      "paper_url": "",
-      "author": "Dias, Atos",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-10-20",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
       "id": "gh:reinhardhansen/tweediescore",
       "title": "reinhardhansen/TweedieScore",
       "desc": "Julia code and replication files for Hansen and Tong, “Tweedie’s Formula and Score-Driven Updating”",
@@ -532,22 +301,6 @@
         "GAS / Score-Driven"
       ],
       "source": "GitHub"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/7W5C5W",
-      "title": "Macroeconomic Determinants of Stock Market Returns and Volatility: Evidence from the Dhaka Stock Exchange",
-      "desc": "Md. Golam Rabby · Resrearch Project of topic Macroeconomic Determinants of Stock Market Returns and Volatility: Evidence from the Dhaka Stock Exchange”, for publication in Research in International Business and Finance. The paper asks how macroeconomic conditions relate to both t",
-      "url": "https://doi.org/10.7910/DVN/7W5C5W",
-      "paper_url": "",
-      "author": "Md. Golam Rabby",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-09-30",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Md. Golam Rabby Dataverse"
     },
     {
       "id": "gh:reinhardhansen/gft",
@@ -582,22 +335,6 @@
       "source": "GitHub"
     },
     {
-      "id": "dv:doi:10.7910/DVN/TQO50F",
-      "title": "Replication Data for: From AI Capabilities to Self-Evolving Business Models: The Sequential Roles of Business Model Innovation and Organizational Adaptation",
-      "desc": "Wanzala, Richard · This dataset contains hypothetical/synthetic panel data constructed for methodological illustration and replication of the empirical framework presented in the manuscript “From AI Capabilities to Self-Evolving Business Models: The Sequential Roles of Business M",
-      "url": "https://doi.org/10.7910/DVN/TQO50F",
-      "paper_url": "",
-      "author": "Wanzala, Richard",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-08-18",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
       "id": "rep:10.5281/zenodo.21819906",
       "title": "reinhardhansen/BartlettLKJ: v1.3: numerical robustness and expanded tests",
       "desc": "Peter Reinhard Hansen · Zenodo (CERN European Organization for Nuclear Research)",
@@ -613,38 +350,6 @@
         "Correlation / Covariance"
       ],
       "source": "Zenodo (CERN European Organization for Nuclear Research)"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/ZJUK4A",
-      "title": "Replication Data for: Time-Varying Skewness and Momentum Crashes",
-      "desc": "Bianchi, Daniele · This package contains the replication code and data for \"Time-Varying Skewness and Momentum Crashes,\" by Daniele Bianchi, Andrea De Polis and Ivan Petrella, forthcoming in the Review of Asset Pricing Studies. The package ships the momentum portfolio returns and",
-      "url": "https://doi.org/10.7910/DVN/ZJUK4A",
-      "paper_url": "",
-      "author": "Bianchi, Daniele",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-08-03",
-      "topics": [
-        "GAS / Score-Driven"
-      ],
-      "source": "Review of Asset Pricing Stud"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/8JJKAB",
-      "title": "Replication Data for: Stochastic Volatility-in-mean VARs with Time-Varying Skewness",
-      "desc": "Ferreira, Leonardo N.; Mumtaz, Haroon; Skoblar, Ana · This package contains the MATLAB code and data to replicate tables and figures of the paper \"Stochastic Volatility-in-mean VARs with Time-Varying Skewness\"",
-      "url": "https://doi.org/10.7910/DVN/8JJKAB",
-      "paper_url": "",
-      "author": "Ferreira, Leonardo N.",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "2026-07-31",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
     },
     {
       "id": "zbw:10.15456/jae.2026185.0757780133",
@@ -778,104 +483,6 @@
       "source": "ZBW / JAE Data Archive"
     },
     {
-      "id": "dv:doi:10.7910/DVN/YJDK6N",
-      "title": "Replication Data for: The Post-ChatGPT AI Equity Rally as a Technology Concentration Episode: Persistent Volatility States, Durable Integration with U.S. Technology, and Event-Driven Repricing",
-      "desc": "Drakopoulou, Veliota · Data Description: AI Equity Leadership and Market Integration Dataset (2020–2025) This dataset supports the empirical analysis presented in “The Post-ChatGPT AI Equity Rally as a Technology Concentration Episode: Persistent Volatility States, Durable Integr",
-      "url": "https://doi.org/10.7910/DVN/YJDK6N",
-      "paper_url": "",
-      "author": "Drakopoulou, Veliota",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-04-02",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/F57NRX",
-      "title": "Replication Package for Day-Ahead Electricity Market Analysis (Turkiye, 2017–2025)",
-      "desc": "Erdogdu, Erkan; Erdogdu, Erkan · This replication package provides all data, Stata scripts, estimation files, and output materials required to reproduce the empirical analysis of electricity price dynamics, volatility, and anomaly detection in Türkiye’s day-ahead electricity mark",
-      "url": "https://doi.org/10.7910/DVN/F57NRX",
-      "paper_url": "",
-      "author": "Erdogdu, Erkan",
-      "category": "Paper Replication",
-      "lang": "Stata",
-      "stars": null,
-      "updated": "2026-02-23",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/WSQHWM",
-      "title": "Replication data for The Sustainability Dilemma Among Gen Z Consumers",
-      "desc": "sandoval , carlos · The dataset (The Sustainability Dilemma Among Gen Z Consumers) serves the purpose of providing full transparency and replicability for the novel theoretical framework introduced in this study, which conceptualizes the \"subjective social dilemma\" as an internal",
-      "url": "https://doi.org/10.7910/DVN/WSQHWM",
-      "paper_url": "",
-      "author": "sandoval , carlos",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-02-23",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.3886/ICPSR39391",
-      "title": "Youth Protective Factors Study: A Strategy for Promoting Success Based on Risks, Strengths, and Development, Pennsylvania, Virginia and Wisconsin, 2014-2024 Archival Version",
-      "desc": "Vincent, Gina · The Youth Protective Factors Study was a multistate examination of risk-need-responsivity and positive youth justice approaches and whether or not the effectiveness of these strategies varied by youths aged ten to 23 years old. In collaboration with the research l",
-      "url": "https://doi.org/10.3886/ICPSR39391",
-      "paper_url": "",
-      "author": "Vincent, Gina",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-02-03",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "ICPSR Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.3886/ICPSR39391.V1",
-      "title": "Youth Protective Factors Study: A Strategy for Promoting Success Based on Risks, Strengths, and Development, Pennsylvania, Virginia and Wisconsin, 2014-2024 Version 1",
-      "desc": "Vincent, Gina · The Youth Protective Factors Study was a multistate examination of risk-need-responsivity and positive youth justice approaches and whether or not the effectiveness of these strategies varied by youths aged ten to 23 years old. In collaboration with the research l",
-      "url": "https://doi.org/10.3886/ICPSR39391.V1",
-      "paper_url": "",
-      "author": "Vincent, Gina",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-02-03",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "ICPSR Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.3886/E227362V3",
-      "title": "Macroeconomic Stars",
-      "desc": "Zaman, Saeed · Summary: Quarterly time series (starting in 1959Q4) of estimates of macroeconomic stars and output gap. These estimates of stars and other model objects were developed using a semi-structural model to jointly estimate “stars” — long-run levels of output (its growth",
-      "url": "https://doi.org/10.3886/E227362V3",
-      "paper_url": "",
-      "author": "Zaman, Saeed",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-01-09",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "ICPSR Harvested Dataverse"
-    },
-    {
       "id": "rep:https://github.com/JuliaSause/DynamicFactorVAR-Replication",
       "title": "Replication code for \"Vector autoregressions with dynamic factor coefficients and conditionally heteroskedastic errors\"",
       "desc": "Julia Schaumburg; Paolo Gorgi; Siem Jan Koopman; Econometrics and Data Science; Tinbergen Institute · VU Research Portal",
@@ -892,222 +499,6 @@
       "source": "VU Research Portal"
     },
     {
-      "id": "dv:doi:10.17026/DANS-X9M-DWJR",
-      "title": "On the Assessment of Non-Local Multi-Looking in Detection of Persistent Scatterers Using SAR Tomography",
-      "desc": "HOSSEIN Aghababaei Aghababaei · Synthetic aperture radar (SAR) tomography has shown great potential in multi-dimensional monitoring of urban infrastructures and detection of their possible slow deformations. Along this line, undeniable improvements in SAR tomography (TomoSAR) det",
-      "url": "https://doi.org/10.17026/DANS-X9M-DWJR",
-      "paper_url": "",
-      "author": "HOSSEIN Aghababaei Aghababaei",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-12-01",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "DANS Data Station Physical a"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/57T6KO",
-      "title": "Replication Data for: Volatility Spillovers between Iran’s Housing and Stock Markets: A DCC-GARCH Approach",
-      "desc": "Hataminia, Soheil; Hataminia, Soheil · This dataset contains the monthly time series data used in the study \"Volatility Spillovers between Iran's Housing and Stock Markets: A DCC-GARCH Approach\" by Mohammadzadeh Asl & Hataminia.",
-      "url": "https://doi.org/10.7910/DVN/57T6KO",
-      "paper_url": "",
-      "author": "Hataminia, Soheil",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-10-23",
-      "topics": [
-        "Volatility / GARCH",
-        "Risk Networks"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/KKVLJK",
-      "title": "Replication Data for: Tailoring tail risk models for clean energy investments: a dual approach to long and short position forecasting",
-      "desc": "Kuang, Wei · Replication Data for: Tailoring tail risk models for clean energy investments: a dual approach to long and short position forecasting",
-      "url": "https://doi.org/10.7910/DVN/KKVLJK",
-      "paper_url": "",
-      "author": "Kuang, Wei",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-10-23",
-      "topics": [
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Humanities & Social Sciences"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/PE0FEJ",
-      "title": "Once Around the Milky Way: Building out a 3D model of the Milky Way that will offer a tour.",
-      "desc": "Goodman, Alyssa; Goodman, Alyssa · Once Around the Milky Way: Building out a 3D model of the Milky Way that will offer a tour. Presentation Date: October 14, 2025 Location: Origins Institute Colloquium/Garching, Germany Abstract: The Sun orbits the Milky Way’s center about every ",
-      "url": "https://doi.org/10.7910/DVN/PE0FEJ",
-      "paper_url": "",
-      "author": "Goodman, Alyssa",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-10-14",
-      "topics": [
-        "GAS / Score-Driven",
-        "Volatility / GARCH"
-      ],
-      "source": "Alyssa Goodman Dataverse"
-    },
-    {
-      "id": "dv:doi:10.3886/E208643V2",
-      "title": "Code for ARLCSM for RPPF designs",
-      "desc": "Serang, Sarfaraz · Contains R code for manuscript on ARLCSM model for RPPF designs simulation_code.R contains code to replicate simulation study empirical_analysis_code.R contains code to replicate empirical analysis. Note: since authors do not have permission to share the data, ",
-      "url": "https://doi.org/10.3886/E208643V2",
-      "paper_url": "",
-      "author": "Serang, Sarfaraz",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2025-10-02",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "ICPSR Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/PLSWRY",
-      "title": "Hybrid ML-Econometric Models for Volatility Spillovers",
-      "desc": "Alroomi, Azzam · Risk managers and traders must understand the mechanisms of volatility spillovers from one market to another due to the implications on profits and stock prices. The use of econometric models such as the Generalised Autoregressive Conditional Heteroskedasticity (",
-      "url": "https://doi.org/10.7910/DVN/PLSWRY",
-      "paper_url": "",
-      "author": "Alroomi, Azzam",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-10-01",
-      "topics": [
-        "Volatility / GARCH",
-        "Risk Networks"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/EHQROY",
-      "title": "Replication Data for: Association of Multiple Obesity-Related Composite Indices with All-Cause Mortality in Patients with Stage 0-3 Cardiovascular-Kidney-Metabolic Syndrome",
-      "desc": "Lu, Jianmin; Lu, Jianmin · This dataset is supplementary material for a study investigating the association between 8 obesity-related indicators and all-cause mortality risk in patients with CKD (Chronic Kidney Disease). It contains four core statistical analysis results tables, ",
-      "url": "https://doi.org/10.7910/DVN/EHQROY",
-      "paper_url": "",
-      "author": "Lu, Jianmin",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-08-27",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.11588/DATA/URBFPM",
-      "title": "Orientation-Driven Chirality Funnels in Chiral Low-Dimensional Lead-Halide Perovskite Heterostructures [data]",
-      "desc": "Shangpu Liu; Jonathan Zerhoch; Markus W. Heindl; Chaoran Zhang; Tim Kodalle · Chiral hybrid metal-halide perovskites show low-symmetry crystal structures, large Rashba splitting, spin-filtering, and strong chiroptical activity. Circular dichroism and circularly polarized photolum",
-      "url": "https://doi.org/10.11588/DATA/URBFPM",
-      "paper_url": "",
-      "author": "Shangpu Liu",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2025-07-15",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "heiDATA Harvested Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/D21HNZ",
-      "title": "UT-TUMTraf-I",
-      "desc": "Shahbaz, Muhammad; Shahbaz , Muhammad ; Agarwal, Shaurya; Agarwal, Shaurya · UCF UrbanTwin (UT) dataverse is a collection of high-fidelity synthetic roadside lidar datasets. Each dataset in this dataverse supports core perception tasks in intelligent transportation systems, inclu",
-      "url": "https://doi.org/10.7910/DVN/D21HNZ",
-      "paper_url": "",
-      "author": "Shahbaz, Muhammad",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-05-18",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "UCF UrbanTwin"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/MP4ROV",
-      "title": "Replication Data for: Beck K, Yersh V (2025) Double-Edged Sword of Capital Mobility: Risk-Sharing Gains vs. Volatility Spillovers — Evidence from a Multi-Country Panel",
-      "desc": "Beck, Krzysztof · Replication Data for: Beck K, Yersh V (2025) Double-Edged Sword of Capital Mobility: Risk-Sharing Gains vs. Volatility Spillovers — Evidence from a Multi-Country Panel. Data on consumption, income, investment and savings for a sample of 157 countries from 1970 t",
-      "url": "https://doi.org/10.7910/DVN/MP4ROV",
-      "paper_url": "",
-      "author": "Beck, Krzysztof",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2025-04-30",
-      "topics": [
-        "Volatility / GARCH",
-        "Risk Networks"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/MWYTF5",
-      "title": "Modeling Market Turbulence: Nonlinear Time Series Approaches to Financial Shocks and Regulatory Impact",
-      "desc": "Rahaman, Shafeeq Ur · Financial markets are inherently complex and characterized by volatility, regime shifts, and nonlinear dynamics. This complexity necessities robust analytical frameworks for better understanding and forecasting market behavior. This study integrates traditio",
-      "url": "https://doi.org/10.7910/DVN/MWYTF5",
-      "paper_url": "",
-      "author": "Rahaman, Shafeeq Ur",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-04-04",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
-      "id": "dv:doi:10.18738/T8/YT9QJM",
-      "title": "Replication Data for: large constellation tracking simulation",
-      "desc": "Ravago, Nicholas · HDF5 file containing data to initialize a 4,425-satellite constellation for a large constellation tracking scenario. Satellite state distributions are parameterized as Gaussian mixture models. Each component contains - Target ID - Probability of existence for t",
-      "url": "https://doi.org/10.18738/T8/YT9QJM",
-      "paper_url": "",
-      "author": "Ravago, Nicholas",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-03-12",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Texas Data Repository Harves"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/NYDMA7",
-      "title": "Non-Linear Econometric Models for Assessing High Frequency Financial Market Stability Amid Economic Shocks and Regulatory Interventions",
-      "desc": "Rahaman, Shafeeq Ur · This study evaluates high-frequency financial market stability during major economic shocks and regulatory interventions using advanced nonlinear econometric models. Focusing on events like the Global Financial Crisis, Brexit, COVID-19 crisis, Quantitative E",
-      "url": "https://doi.org/10.7910/DVN/NYDMA7",
-      "paper_url": "",
-      "author": "Rahaman, Shafeeq Ur",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-02-16",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Harvard Dataverse"
-    },
-    {
       "id": "zbw:10.15456/jae.2025028.1757909311",
       "title": "Dynamic Mixture Vector Autoregressions with Score-Driven Weights (replication data)",
       "desc": "Gretener, Alexander Georges; Neuenkirch, Matthias; Umlandt, Dennis · Dataset for \"Dynamic mixture vector autoregressions with score-driven weights\" by Dennis Umlandt, Matthias Neuenkirch and Alexander Georges Gretener (Journal of Applied Econometrics)",
@@ -1122,38 +513,6 @@
         "GAS / Score-Driven"
       ],
       "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/T3Y1ZQ",
-      "title": "Replication Data for: Multidimensional party polarization in Europe: Cross-cutting divides and effective dimensionality",
-      "desc": "Koedam, Jelle; Binding, Garret; Steenbergen, Marco R. · Party polarization matters. It is a necessary requirement for meaningful electoral competition, but at its extreme can strain democratic functioning. The conceptualization and measurement of contemporary ideological polariza",
-      "url": "https://doi.org/10.7910/DVN/T3Y1ZQ",
-      "paper_url": "",
-      "author": "Koedam, Jelle",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-01-28",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "British Journal of Political"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/8WIHJF",
-      "title": "Replication Data for: Realized volatility prediction",
-      "desc": "Feng, Leya · High - frequency data of five stocks in the Chinese stock market",
-      "url": "https://doi.org/10.7910/DVN/8WIHJF",
-      "paper_url": "",
-      "author": "Feng, Leya",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2025-01-24",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Financial Time Series Datave"
     },
     {
       "id": "zbw:10.15456/jae.2025013.1232487362",
@@ -1204,24 +563,6 @@
       "source": "ZBW / JAE Data Archive"
     },
     {
-      "id": "dv:hdl:11529/10646",
-      "title": "A Genomic Bayesian Multi-trait and Multi-environment Model",
-      "desc": "Montesinos-López, Osval A.; Montesinos-López, Abelardo; Crossa, Jose; Toledo, Fernando; Pérez-Hernández, Óscar · When plant scientists record information on multiple genotypes evaluated in multiple environments, a multi-environment single trait for assessing genotype × environmen",
-      "url": "https://hdl.handle.net/11529/10646",
-      "paper_url": "",
-      "author": "Montesinos-López, Osval A.",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-10-26",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "CIMMYT Harvested Dataverse"
-    },
-    {
       "id": "zbw:10.15456/jbnst.2024298.0720549899",
       "title": "Spillover Effects between the Stock Market and the Real Economy (Replication Data)",
       "desc": "Kotb, Naira; Brenneisen, Jan-Niklas; Lengnick, Matthias; Proaño, Christian; Wohltmann, Hans-Werner · This paper illustrates a behavioral mixed frequency macro-finance model where both real and financial variables are generated on a daily basis. Further, while financial sector dat",
@@ -1238,91 +579,6 @@
       "source": "ZBW / JAE Data Archive"
     },
     {
-      "id": "dv:doi:10.7910/DVN/PAXRYR",
-      "title": "Library Services Contributing to Institutional Success Python Code",
-      "desc": "Szkirpan, Elizabeth · Python code hosted in a Jupyter Notebook file (.ipynb) that investigates version 7 of Szkirpan's R1 Library Data Code from July 2024 using data visualizations, correlation matrices, and regression analytics. This is the fourth and final version of code used ",
-      "url": "https://doi.org/10.7910/DVN/PAXRYR",
-      "paper_url": "",
-      "author": "Szkirpan, Elizabeth",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "2024-10-24",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "Library Services Contributin"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/PWHPTG",
-      "title": "Replication Data for: Introducing ReChat: A Lab-in-the-Cloud for Text Discussions",
-      "desc": "Schulz, William; Xiaoxiao Shen · This repository contains all materials needed to replicate results presented in the paper \"Introducing ReChat: A Lab-in-the-Cloud for Text Discussions\" by Xiaoxiao Shen and William Small Schulz. The results can be reproduced by running the code/an",
-      "url": "https://doi.org/10.7910/DVN/PWHPTG",
-      "paper_url": "",
-      "author": "Schulz, William",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2024-10-13",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Journal of Experimental Poli"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/5KC1FM",
-      "title": "Replication Data for: \"Taking Variance Seriously: Visualizing the Statistical and Substantive Significance of ARCH-GARCH Models\"",
-      "desc": "Benton, Allyson L.; Jordan, Soren; Philips, Andrew Q · Autoregressive Conditional Heteroskedasticity (ARCH) and Generalized ARCH (GARCH) models allow users to estimate the conditional mean and conditional error variance of a time series process. While simulation methods exist to ",
-      "url": "https://doi.org/10.7910/DVN/5KC1FM",
-      "paper_url": "",
-      "author": "Benton, Allyson L.",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-09-23",
-      "topics": [
-        "Volatility / GARCH",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "The Journal of Politics Data"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/QQBIBK",
-      "title": "Empirical probability and machine learning analysis of m, n = 2, 1 tearing mode onset parameter dependence in DIII-D H-mode scenarios",
-      "desc": "L. Bardoczi, N. J. Richner, J. Zhu, C. Rea, N. C. Logan · m, n = 2, 1 tearing mode onset empirical probability and machine learning analyses of a multiscenario DIII-D database of over 14 000 H- mode discharges show that the normalized plasma beta, the rotation profile, and the ma",
-      "url": "https://doi.org/10.7910/DVN/QQBIBK",
-      "paper_url": "",
-      "author": "L. Bardoczi, N. J. Richner, J. Zhu, C. Rea, N. C. Logan",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-09-06",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "Plasma Science and Fusion Ce"
-    },
-    {
-      "id": "dv:doi:10.3886/E208647",
-      "title": "Sacum Data",
-      "desc": "Meyer, Marc; Williams, Scott · The ultimate sacral vertebra and its attendant sacral hiatus have anatomical and evolutionary significance, as these structures serve as landmarks in clinical practice and comparative studies. The sacral hiatus is pivotal for identifying the terminu",
-      "url": "https://doi.org/10.3886/E208647",
-      "paper_url": "",
-      "author": "Meyer, Marc",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-08-23",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "ICPSR Harvested Dataverse"
-    },
-    {
       "id": "zbw:10.15456/jae.2024199.1106946010",
       "title": "Structural breaks and GARCH models of exchange rate volatility: Re-examination and extension (replication data)",
       "desc": "Hasanov, Akram; Brooks, Robert; Burkhanov, Aktam; Abrorov, Sirojiddin · Data and replication information for \"Structural breaks and GARCH models of exchange rate volatility: Re-examination and extension\" by Akram Hasanov, Robert Brooks, Aktam Burkhanov and Sirojiddin Abrorov, pub",
@@ -1337,40 +593,6 @@
         "Volatility / GARCH"
       ],
       "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/FADFGU",
-      "title": "Price discovery and volatility spillovers in interest rate derivatives market",
-      "desc": "Tang, Decai · Price discovery and volatility spillovers in interest rate derivatives market (datasets)",
-      "url": "https://doi.org/10.7910/DVN/FADFGU",
-      "paper_url": "",
-      "author": "Tang, Decai",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-02-06",
-      "topics": [
-        "Volatility / GARCH",
-        "Risk Networks"
-      ],
-      "source": "Humanities & Social Sciences"
-    },
-    {
-      "id": "dv:doi:10.3886/E112877",
-      "title": "Replication data for: CoVaR",
-      "desc": "Adrian, Tobias; Brunnermeier, Markus K. · CoVaR, defined as the change in the value at risk of the financial system conditional on an institution being under distress relative to its median state. Our estimates show that characteristics such as leverage, size, maturity mismatch, ",
-      "url": "https://doi.org/10.3886/E112877",
-      "paper_url": "",
-      "author": "Adrian, Tobias",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2024-01-24",
-      "topics": [
-        "Volatility / GARCH",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "ICPSR Harvested Dataverse"
     },
     {
       "id": "jss:10.18637/jss.v108.i09",
@@ -1452,23 +674,6 @@
         "VaR / ES / Tail Risk"
       ],
       "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "dv:doi:10.7910/DVN/W3TO3B",
-      "title": "Replication Data for: Time-frequency volatility spillovers between Chinese renminbi onshore and offshore markets during the COVID-19 crisis",
-      "desc": "Wang, Liang · data",
-      "url": "https://doi.org/10.7910/DVN/W3TO3B",
-      "paper_url": "",
-      "author": "Wang, Liang",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2023-07-07",
-      "topics": [
-        "Volatility / GARCH",
-        "Risk Networks"
-      ],
-      "source": "Harvard Dataverse"
     },
     {
       "id": "zbw:10.15456/jae.2023138.0735214224",

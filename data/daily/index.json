@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-23",
+    "tier1_count": 0,
+    "tier2_count": 1,
+    "health": "检查完成：39/39 刊、24/24 学者、2/4 工作论文源（2 项接口异常）",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ML)",
+        "title": "Structural Reinforcement Learning for Continuous-Time Mean-Variance Portfolio Selection with Latent Volatility",
+        "url": "http://arxiv.org/abs/2612.36300v1",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "tier1_count": 0,
     "tier2_count": 7,
