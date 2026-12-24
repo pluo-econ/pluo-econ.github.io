@@ -425,8 +425,6 @@ def harvest_working_papers(
         nber_url = "https://api.crossref.org/prefixes/10.3386/works?" + urllib.parse.urlencode({
             "filter": f"from-pub-date:{start_date}",
             "rows": min(max_per_source, 200),
-            "sort": "published",
-            "order": "desc",
             "select": "DOI,title,author,published,issued,abstract",
         })
         raw = get_paginated_metadata(nber_url)
@@ -474,8 +472,6 @@ def harvest_working_papers(
                 "query.title": sq,
                 "filter": f"from-pub-date:{start_date}",
                 "rows": 50,
-                "sort": "published",
-                "order": "desc",
                 "select": "DOI,title,author,published,issued,abstract",
             })
             raw = get_paginated_metadata(ssrn_url)
@@ -511,6 +507,10 @@ def get_paginated_metadata(url):
     parts = urllib.parse.urlsplit(url)
     params = dict(urllib.parse.parse_qsl(parts.query))
     crossref = "api.crossref.org" in parts.netloc
+    if crossref:
+        # Crossref rejects combining cursor pagination with sort/order on published dates.
+        params.pop("sort", None)
+        params.pop("order", None)
     cursor = "*"
     items = []
     first = None
