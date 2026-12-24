@@ -499,6 +499,55 @@ def harvest_working_papers(
     except Exception as e:
         errors.append(f"WP SSRN: {str(e)[:80]}")
 
+    # 5. IDEAS / RePEc NEP official RSS (Time Series, Econometrics, Risk Management, Financial Markets)
+    try:
+        nep_feeds = [
+            ("nep-ets", "IDEAS/RePEc (NEP-ETS)"),
+            ("nep-ecm", "IDEAS/RePEc (NEP-ECM)"),
+            ("nep-rmg", "IDEAS/RePEc (NEP-RMG)"),
+            ("nep-fmk", "IDEAS/RePEc (NEP-FMK)"),
+        ]
+        rss_ns = "{http://purl.org/rss/1.0/}"
+        dc_ns  = "{http://purl.org/dc/elements/1.1/}"
+        for code, venue_lbl in nep_feeds:
+            nep_url = f"https://nep.repec.org/rss/{code}.rss.xml"
+            req = urllib.request.Request(
+                nep_url,
+                headers={"User-Agent": "PluoEconLiteratureRadar/1.0 (mailto:pluoszu@gmail.com)"},
+            )
+            with urllib.request.urlopen(req, timeout=25) as r:
+                xml_bytes = r.read()
+            root = ET.fromstring(xml_bytes)
+            items = root.findall(f".//{rss_ns}item") or root.findall(".//item")
+            for it in items:
+                title = (it.findtext(f"{rss_ns}title") or it.findtext("title") or "").strip()
+                link  = (it.findtext(f"{rss_ns}link") or it.findtext("link") or "").strip()
+                desc  = (it.findtext(f"{rss_ns}description") or it.findtext("description") or "").strip()
+                pub   = (it.findtext(f"{dc_ns}date") or "").strip()
+                if pub and len(pub) == 7:
+                    pub = f"{pub}-01"
+                authors = "; ".join(
+                    (c.text or "").strip()
+                    for c in it.findall(f"{dc_ns}creator")
+                    if (c.text or "").strip()
+                )
+                maybe_add(
+                    title=title,
+                    authors=authors,
+                    venue=venue_lbl,
+                    jc="IDEAS/RePEc",
+                    pub_date=pub or TODAY_CST,
+                    doi="",
+                    url=link,
+                    oa="",
+                    abstract=desc,
+                    kws=[code],
+                )
+            time.sleep(0.2)
+        wp_ok += 1
+    except Exception as e:
+        errors.append(f"WP IDEAS/RePEc: {str(e)[:80]}")
+
     return results, wp_ok
 
 
@@ -722,7 +771,7 @@ def main() -> None:
         "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "journals_ok": j_ok, "journals_total": len(journals_cfg),
         "scholars_ok": s_ok, "scholars_total": len(scholars_cfg),
-        "working_paper_sources_ok": wp_ok, "working_paper_sources_total": 4,
+        "working_paper_sources_ok": wp_ok, "working_paper_sources_total": 5,
         "errors": errors,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -756,7 +805,7 @@ def main() -> None:
     }
     (DATA_DIR / "radar_recent.json").write_text(json.dumps(radar_recent, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    health = f"检查完成：{j_ok}/{len(journals_cfg)} 刊、{s_ok}/{len(scholars_cfg)} 学者、{wp_ok}/4 工作论文源"
+    health = f"检查完成：{j_ok}/{len(journals_cfg)} 刊、{s_ok}/{len(scholars_cfg)} 学者、{wp_ok}/5 工作论文源"
     if errors:
         health += f"（{len(errors)} 项接口异常）"
 
