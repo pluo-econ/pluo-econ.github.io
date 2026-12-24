@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-25",
+    "tier1_count": 0,
+    "tier2_count": 2,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "MS",
+        "journal": "Management Science",
+        "title": "Dancing to the Same Tune: Commonality in Securities Lending Fees",
+        "url": "https://doi.org/10.1287/mnsc.2024.07802",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "MS",
+        "journal": "Management Science",
+        "title": "Dancing to the Same Tune: Commonality in Securities Lending Fees",
+        "url": "https://doi.org/10.1287/mnsc.2024.07802",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-24",
     "tier1_count": 0,
     "tier2_count": 1,
