@@ -1,13 +1,10 @@
 {
-  "at": "2026-12-23T22:22:37.611773+00:00",
+  "at": "2026-12-24T13:36:41.003438+00:00",
   "journals_ok": 39,
   "journals_total": 39,
-  "scholars_ok": 24,
-  "scholars_total": 24,
-  "working_paper_sources_ok": 2,
-  "working_paper_sources_total": 4,
-  "errors": [
-    "WP NBER: HTTP Error 400: Bad Request",
-    "WP SSRN: HTTP Error 400: Bad Request"
-  ]
+  "scholars_ok": 31,
+  "scholars_total": 31,
+  "working_paper_sources_ok": 5,
+  "working_paper_sources_total": 5,
+  "errors": []
 }

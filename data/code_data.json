@@ -1,9 +1,58 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "count": 210,
   "paper_replications": 169,
   "model_packages": 41,
   "rows": [
+    {
+      "id": "gh:bashtage/arch",
+      "title": "bashtage/arch",
+      "desc": "ARCH models in Python",
+      "url": "https://github.com/bashtage/arch",
+      "paper_url": "http://bashtage.github.io/arch/",
+      "author": "bashtage",
+      "category": "Model Package",
+      "lang": "Python",
+      "stars": 1733,
+      "updated": "2026-12-24",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "zenodo:25591925",
+      "title": "Replication code and results for \"Spectral distances to criticality measure damping, not proximity to a bifurcation\"",
+      "desc": "Li, Yuhong · Scripts and numerical results reproducing every number in the Letter to the Editor \"Spectral distances to criticality measure damping, not proximity to a bifurcation\", a comment on Sooter et al., Proc. Natl. Acad. Sci. U.S.A. 123, e2526984123 (2026). The archive cont",
+      "url": "https://zenodo.org/records/25591925",
+      "paper_url": "",
+      "author": "Li, Yuhong",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-24",
+      "topics": [
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk"
+      ],
+      "source": "Zenodo"
+    },
+    {
+      "id": "zbw:10.15456/jae.2026355.1558460613",
+      "title": "Social Curves: A Spatial Functional Regression Approach (replication data)",
+      "desc": "Kourtellos, Andros; Propst, Maximilian; Sun, Yiguo · This paper develops a spatial functional regression model to study intergenerational mobility, incorporating both parental and social network income trajectories. We define social networks using geographic and socioeconomic pro",
+      "url": "https://doi.org/10.15456/jae.2026355.1558460613",
+      "paper_url": "",
+      "author": "Kourtellos, Andros",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-23",
+      "topics": [
+        "Risk Networks"
+      ],
+      "source": "ZBW / JAE Data Archive"
+    },
     {
       "id": "zenodo:25365205",
       "title": "MacroEconometricModels.jl",
@@ -91,22 +140,6 @@
       "source": "Zenodo"
     },
     {
-      "id": "gh:bashtage/arch",
-      "title": "bashtage/arch",
-      "desc": "ARCH models in Python",
-      "url": "https://github.com/bashtage/arch",
-      "paper_url": "http://bashtage.github.io/arch/",
-      "author": "bashtage",
-      "category": "Model Package",
-      "lang": "Python",
-      "stars": 1732,
-      "updated": "2026-12-14",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "GitHub"
-    },
-    {
       "id": "zenodo:25183581",
       "title": "Replication package for: Tail connectedness in quantile VARs: a calibrated benchmark, with an application to geopolitical risk and Turkish and global assets",
       "desc": "YOLCU, MEHMET · Replication code for the manuscript \"Tail connectedness in quantile VARs: a calibrated benchmark, with an application to geopolitical risk and Turkish and global assets\", submitted to Computational Economics (manuscript submitted for publication).",
@@ -119,23 +152,6 @@
       "updated": "2026-12-14",
       "topics": [
         "Risk Networks"
-      ],
-      "source": "Zenodo"
-    },
-    {
-      "id": "zenodo:25179513",
-      "title": "Replication code and results for \"Spectral distances to criticality measure damping, not proximity to a bifurcation\"",
-      "desc": "Li, Yuhong · Scripts and numerical results reproducing every number in the Letter to the Editor \"Spectral distances to criticality measure damping, not proximity to a bifurcation\", a comment on Sooter et al., Proc. Natl. Acad. Sci. U.S.A. 123, e2526984123 (2026). The archive cont",
-      "url": "https://zenodo.org/records/25179513",
-      "paper_url": "",
-      "author": "Li, Yuhong",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-12-14",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
       ],
       "source": "Zenodo"
     },
@@ -2277,22 +2293,6 @@
       "topics": [
         "Volatility / GARCH",
         "VaR / ES / Tail Risk"
-      ],
-      "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "zbw:10.15456/jae.2022327.072124",
-      "title": "Contagious switching (replication data)",
-      "desc": "Owyang, Michael T.; Piger, Jeremy; Soques, Daniel · We analyze the propagation of recessions across countries using a model with multiple qualitative state variables in a vector autoregression (VAR). The VAR may include country-level variables to determine whether policy also pro",
-      "url": "https://doi.org/10.15456/jae.2022327.072124",
-      "paper_url": "",
-      "author": "Owyang, Michael T.",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2022-12-07",
-      "topics": [
-        "Risk Networks"
       ],
       "source": "ZBW / JAE Data Archive"
     },

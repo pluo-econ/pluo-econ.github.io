@@ -3,14 +3,14 @@
     "date": "2026-12-24",
     "tier1_count": 0,
     "tier2_count": 1,
-    "health": "检查完成：39/39 刊、24/24 学者、2/4 工作论文源（2 项接口异常）",
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
     "highlights": [],
     "quick_scan": [
       {
-        "jc": "JEF",
-        "journal": "Journal of Empirical Finance",
-        "title": "Idiosyncratic Bond Volatility and Funding Liquidity†",
-        "url": "https://doi.org/10.1016/j.jempfin.2026.101818",
+        "jc": "IRFA",
+        "journal": "International Review of Financial Analysis",
+        "title": "Tone and intraday liquidity during earnings conference calls",
+        "url": "https://doi.org/10.1016/j.irfa.2026.105582",
         "topics": [
           "波动率 / GARCH"
         ]

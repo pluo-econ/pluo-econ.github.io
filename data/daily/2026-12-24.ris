@@ -1,11 +1,15 @@
 TY  - JOUR
-TI  - Idiosyncratic Bond Volatility and Funding Liquidity†
-JO  - Journal of Empirical Finance
+TI  - Tone and intraday liquidity during earnings conference calls
+JO  - International Review of Financial Analysis
 PY  - 2026
-DO  - 10.1016/j.jempfin.2026.101818
-UR  - https://doi.org/10.1016/j.jempfin.2026.101818
-AU  - Jie Cao
-AU  - Tarun Chordia
-AU  - Linyu Zhou
-KW  - 波动率 / GARCH
+DO  - 10.1016/j.irfa.2026.105582
+UR  - https://doi.org/10.1016/j.irfa.2026.105582
+L1  - https://doi.org/10.1016/j.irfa.2026.105582
+AB  - How does liquidity contemporaneously evolve with the semantic choices of managers and analysts during earnings conference calls? Using a sample of over 35,000 U.S. regular-hours earnings calls from 2009 through 2020, this study assesses the association between participants’ tones and quoted spread, effective spread, volatility, and volume within each section of the conference calls. During the presentation section, management tone is correlated with narrower spreads, reduced volatility, and fewer trades, implying that the typically scripted management presentation is connected to improved liquidity with less disagreement among investors. These improvements persist through the Q&A and post-call sections, indicating that the improvement in liquidity is not transient. Analysts’ question tone is weakly associated with reduced volatility and fewer trades. The findings highlight that participa
+AU  - Christopher M. Rigsby
+KW  - effective spread
+KW  - trading volume
+KW  - earnings conference calls
+KW  - intraday liquidity
+KW  - market microstructure
 ER  - 
