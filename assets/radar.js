@@ -28,7 +28,7 @@ const UI = {
     tab_catalog: "Catalog",
     tab_codedata: "Data & Code",
     tab_daily: "Daily Digests",
-    tab_scholars: "24 Scholars",
+    tab_scholars: "31 Scholars",
     cd_q_ph: "Search paper, model, package, language...",
     cd_tab_rep: n => `Paper Replications (${n})`,
     cd_tab_pkg: n => `Model Packages (${n})`,
@@ -103,7 +103,7 @@ const UI = {
     tab_catalog: "文献目录",
     tab_codedata: "代码与数据",
     tab_daily: "每日简报",
-    tab_scholars: "24 位学者",
+    tab_scholars: "31 位学者",
     cd_q_ph: "搜索论文、模型、工具包、语言...",
     cd_tab_rep: n => `论文复现 (${n})`,
     cd_tab_pkg: n => `模型方法 (${n})`,
@@ -369,7 +369,7 @@ function applyLang() {
   $("tab-catalog").textContent = t.tab_catalog;
   $("tab-codedata").textContent = t.tab_codedata;
   $("tab-daily").textContent = t.tab_daily;
-  $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 24} 位学者` : `${SCHOLARS.length || 24} Scholars`;
+  $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 31} 位学者` : `${SCHOLARS.length || 31} Scholars`;
   $("tab-journals").textContent = lang === "zh" ? `${JOURNALS.length || 39} 本期刊` : `${JOURNALS.length || 39} Journals`;
   if ($("tab-zh")) $("tab-zh").textContent = lang === "zh" ? "20 本中文期刊" : "20 Chinese Journals";
   $("cd-q").placeholder = t.cd_q_ph;

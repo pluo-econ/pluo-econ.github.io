@@ -36,7 +36,7 @@ jobs:
       - name: Run reliability checks
         run: python3 -m unittest discover -s tests -v
 
-      - name: Run incremental update (39 journals + 24 scholars + 5 WP sources + daily Data & Code)
+      - name: Run incremental update (39 journals + 31 scholars + 5 WP sources + daily Data & Code)
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}

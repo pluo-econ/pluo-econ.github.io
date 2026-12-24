@@ -219,6 +219,69 @@
       "openalex_id": "A5047040699",
       "orcid": "0009-0009-9491-1510",
       "homepage": "https://www.stern.nyu.edu/faculty/bio/robert-engle"
+    },
+    {
+      "id": "andrew_harvey",
+      "name": "Andrew C. Harvey",
+      "cn_name": null,
+      "affiliation": "University of Cambridge",
+      "openalex_id": "A5013462956",
+      "orcid": null,
+      "homepage": "https://www.econ.cam.ac.uk/people/emeritus/ach34"
+    },
+    {
+      "id": "sebastien_laurent",
+      "name": "Sébastien Laurent",
+      "cn_name": null,
+      "affiliation": "Aix-Marseille University",
+      "openalex_id": "A5110738865",
+      "orcid": null,
+      "homepage": "https://www.amse-aixmarseille.fr/en/users/laurent"
+    },
+    {
+      "id": "michael_wolf",
+      "name": "Michael Wolf",
+      "cn_name": null,
+      "affiliation": "University of Zurich",
+      "openalex_id": "A5011662854",
+      "orcid": null,
+      "homepage": "https://www.econ.uzh.ch/en/people/faculty/wolf.html"
+    },
+    {
+      "id": "olivier_ledoit",
+      "name": "Olivier Ledoit",
+      "cn_name": null,
+      "affiliation": "University of Zurich",
+      "openalex_id": "A5012343164",
+      "orcid": null,
+      "homepage": "https://www.econ.uzh.ch/en/people/faculty/ledoit.html"
+    },
+    {
+      "id": "dacheng_xiu",
+      "name": "Dacheng Xiu",
+      "cn_name": "修大成",
+      "affiliation": "University of Chicago (Booth)",
+      "openalex_id": "A5050253426",
+      "orcid": null,
+      "homepage": "https://dachxiu.chicagobooth.edu/"
+    },
+    {
+      "id": "christian_brownlees",
+      "name": "Christian T. Brownlees",
+      "cn_name": null,
+      "affiliation": "Universitat Pompeu Fabra",
+      "openalex_id": "A5001856516",
+      "orcid": null,
+      "homepage": "https://www.upf.edu/web/christian-brownlees"
+    },
+    {
+      "id": "luc_bauwens",
+      "name": "Luc Bauwens",
+      "cn_name": null,
+      "affiliation": "Université catholique de Louvain",
+      "openalex_id": "A5067496081",
+      "orcid": null,
+      "homepage": "https://sites.uclouvain.be/core/members/bauwens/"
     }
   ]
 }
