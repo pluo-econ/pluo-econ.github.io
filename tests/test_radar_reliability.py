@@ -75,9 +75,11 @@ class ArxivTests(unittest.TestCase):
         responses=[]
         for date,identifier in [('2026-12-10','2612.00001'),('2026-10-01','2610.00001')]:
             context=MagicMock();context.__enter__.return_value=io.BytesIO(feed(date,identifier));responses.append(context)
+        for _ in range(4):
+            context=MagicMock();context.__enter__.return_value=io.BytesIO(b'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"></rdf:RDF>');responses.append(context)
         with patch.object(daily.urllib.request,'urlopen',side_effect=responses) as fetch,patch.object(daily,'get_paginated_metadata',return_value={'message':{'items':[]}}),patch('tinbergen_source.harvest',return_value=[]),patch.object(daily.time,'sleep'):
             errors=[];rows,ok=daily.harvest_working_papers(set(),set(),'2026-12-01',errors,max_per_source=1)
-        self.assertEqual(fetch.call_count,2);self.assertEqual(len(rows),1);self.assertEqual(ok,4);self.assertFalse(errors)
+        self.assertEqual(fetch.call_count,6);self.assertEqual(len(rows),1);self.assertEqual(ok,5);self.assertFalse(errors)
         self.assertIn('start=1',fetch.call_args_list[1].args[0].full_url)
 
 
