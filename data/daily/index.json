@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-26",
+    "tier1_count": 0,
+    "tier2_count": 2,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "IRF",
+        "journal": "International Review of Finance",
+        "title": "Long‐Term Orientation and Corporate Resilience: Evidence From China",
+        "url": "https://doi.org/10.1111/irfi.70122",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "IRF",
+        "journal": "International Review of Finance",
+        "title": "Long‐Term Orientation and Corporate Resilience: Evidence From China",
+        "url": "https://doi.org/10.1111/irfi.70122",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "tier1_count": 0,
     "tier2_count": 2,

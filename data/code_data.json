@@ -1,9 +1,28 @@
 {
-  "updated_at": "2026-12-25",
-  "count": 210,
-  "paper_replications": 169,
+  "updated_at": "2026-12-26",
+  "count": 204,
+  "paper_replications": 163,
   "model_packages": 41,
   "rows": [
+    {
+      "id": "zenodo:25647723",
+      "title": "MacroEconometricModels.jl",
+      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
+      "url": "https://zenodo.org/records/25647723",
+      "paper_url": "",
+      "author": "Chung, Wookyung",
+      "category": "Paper Replication",
+      "lang": "Julia",
+      "stars": null,
+      "updated": "2026-12-26",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk",
+        "Risk Networks"
+      ],
+      "source": "Zenodo"
+    },
     {
       "id": "gh:bashtage/arch",
       "title": "bashtage/arch",
@@ -13,7 +32,7 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1741,
+      "stars": 1747,
       "updated": "2026-12-24",
       "topics": [
         "Volatility / GARCH"
@@ -52,25 +71,6 @@
         "Risk Networks"
       ],
       "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "zenodo:25365205",
-      "title": "MacroEconometricModels.jl",
-      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
-      "url": "https://zenodo.org/records/25365205",
-      "paper_url": "",
-      "author": "Chung, Wookyung",
-      "category": "Paper Replication",
-      "lang": "Julia",
-      "stars": null,
-      "updated": "2026-12-23",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk",
-        "Risk Networks"
-      ],
-      "source": "Zenodo"
     },
     {
       "id": "zenodo:25509085",
@@ -189,23 +189,6 @@
       "source": "Zenodo"
     },
     {
-      "id": "zbw:10.15456/gjae.2026329.2024440890",
-      "title": "Tourism as a Complement to Agriculture (replication data)",
-      "desc": "Alonso-Cienfuegos, Oscar Luis; Gonzalez-Iglesias, Andres · Rural areas in Europe face the dual challenge of depopulation and the contraction of agricultural employment. Economic diversification strategies are often presented as substitutes for traditional farming, but empirical e",
-      "url": "https://doi.org/10.15456/gjae.2026329.2024440890",
-      "paper_url": "",
-      "author": "Alonso-Cienfuegos, Oscar Luis",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-12-04",
-      "topics": [
-        "Correlation / Covariance",
-        "Risk Networks"
-      ],
-      "source": "ZBW / JAE Data Archive"
-    },
-    {
       "id": "zenodo:24772089",
       "title": "Replication package for \"The Price of Conditional Independence: Structural Model Risk in Credit Portfolios\"",
       "desc": "Goudarzi, Mostafa · Code, archived results and data for the paper \"The Price of Conditional Independence: Structural Model Risk in Credit Portfolios\" (Mostafa Goudarzi). The package reproduces the theory checks for the expected-shortfall ceiling and floor of exchangeable default ",
@@ -235,22 +218,6 @@
       "topics": [
         "Correlation / Covariance",
         "VaR / ES / Tail Risk"
-      ],
-      "source": "Zenodo"
-    },
-    {
-      "id": "zenodo:24616044",
-      "title": "Replication-support data for: Social Interaction Deficiency in Human-AI Collaboration: An Empirical Study of Design Professionals Using Structural Equation Modeling and Machine Learning",
-      "desc": "Teng, Jian; Lee, Shaw-mung · Aggregated and derived replication-support data for the manuscript \"Social Interaction Deficiency in Human-AI Collaboration: An Empirical Study of Design Professionals Using Structural Equation Modeling and Machine Learning\" (N = 536 design profession",
-      "url": "https://zenodo.org/records/24616044",
-      "paper_url": "",
-      "author": "Teng, Jian",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2026-11-28",
-      "topics": [
-        "Correlation / Covariance"
       ],
       "source": "Zenodo"
     },
@@ -671,22 +638,6 @@
       "updated": "2023-12-06",
       "topics": [
         "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "zbw:10.15456/jae.2023318.1313109186",
-      "title": "Nonlinearities in macroeconomic tail risk through the lens of big data quantile regressions",
-      "desc": "Prüser, Jan; Huber, Florian · Modeling and predicting extreme movements in GDP is notoriously difficult and the selection of appropriate covariates and/or possible forms of nonlinearities are key in obtaining precise forecasts. In this paper, our focus is on using large datasets ",
-      "url": "https://doi.org/10.15456/jae.2023318.1313109186",
-      "paper_url": "",
-      "author": "Prüser, Jan",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2023-11-14",
-      "topics": [
         "VaR / ES / Tail Risk"
       ],
       "source": "ZBW / JAE Data Archive"
@@ -1851,22 +1802,6 @@
       "source": "ZBW / JAE Data Archive"
     },
     {
-      "id": "zbw:10.15456/jae.2022327.0707051634",
-      "title": "Flexible Estimation of Demand Systems: A Copula Approach (replication data)",
-      "desc": "Velásquez-Giraldo, Mateo; Canavire-Bacarreza, Gustavo; Huynh, Kim P.; Jacho-Chávez, David T. · In this paper we study the own-price elasticity for gasoline in demand systems involving three expenditure categories in the transportation sector in Canada: gasoline, local transportat",
-      "url": "https://doi.org/10.15456/jae.2022327.0707051634",
-      "paper_url": "",
-      "author": "Velásquez-Giraldo, Mateo",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2022-12-07",
-      "topics": [
-        "Correlation / Covariance"
-      ],
-      "source": "ZBW / JAE Data Archive"
-    },
-    {
       "id": "zbw:10.15456/jae.2022327.0707504853",
       "title": "Switching generalized autoregressive score copula models with application to systemic risk (replication data)",
       "desc": "Bernardi, Mauro; Catania, Leopoldo · Recent financial disasters have emphasized the need to accurately predict extreme financial losses and their consequences for the institutions belonging to a given financial market. The ability of econometric models to predict extreme events s",
@@ -1891,24 +1826,6 @@
       "url": "https://doi.org/10.15456/jae.2022327.0708216073",
       "paper_url": "",
       "author": "Barigozzi, Matteo",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2022-12-07",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
-      ],
-      "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "zbw:10.15456/jae.2022327.0710102341",
-      "title": "Bayesian parametric and semiparametric factor models for large realized covariance matrices (replication data)",
-      "desc": "Jin, Xin; Maheu, John M.; Yang, Qiao · This paper introduces a new factor structure suitable for modeling large realized covariance matrices with full likelihood-based estimation. Parametric and nonparametric versions are introduced. Because of the computational advantages of our",
-      "url": "https://doi.org/10.15456/jae.2022327.0710102341",
-      "paper_url": "",
-      "author": "Jin, Xin",
       "category": "Paper Replication",
       "lang": "Multi / Data",
       "stars": null,
@@ -2129,23 +2046,6 @@
       "stars": null,
       "updated": "2022-12-07",
       "topics": [
-        "Risk Networks"
-      ],
-      "source": "ZBW / JAE Data Archive"
-    },
-    {
-      "id": "zbw:10.15456/jae.2022326.0709500880",
-      "title": "Spillovers among sovereign debt markets: Identification through absolute magnitude restrictions (replication data)",
-      "desc": "Santis, Roberto A. De; Zimic, Srečko · This paper studies spillovers among US and European sovereign yields. We employ absolute magnitude restrictions on the impact matrix to identify the countries that were the main sources of spillovers. Despite the large size of shocks from eu",
-      "url": "https://doi.org/10.15456/jae.2022326.0709500880",
-      "paper_url": "",
-      "author": "Santis, Roberto A. De",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "2022-12-07",
-      "topics": [
-        "Correlation / Covariance",
         "Risk Networks"
       ],
       "source": "ZBW / JAE Data Archive"
