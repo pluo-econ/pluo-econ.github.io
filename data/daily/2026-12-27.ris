@@ -1,0 +1,15 @@
+TY  - JOUR
+TI  - The gap between BITVX and DVOL: Evidence from Bitcoin ETF options
+JO  - Finance Research Letters
+PY  - 2027
+DO  - 10.1016/j.frl.2026.111253
+UR  - https://doi.org/10.1016/j.frl.2026.111253
+L1  - https://doi.org/10.1016/j.frl.2026.111253
+AB  - Cboe’s BITVX and Deribit’s DVOL price the same 30-day Bitcoin variance, yet BITVX averages 6.49 points higher. An index of offshore options with a wide strike range lies 2.32 points above DVOL. The remaining 4.17 points separate options on the iShares Bitcoin Trust from offshore options, and only this part moves with the VIX. On six days of matched option chains, the indices’ rules for selecting options account for about half of the gap. The 2.32 points therefore probably understate their role. The data cannot distinguish the two indices as forecasts of realised variance, and adding BITVX improves neither forecasts nor a volatility-timing investor’s utility. These estimates mainly describe values that Cboe back-calculated. Since launch, short-horizon estimates favour BITVX, but the evidence is not robust.
+AU  - Zhangxin (Frank) Liu
+KW  - out-of-the-money options
+KW  - implied volatility
+KW  - out-of-sample forecast accuracy
+KW  - VIX
+KW  - Bitcoin options
+ER  - 
