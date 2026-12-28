@@ -1,0 +1,67 @@
+TY  - JOUR
+TI  - Policy stance and industry stock volatility around China's two sessions: A graph neural network approach
+JO  - International Review of Financial Analysis
+PY  - 2026
+DO  - 10.1016/j.irfa.2026.105599
+UR  - https://doi.org/10.1016/j.irfa.2026.105599
+AU  - Wanyu Shi
+AU  - Chye Cheah Tan
+AU  - Kin Boon Tang
+KW  - policy stance
+KW  - National People's Congress
+KW  - Two Sessions
+KW  - graph neural networks
+KW  - Chinese stock market
+ER  - 
+
+TY  - JOUR
+TI  - Explainable Artificial Intelligence Driven Hybrid Modelling for Financial Market Return Movement Prediction
+JO  - Journal of Forecasting
+PY  - 2026
+DO  - 10.1002/for.70250
+UR  - https://doi.org/10.1002/for.70250
+AB  - Financial market return direction forecasting remains a formidable challenge due to inherent non‐linearity, non‐stationarity, noise, and high‐dimensional feature spaces that exacerbate the curse of dimensionality and limit the adoption of black‐box models in regulated environments. This study proposes a multi‐stage hybrid forecasting framework that systematically integrates comprehensive feature engineering, importance‐guided feature selection using light gradient boosting machine (LGBM), a stacked tree ensemble architecture comprising random forest (RF), extreme gradient boosting (XGB), categorical boosting (CB), and LGBM as base learners with extra trees (ET) as the meta‐learner, and hierarchical SHAP‐based interpretability analysis. The framework is evaluated on six major global equity indices spanning developed and emerging markets: FTSE 100, SSEC, S&P 500, DAX, NYSE, and HSI. A rigo
+AU  - John Kamwele Mutinda
+AU  - Li Yong
+AU  - Ma Rundong
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Explainable Artificial Intelligence Driven Hybrid Modelling for Financial Market Return Movement Prediction
+JO  - Journal of Forecasting
+PY  - 2026
+DO  - 10.1002/for.70250
+UR  - https://doi.org/10.1002/for.70250
+AB  - Financial market return direction forecasting remains a formidable challenge due to inherent non‐linearity, non‐stationarity, noise, and high‐dimensional feature spaces that exacerbate the curse of dimensionality and limit the adoption of black‐box models in regulated environments. This study proposes a multi‐stage hybrid forecasting framework that systematically integrates comprehensive feature engineering, importance‐guided feature selection using light gradient boosting machine (LGBM), a stacked tree ensemble architecture comprising random forest (RF), extreme gradient boosting (XGB), categorical boosting (CB), and LGBM as base learners with extra trees (ET) as the meta‐learner, and hierarchical SHAP‐based interpretability analysis. The framework is evaluated on six major global equity indices spanning developed and emerging markets: FTSE 100, SSEC, S&P 500, DAX, NYSE, and HSI. A rigo
+AU  - John Kamwele Mutinda
+AU  - Li Yong
+AU  - Ma Rundong
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Robust Cauchy‐Based Methods for Predictive Regressions
+JO  - Oxford Bulletin of Economics and Statistics
+PY  - 2026
+DO  - 10.1111/obes.70151
+UR  - https://doi.org/10.1111/obes.70151
+AB  - This paper develops robust inference methods for predictive regressions that address key challenges posed by endogenously persistent or heavy‐tailed regressors, as well as persistent volatility in errors. Building on the Cauchy estimation framework, we propose two novel tests: one based on ‐statistic group inference and the other employing a hybrid approach that combines Cauchy and OLS estimation. The tests target robust inference on individual predictive coefficients and extend to a conservative test of joint predictability. These methods effectively mitigate size distortions that commonly arise in standard inference procedures under endogeneity, near nonstationarity, heavy tails, and persistent volatility. The proposed tests are simple to implement and applicable to both continuous‐ and discrete‐time models. Extensive simulation experiments demonstrate favourable finite‐sample performa
+AU  - Rustam Ibragimov
+AU  - Jihyun Kim
+AU  - Anton Skrobotov
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Robust Cauchy‐Based Methods for Predictive Regressions
+JO  - Oxford Bulletin of Economics and Statistics
+PY  - 2026
+DO  - 10.1111/obes.70151
+UR  - https://doi.org/10.1111/obes.70151
+AB  - This paper develops robust inference methods for predictive regressions that address key challenges posed by endogenously persistent or heavy‐tailed regressors, as well as persistent volatility in errors. Building on the Cauchy estimation framework, we propose two novel tests: one based on ‐statistic group inference and the other employing a hybrid approach that combines Cauchy and OLS estimation. The tests target robust inference on individual predictive coefficients and extend to a conservative test of joint predictability. These methods effectively mitigate size distortions that commonly arise in standard inference procedures under endogeneity, near nonstationarity, heavy tails, and persistent volatility. The proposed tests are simple to implement and applicable to both continuous‐ and discrete‐time models. Extensive simulation experiments demonstrate favourable finite‐sample performa
+AU  - Rustam Ibragimov
+AU  - Jihyun Kim
+AU  - Anton Skrobotov
+KW  - 波动率 / GARCH
+ER  - 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "count": 209,
   "paper_replications": 168,
   "model_packages": 41,
@@ -32,7 +32,7 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1750,
+      "stars": 1753,
       "updated": "2026-12-24",
       "topics": [
         "Volatility / GARCH"

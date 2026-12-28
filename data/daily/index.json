@@ -1,5 +1,59 @@
 [
   {
+    "date": "2026-12-28",
+    "tier1_count": 0,
+    "tier2_count": 5,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "IRFA",
+        "journal": "International Review of Financial Analysis",
+        "title": "Policy stance and industry stock volatility around China's two sessions: A graph neural network approach",
+        "url": "https://doi.org/10.1016/j.irfa.2026.105599",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "JoF",
+        "journal": "Journal of Forecasting",
+        "title": "Explainable Artificial Intelligence Driven Hybrid Modelling for Financial Market Return Movement Prediction",
+        "url": "https://doi.org/10.1002/for.70250",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "JoF",
+        "journal": "Journal of Forecasting",
+        "title": "Explainable Artificial Intelligence Driven Hybrid Modelling for Financial Market Return Movement Prediction",
+        "url": "https://doi.org/10.1002/for.70250",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "OBES",
+        "journal": "Oxford Bulletin of Economics and Statistics",
+        "title": "Robust Cauchy‐Based Methods for Predictive Regressions",
+        "url": "https://doi.org/10.1111/obes.70151",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "OBES",
+        "journal": "Oxford Bulletin of Economics and Statistics",
+        "title": "Robust Cauchy‐Based Methods for Predictive Regressions",
+        "url": "https://doi.org/10.1111/obes.70151",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-27",
     "tier1_count": 0,
     "tier2_count": 1,
