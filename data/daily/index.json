@@ -1,5 +1,64 @@
 [
   {
+    "date": "2026-12-29",
+    "tier1_count": 1,
+    "tier2_count": 4,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [
+      {
+        "title": "Covariance Estimation in Spatial Functional Data: From Sparse to Dense Sampling",
+        "authors": "Qirui Hu; Holger Dette",
+        "journal": "arXiv (math.ST)",
+        "url": "http://arxiv.org/abs/2612.41558v1",
+        "doi": "10.48550/arxiv.2612.41558",
+        "oa": "https://arxiv.org/pdf/2612.41558.pdf",
+        "topics": [
+          "协方差矩阵"
+        ]
+      }
+    ],
+    "quick_scan": [
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ME)",
+        "title": "High-dimensional autoregressive time series modeling for realized volatility matrices",
+        "url": "http://arxiv.org/abs/2612.43554v1",
+        "topics": [
+          "波动率 / GARCH",
+          "组合风险 / 对冲"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.PM)",
+        "title": "Minimising Portfolio Tail Risk via Extreme-Value Distributionally Robust Optimisation",
+        "url": "http://arxiv.org/abs/2612.42477v1",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "组合风险 / 对冲"
+        ]
+      },
+      {
+        "jc": "NBER",
+        "journal": "NBER Working Paper",
+        "title": "Systemic Risk in Financial Networks Revisited: Debt Dilution as a Backdoor Bail-in",
+        "url": "https://doi.org/10.3386/w36199",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "NBER",
+        "journal": "NBER Working Paper",
+        "title": "Commodity Prices and Volatility in Response to Anticipated Climate Change",
+        "url": "https://doi.org/10.3386/w36204",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-28",
     "tier1_count": 0,
     "tier2_count": 5,

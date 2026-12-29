@@ -1,9 +1,41 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "count": 209,
   "paper_replications": 168,
   "model_packages": 41,
   "rows": [
+    {
+      "id": "gh:bashtage/arch",
+      "title": "bashtage/arch",
+      "desc": "ARCH models in Python",
+      "url": "https://github.com/bashtage/arch",
+      "paper_url": "http://bashtage.github.io/arch/",
+      "author": "bashtage",
+      "category": "Model Package",
+      "lang": "Python",
+      "stars": 1756,
+      "updated": "2026-12-29",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "zenodo:25749225",
+      "title": "Replication Materials for: Long Memory, Structural Breaks or Volatility Clustering? Persistence in South African Bank Stocks",
+      "desc": "Niyitegeka, Olivier; Karangwa, Innocent · This repository contains the replication materials accompanying the manuscript entitled “Long memory, structural breaks or volatility clustering? Persistence in South African bank stocks”, authored by Olivier Niyitegeka and Innocent Karan",
+      "url": "https://zenodo.org/records/25749225",
+      "paper_url": "",
+      "author": "Niyitegeka, Olivier",
+      "category": "Paper Replication",
+      "lang": "Multi / Data",
+      "stars": null,
+      "updated": "2026-12-29",
+      "topics": [
+        "Volatility / GARCH"
+      ],
+      "source": "Zenodo"
+    },
     {
       "id": "zenodo:25685062",
       "title": "MacroEconometricModels.jl",
@@ -22,22 +54,6 @@
         "Risk Networks"
       ],
       "source": "Zenodo"
-    },
-    {
-      "id": "gh:bashtage/arch",
-      "title": "bashtage/arch",
-      "desc": "ARCH models in Python",
-      "url": "https://github.com/bashtage/arch",
-      "paper_url": "http://bashtage.github.io/arch/",
-      "author": "bashtage",
-      "category": "Model Package",
-      "lang": "Python",
-      "stars": 1753,
-      "updated": "2026-12-24",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "GitHub"
     },
     {
       "id": "zenodo:25591925",
@@ -218,23 +234,6 @@
       "updated": "2026-12-03",
       "topics": [
         "Volatility / GARCH"
-      ],
-      "source": "Zenodo"
-    },
-    {
-      "id": "zenodo:24718580",
-      "title": "Replication code and summary covariance matrix for: Dual Filial Piety, Relational Interdependence, and Bidimensional Resilience in Japanese Adolescents",
-      "desc": "Xu, Ziwei · Self-contained Python 3.12.11 analysis code and summary-moment verification package accompanying the manuscript Dual Filial Piety, Relational Interdependence, and Bidimensional Resilience in Japanese Adolescents: A Three-Wave Multi-Informant RI-CLPM and Latent Discrep",
-      "url": "https://zenodo.org/records/24718580",
-      "paper_url": "",
-      "author": "Xu, Ziwei",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "2026-12-01",
-      "topics": [
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk"
       ],
       "source": "Zenodo"
     },

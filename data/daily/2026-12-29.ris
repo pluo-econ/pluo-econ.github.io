@@ -1,0 +1,68 @@
+TY  - JOUR
+TI  - High-dimensional autoregressive time series modeling for realized volatility matrices
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.43554
+UR  - http://arxiv.org/abs/2612.43554v1
+L1  - https://arxiv.org/pdf/2612.43554.pdf
+AB  - Symmetric matrix-valued time series play an important role in economics and finance, where forecasts of realized volatility matrices inform portfolio allocation and risk management. This paper proposes a symmetric matrix autoregressive model with symmetry-preserving bilinear forms, and a low Tucker rank constraint is imposed to the tensor formed by coefficient matrices. The resulting model yields shared low-dimensional response and predictor spaces, and hence a low-dimensional representation of variation across lags. For directly observed matrices, non-asymptotic estimation error bounds are established for the coefficient matrices under the corresponding restricted design conditions. When realized volatility matrices estimated from high-frequency data are used as proxies for latent integrated volatility matrices, the bounds are extended to account for both volatility-estimation and sampl
+AU  - Huiling Yuan
+AU  - Kexin Lu
+AU  - Lan Li
+AU  - Guodong Li
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Minimising Portfolio Tail Risk via Extreme-Value Distributionally Robust Optimisation
+JO  - arXiv (q-fin.PM)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.42477
+UR  - http://arxiv.org/abs/2612.42477v1
+L1  - https://arxiv.org/pdf/2612.42477.pdf
+AB  - We study the interplay between the nominal distribution and the Wasserstein radius in distributionally robust portfolio optimisation at extreme risk levels. Assuming that asset losses have heavy tails, we characterise how optimal portfolio allocations depend on the relative rates at which the tail probability and Wasserstein radius vanish. In particular, we identify a regime in which portfolio choice becomes asymptotically independent of the nominal distribution. We further show that misspecification of extremal dependence can lead to persistently suboptimal allocations even under oracle calibration of the radius. Motivated by these findings, we use extreme value theory to extrapolate the joint tail of asset losses and construct a nominal distribution tailored to the target risk level. The resulting portfolios are asymptotically optimal in relative terms, even when the expected number of
+AU  - Samarth Pardhi
+AU  - Anand Deo
+KW  - q-fin.PM
+KW  - math.OC
+KW  - math.PR
+ER  - 
+
+TY  - JOUR
+TI  - Covariance Estimation in Spatial Functional Data: From Sparse to Dense Sampling
+JO  - arXiv (math.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.41558
+UR  - http://arxiv.org/abs/2612.41558v1
+L1  - https://arxiv.org/pdf/2612.41558.pdf
+AB  - Covariance estimation for spatial functional data depends on both the number of measurements within each curve and the information supplied by spatial replication. We investigate this interaction under irregular temporal sampling and a general spatial sampling framework that accommodates increasing-domain asymptotics with or without spatial infill. We construct spline-based and kernel-based estimators of the covariance within individual curves (within-site covariance) and the covariance between curves separated by a given spatial lag (cross-site covariance), allowing the latter to vary over the spatial domain. We establish uniform convergence rates for all estimators. These rates distinguish variability arising from temporal sampling from variability due to spatial replication. We characterize sparse-to-dense temporal phase transitions in the leading terms of these rates and investigate 
+AU  - Qirui Hu
+AU  - Holger Dette
+KW  - math.ST
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Systemic Risk in Financial Networks Revisited: Debt Dilution as a Backdoor Bail-in
+JO  - NBER Working Paper
+PY  - 2026
+DO  - 10.3386/w36199
+UR  - https://doi.org/10.3386/w36199
+AU  - Jason Donaldson
+AU  - Giorgia Piacentino
+AU  - Xiaobo Yu
+KW  - VaR / ES / 尾部风险
+ER  - 
+
+TY  - JOUR
+TI  - Commodity Prices and Volatility in Response to Anticipated Climate Change
+JO  - NBER Working Paper
+PY  - 2026
+DO  - 10.3386/w36204
+UR  - https://doi.org/10.3386/w36204
+AU  - Roberto Zuniga
+AU  - A. Nam Tran
+AU  - Wolfram Schlenker
+AU  - Michael Roberts
+KW  - 波动率 / GARCH
+ER  - 
