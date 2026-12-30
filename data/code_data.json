@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29",
-  "count": 209,
-  "paper_replications": 168,
+  "updated_at": "2026-12-30",
+  "count": 208,
+  "paper_replications": 167,
   "model_packages": 41,
   "rows": [
     {
@@ -13,8 +13,8 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1756,
-      "updated": "2026-12-29",
+      "stars": 1758,
+      "updated": "2026-12-30",
       "topics": [
         "Volatility / GARCH"
       ],
@@ -232,22 +232,6 @@
       "lang": "Multi / Data",
       "stars": null,
       "updated": "2026-12-03",
-      "topics": [
-        "Volatility / GARCH"
-      ],
-      "source": "Zenodo"
-    },
-    {
-      "id": "zenodo:24443331",
-      "title": "Replication code for \"Regime Information in Minimum-Variance Portfolio Selection: Characterisation, Statistical Tests and Empirical Assessment\"",
-      "desc": "Ozon, Rodrigo Hermont; Reynoso-Meza, Gilberto · R code and result tables that reproduce every number of the paper \"Regime Information in Minimum-Variance Portfolio Selection: Characterisation, Statistical Tests and Empirical Assessment\" (Rodrigo Hermont Ozon and Gilberto Reynoso-",
-      "url": "https://zenodo.org/records/24443331",
-      "paper_url": "",
-      "author": "Ozon, Rodrigo Hermont",
-      "category": "Paper Replication",
-      "lang": "R",
-      "stars": null,
-      "updated": "2026-11-22",
       "topics": [
         "Volatility / GARCH"
       ],

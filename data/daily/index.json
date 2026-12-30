@@ -1,5 +1,51 @@
 [
   {
+    "date": "2026-12-30",
+    "tier1_count": 0,
+    "tier2_count": 4,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [],
+    "quick_scan": [
+      {
+        "jc": "JBES",
+        "journal": "Journal of Business & Economic Statistics",
+        "title": "Dimension-Reduced Wald Tests for High-Dimensional Quantile Regression Models",
+        "url": "https://doi.org/10.1080/07350015.2026.2784946",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (math.ST)",
+        "title": "Exact optimal inference for normal covariance matrices",
+        "url": "http://arxiv.org/abs/2612.47163v1",
+        "topics": [
+          "协方差矩阵"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (math.ST)",
+        "title": "Same Pairwise Distributions, Different Portfolio Tail Risk: Bounding Expected Shortfall and Valuing Complete Observations under Log-Concavity",
+        "url": "http://arxiv.org/abs/2612.45625v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (math.OC)",
+        "title": "The Value of One More Count in Portfolio Risk Assessment: Sharp Bounds on Expected Shortfall for Two Binary Risks and a Third Exposure with Finitely Many Outcomes",
+        "url": "http://arxiv.org/abs/2612.45624v1",
+        "topics": [
+          "VaR / ES / 尾部风险",
+          "组合风险 / 对冲"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "tier1_count": 1,
     "tier2_count": 4,

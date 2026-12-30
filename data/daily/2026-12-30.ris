@@ -1,0 +1,57 @@
+TY  - JOUR
+TI  - Dimension-Reduced Wald Tests for High-Dimensional Quantile Regression Models
+JO  - Journal of Business & Economic Statistics
+PY  - 2026
+DO  - 10.1080/07350015.2026.2784946
+UR  - https://doi.org/10.1080/07350015.2026.2784946
+AB  - Quantile regression provides a powerful tool for distributional analysis, yet valid inference remains challenging in high-dimensional regimes. This paper studies testing linear hypotheses on the conditional quantile effects of key predictors while treating high-dimensional controls as nuisances. We first construct a dimension-reduced Wald test based on partial regularization and demonstrate that, with a properly calibrated tuning parameter, it attains the same asymptotic distribution as the oracle test that assumes knowledge of the true nuisance support. To bypass the stringent assumption of exact model selection consistency, we further propose a novel dimension-reduced Wald test with cross-fitting, designed to eliminate selective bias and strengthen inferential robustness. This test relies on a fused estimator formed by an optimal weighting scheme that explicitly accounts for the inform
+AU  - Yakun Liang
+AU  - Jiang Jiancheng
+AU  - Jiang Xuejun
+KW  - quantile regression
+KW  - dimensionality reduction
+KW  - Bahadur representation
+KW  - cross-fitting
+KW  - Wald test
+ER  - 
+
+TY  - JOUR
+TI  - Exact optimal inference for normal covariance matrices
+JO  - arXiv (math.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.47163
+UR  - http://arxiv.org/abs/2612.47163v1
+L1  - https://arxiv.org/pdf/2612.47163.pdf
+AB  - The likelihood ratio test for the covariance matrix of a normal distribution must be modified to be unbiased. In a seemingly unrelated line of research, Hooper obtained the affine-equivariant confidence regions for a covariance matrix with smallest expected measure, for a given family of measures. We connect these two problems, by showing that the only measure in that family whose optimal region inverts an unbiased test is the Haar measure of the cone of positive definite matrices, which leads to the modified likelihood ratio test. We also prove that in more than one dimension there is no uniformly most powerful unbiased test, and we establish a new optimality property of the modified test: it minimizes the integral of the type II error probability, with respect to the Haar measure, among all tests of the same level based on the sample covariance matrix. We extend these results to Bartle
+AU  - José E. Chacón
+KW  - math.ST
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - Same Pairwise Distributions, Different Portfolio Tail Risk: Bounding Expected Shortfall and Valuing Complete Observations under Log-Concavity
+JO  - arXiv (math.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.45625
+UR  - http://arxiv.org/abs/2612.45625v1
+L1  - https://arxiv.org/pdf/2612.45625.pdf
+AB  - Pairwise distributions of bounded losses determine the variance of a linear portfolio. We study when they also determine expected shortfall. On a compact cube of fixed dimension $d\ge3$, assume the negative log density has curvature at least $κ\ge0$. Given pair laws with consistent means and variances and positive definite covariance, nested finite programs recover in the limit all attainable shortfalls for any continuous loss. For a nonconstant linear loss and tail mass $0<q<1$, suppose one admissible density satisfies a stronger bound on an interior ball centered on its quantile plane. The pairs then identify expected shortfall exactly when at most two weights are nonzero. Otherwise an open interval of shortfalls is attainable at the same quantile. When every weight is nonzero, we derive and attain the local asymptotic minimax mean squared error from independent complete and partial ob
+AU  - Zhengpu Zhao
+KW  - math.ST
+KW  - q-fin.RM
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - The Value of One More Count in Portfolio Risk Assessment: Sharp Bounds on Expected Shortfall for Two Binary Risks and a Third Exposure with Finitely Many Outcomes
+JO  - arXiv (math.OC)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.45624
+UR  - http://arxiv.org/abs/2612.45624v1
+L1  - https://arxiv.org/pdf/2612.45624.pdf
+AB  - We study which count to request when estimating portfolio expected shortfall (ES) from the three bivariate marginals of two payment indicators and a baseline exposure with $n$ states. The count gives the number of records with both payments in one specified state. For additive losses and real probability tables, we compute sharp ES bounds for all tail probabilities in linear time after sorting. At a fixed tail probability, a separate search compares all $n$ states in $O(n^4)$ operations to minimize the largest remaining ES interval width over feasible replies. For arbitrary cell losses and compatible reports we construct laws attaining both bounds. Given only pair counts from equally weighted records, requiring integer cell counts preserves the minimum ES. We give a sharp bound on the possible decrease in the maximum. We test whether a fixed list of linear disclosures determines complian
+AU  - Zhengpu Zhao
+KW  - math.OC
+KW  - q-fin.RM
+KW  - stat.CO
+ER  - 
