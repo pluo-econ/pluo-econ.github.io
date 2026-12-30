@@ -26,6 +26,7 @@ const UI = {
     lbl_core: "Core Method (A)",
     lbl_gas: "GAS / ISD Hits",
     tab_catalog: "Catalog",
+    tab_fx: "FX Comovement",
     tab_codedata: "Data & Code",
     tab_daily: "Daily Digests",
     tab_scholars: "31 Scholars",
@@ -101,6 +102,7 @@ const UI = {
     lbl_core: "核心方法 (A)",
     lbl_gas: "GAS / ISD 命中",
     tab_catalog: "文献目录",
+    tab_fx: "汇率共动专栏",
     tab_codedata: "代码与数据",
     tab_daily: "每日简报",
     tab_scholars: "31 位学者",
@@ -179,6 +181,9 @@ let JOURNALS = [];
 let ZH_DATA = null;
 let zhFiltered = [];
 let zhPage = 0;
+let FX_DATA = null;
+let fxFiltered = [];
+let fxPage = 0;
 let DAILY_INDEX = [];
 let CODE_DATA = null;
 let codeCategory = "Paper Replication";
@@ -367,6 +372,7 @@ function applyLang() {
   $("lbl-core").textContent = t.lbl_core;
   $("lbl-gas").textContent = t.lbl_gas;
   $("tab-catalog").textContent = t.tab_catalog;
+  if ($("tab-fx")) $("tab-fx").textContent = t.tab_fx;
   $("tab-codedata").textContent = t.tab_codedata;
   $("tab-daily").textContent = t.tab_daily;
   $("tab-scholars").textContent = lang === "zh" ? `${SCHOLARS.length || 31} 位学者` : `${SCHOLARS.length || 31} Scholars`;
@@ -428,6 +434,7 @@ function applyLang() {
     renderScholars();
     renderJournals();
     renderZh();
+    renderFx();
     renderCodeData();
     renderDaily();
     renderVisitors();
@@ -682,6 +689,144 @@ $("zh-list")?.addEventListener("click", e => {
   if (rb) {
     const item = zhFiltered[Number(rb.dataset.zhris)];
     if (item) downloadRis([item], `zh_paper_${Number(rb.dataset.zhris)}.ris`);
+  }
+});
+
+const FX_TOPIC_ZH = {
+  "FX Comovement & Dollar Factor": "汇率共动与美元因子",
+  "Reference Currencies & Dominant Currency": "参考货币锚与主导货币",
+  "GFC, Dollar Credit & Monetary Shocks": "全球金融周期与美元信贷/货币冲击",
+  "Trade, GVC & Policy Uncertainty": "贸易一体化、价值链与贸易政策不确定性",
+  "Geopolitical Risk, FXI & Spillovers": "地缘风险、外汇干预与溢出/稳健相关"
+};
+const mapFxTopic = tp => (lang === "zh" ? (FX_TOPIC_ZH[tp] || tp) : tp);
+
+function populateFxFilters() {
+  if (!FX_DATA) return;
+  const rows = FX_DATA.rows || [];
+  const fill = (id, vals, rev = false) => {
+    const sel = $(id);
+    if (!sel) return;
+    while (sel.options.length > 1) sel.remove(1);
+    const uniq = [...new Set(vals.filter(Boolean))].sort();
+    if (rev) uniq.reverse();
+    for (const v of uniq) sel.add(new Option(v, v));
+  };
+  fill("fx-topic", rows.flatMap(r => r.tp || []).map(mapFxTopic));
+  fill("fx-journal", rows.map(r => r.j));
+  fill("fx-year", rows.map(r => r.y), true);
+}
+
+function renderFx() {
+  if (!$("fx-list")) return;
+  const t = UI[lang];
+  if ($("fx-intro")) {
+    $("fx-intro").textContent = lang === "zh"
+      ? "专题文献库（2000–至今）：聚焦非美元汇率共动、参考货币锚与主导货币、全球金融周期与美元融资、贸易价值链与政策/地缘冲击（覆盖 EER、JIE、JME、IMFER、AER、QJE、JPE、REStud 及 39 本核心刊）。"
+      : "Special Topic Column (2000–present): Exchange Rate Comovement Beyond the Dollar, Reference Currencies, Global Financial Cycle, Trade Linkages & Policy Shocks across EER, JIE, JME, IMFER, AER, QJE, JPE, REStud & 39 core journals.";
+  }
+  if ($("fx-q")) $("fx-q").placeholder = lang === "zh" ? "搜索汇率共动、美元因子、参考货币、GFC、DOI..." : "Search exchange rate, dollar factor, reference currency, GFC...";
+  if ($("fx-topic")) $("fx-topic").options[0].text = lang === "zh" ? "全部 5 大主题" : "All Themes";
+  if ($("fx-journal")) $("fx-journal").options[0].text = lang === "zh" ? "全部期刊" : "All Journals";
+  if ($("fx-year")) $("fx-year").options[0].text = lang === "zh" ? "全部年份 (2000+)" : "All Years (2000+)";
+  if ($("fx-sort")) {
+    $("fx-sort").options[0].text = t.sort_new;
+    $("fx-sort").options[1].text = t.sort_cited;
+    $("fx-sort").options[2].text = lang === "zh" ? "核心文献优先" : "Core Papers First";
+  }
+  if ($("fx-copy-dois")) $("fx-copy-dois").textContent = t.copy_dois;
+  if ($("fx-export-ris")) $("fx-export-ris").textContent = t.export_ris;
+  if ($("fx-prev")) $("fx-prev").textContent = t.prev;
+  if ($("fx-next")) $("fx-next").textContent = t.next;
+
+  if (!FX_DATA) return;
+  const q = ($("fx-q").value || "").trim().toLowerCase();
+  const tp = $("fx-topic").value;
+  const j = $("fx-journal").value;
+  const yr = $("fx-year").value;
+  const sort = $("fx-sort").value;
+
+  fxFiltered = (FX_DATA.rows || []).filter(r => {
+    const tps = (r.tp || []).map(mapFxTopic);
+    return (
+      (!tp || tps.includes(tp)) &&
+      (!j || r.j === j) &&
+      (!yr || r.y === yr) &&
+      (!q || [r.t, r.a, r.j, r.doi, r.ab, tps.join(" "), (r.kw || []).join(" ")].join(" ").toLowerCase().includes(q))
+    );
+  });
+
+  fxFiltered.sort((a, b) => {
+    if (sort === "cited") return (b.c || 0) - (a.c || 0) || (b.d || "").localeCompare(a.d || "");
+    if (sort === "core") return (a.p || "").localeCompare(b.p || "") || (b.d || "").localeCompare(a.d || "");
+    return (b.d || "").localeCompare(a.d || "");
+  });
+
+  const totalPages = Math.max(1, Math.ceil(fxFiltered.length / PAGE_SIZE));
+  if (fxPage >= totalPages) fxPage = totalPages - 1;
+  $("fx-count").textContent = t.matched(fxFiltered.length);
+  $("fx-page-info").textContent = `${fxPage + 1} / ${totalPages}`;
+  $("fx-prev").disabled = fxPage === 0;
+  $("fx-next").disabled = (fxPage + 1) * PAGE_SIZE >= fxFiltered.length;
+
+  const slice = fxFiltered.slice(fxPage * PAGE_SIZE, (fxPage + 1) * PAGE_SIZE);
+  $("fx-list").innerHTML = slice.map((r, idx) => {
+    const gidx = fxPage * PAGE_SIZE + idx;
+    const chips = (r.tp || []).map(mapFxTopic);
+    return `
+    <article class="lit-card">
+      <span class="Z3988" title="${esc(buildCoins(r))}"></span>
+      <a class="lit-title" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(fmtTitle(r.t))}</a>
+      <div class="lit-meta">
+        ${esc(r.a)}<br>
+        <strong>${esc(r.j)}</strong> · ${esc(r.d || r.y)}
+        ${r.c != null ? ` · ${t.cited(r.c)}` : ""}
+      </div>
+      ${chips.length ? `<div class="kw-row">${chips.map(k => `<button type="button" class="kw-chip" data-fxkw="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : ""}
+      ${r.ab ? `<details><summary>${t.view_abs}</summary><p class="lit-abs">${esc(cleanAbs(r.ab))}</p></details>` : ""}
+      <div class="lit-actions">
+        ${r.doi ? `<button class="act-btn" type="button" data-fxdoi="${esc(r.doi)}">${t.copy_doi}</button>` : ""}
+        <button class="act-btn" type="button" data-fxris="${gidx}">${t.zotero_ris}</button>
+        <a class="act-link" href="${esc(r.u)}" target="_blank" rel="noopener">${t.publisher}</a>
+        ${r.oa ? `<a class="act-link oa" href="${esc(r.oa)}" target="_blank" rel="noopener">${t.free_pdf}</a>` : ""}
+        <a class="act-link muted" href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.t)}" target="_blank" rel="noopener">${t.gscholar}</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+for (const id of ["fx-q", "fx-topic", "fx-journal", "fx-year", "fx-sort"]) {
+  $(id)?.addEventListener(id === "fx-q" ? "input" : "change", () => { fxPage = 0; renderFx(); });
+}
+$("fx-prev")?.addEventListener("click", () => { if (fxPage > 0) { fxPage--; renderFx(); window.scrollTo(0, 0); } });
+$("fx-next")?.addEventListener("click", () => { if ((fxPage + 1) * PAGE_SIZE < fxFiltered.length) { fxPage++; renderFx(); window.scrollTo(0, 0); } });
+$("fx-copy-dois")?.addEventListener("click", () => {
+  const dois = fxFiltered.slice(0, 100).map(r => r.doi).filter(Boolean).join("\n");
+  if (!dois) return;
+  navigator.clipboard?.writeText(dois).then(() => {
+    const btn = $("fx-copy-dois");
+    btn.textContent = UI[lang].copied_dois(dois.split("\n").length);
+    setTimeout(() => { btn.textContent = UI[lang].copy_dois; }, 1800);
+  });
+});
+$("fx-export-ris")?.addEventListener("click", () => {
+  downloadRis(fxFiltered.slice(0, 500), `fx_comovement_${new Date().toISOString().slice(0, 10)}.ris`);
+});
+$("fx-list")?.addEventListener("click", e => {
+  const kw = e.target.closest("button[data-fxkw]");
+  if (kw) { $("fx-topic").value = kw.dataset.fxkw; fxPage = 0; renderFx(); return; }
+  const db = e.target.closest("button[data-fxdoi]");
+  if (db) {
+    navigator.clipboard?.writeText(db.dataset.fxdoi).then(() => {
+      db.textContent = UI[lang].copied;
+      setTimeout(() => { db.textContent = UI[lang].copy_doi; }, 1200);
+    });
+    return;
+  }
+  const rb = e.target.closest("button[data-fxris]");
+  if (rb) {
+    const item = fxFiltered[Number(rb.dataset.fxris)];
+    if (item) downloadRis([item], `fx_paper_${Number(rb.dataset.fxris)}.ris`);
   }
 });
 
@@ -1029,7 +1174,9 @@ const TAB_LOADED = {};
 function ensureTabData(tab) {
   if (TAB_LOADED[tab]) return;
   TAB_LOADED[tab] = true;
-  if (tab === "daily") {
+  if (tab === "fx") {
+    fetch("./data/fx_comovement.json", { cache: "no-cache" }).then(r => r.json()).then(d => { FX_DATA = d || { updated_at: "", rows: [] }; populateFxFilters(); renderFx(); }).catch(() => {});
+  } else if (tab === "daily") {
     fetch("./data/daily/index.json", { cache: "no-cache" }).then(r => r.json()).then(d => { DAILY_INDEX = d || []; renderDaily(); }).catch(() => {});
   } else if (tab === "codedata") {
     fetch("./data/code_data.json", { cache: "no-cache" }).then(r => r.json()).then(d => { CODE_DATA = d || { updated_at: "", rows: [] }; populateCodeFilters(); applyLang(); }).catch(() => {});

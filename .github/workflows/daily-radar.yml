@@ -50,6 +50,7 @@ jobs:
           else
             python3 scripts/daily_update.py
             python3 scripts/update_code_data.py
+            python3 scripts/update_fx_column.py
           fi
 
       - name: Reassess historical missing abstracts (bounded, resumable, no email)

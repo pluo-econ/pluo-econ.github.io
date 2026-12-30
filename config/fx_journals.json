@@ -1,0 +1,63 @@
+{
+  "date_range": {
+    "start": "2000-01-01"
+  },
+  "journals": [
+    {
+      "code": "EER",
+      "name": "European Economic Review",
+      "tier": 1,
+      "print_issn": "0014-2921",
+      "electronic_issn": null
+    },
+    {
+      "code": "JIE",
+      "name": "Journal of International Economics",
+      "tier": 1,
+      "print_issn": "0022-1996",
+      "electronic_issn": null
+    },
+    {
+      "code": "JME",
+      "name": "Journal of Monetary Economics",
+      "tier": 1,
+      "print_issn": "0304-3932",
+      "electronic_issn": null
+    },
+    {
+      "code": "IMFER",
+      "name": "IMF Economic Review",
+      "tier": 1,
+      "print_issn": "2041-4161",
+      "electronic_issn": "2041-417X"
+    },
+    {
+      "code": "AER",
+      "name": "American Economic Review",
+      "tier": 1,
+      "print_issn": "0002-8282",
+      "electronic_issn": null
+    },
+    {
+      "code": "QJE",
+      "name": "The Quarterly Journal of Economics",
+      "tier": 1,
+      "print_issn": "0033-5533",
+      "electronic_issn": "1531-4650"
+    },
+    {
+      "code": "JPE",
+      "name": "Journal of Political Economy",
+      "tier": 1,
+      "print_issn": "0022-3808",
+      "electronic_issn": "1537-534X"
+    },
+    {
+      "code": "REStud",
+      "name": "The Review of Economic Studies",
+      "tier": 1,
+      "print_issn": "0034-6527",
+      "electronic_issn": "1467-937X"
+    }
+  ]
+}

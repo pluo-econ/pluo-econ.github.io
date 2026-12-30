@@ -58,6 +58,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="catalog" id="tab-catalog">Catalog</button>
+      <button class="tab-btn" data-tab="fx" id="tab-fx">FX Comovement</button>
       <button class="tab-btn" data-tab="daily" id="tab-daily">Daily Digests</button>
       <button class="tab-btn" data-tab="codedata" id="tab-codedata">Data &amp; Code</button>
       <button class="tab-btn" data-tab="scholars" id="tab-scholars" style="display:none">31 Scholars</button>
@@ -100,6 +101,37 @@
       </div>
 
       <div id="lit-list"></div>
+    </div>
+
+    <!-- Tab: FX Comovement Special Column (Public, 2000-present) -->
+    <div class="tab-panel" id="panel-fx">
+      <div style="padding:14px 0 4px;font-size:13.5px;color:var(--muted)" id="fx-intro">
+        Special Topic Column (2000&ndash;present): Exchange Rate Comovement Beyond the Dollar, Reference Currencies, Global Financial Cycle, Trade Linkages &amp; Policy Shocks across EER, JIE, JME, IMFER, AER, QJE, JPE, REStud &amp; 39 core journals.
+      </div>
+      <div class="controls">
+        <input id="fx-q" placeholder="Search exchange rate, dollar factor, reference currency, GFC...">
+        <select id="fx-topic"><option value="">All Themes</option></select>
+        <select id="fx-journal"><option value="">All Journals</option></select>
+        <select id="fx-year"><option value="">All Years (2000+)</option></select>
+        <select id="fx-sort">
+          <option value="new">Newest First</option>
+          <option value="cited">Most Cited</option>
+          <option value="core">Core Method First</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div id="fx-count">Loading FX Comovement column...</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="small-btn" id="fx-copy-dois" type="button">Copy DOIs (Zotero)</button>
+          <button class="small-btn" id="fx-export-ris" type="button">Export RIS</button>
+          <div class="pager">
+            <button id="fx-prev" type="button">Prev</button>
+            <span id="fx-page-info">1 / 1</span>
+            <button id="fx-next" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+      <div id="fx-list"></div>
     </div>
 
     <!-- Tab 2: Data & Code -->
@@ -233,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="./assets/radar.js?v=46" defer></script>
+  <script src="./assets/radar.js?v=47" defer></script>
 </body>
 </html>
