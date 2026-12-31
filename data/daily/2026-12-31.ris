@@ -1,0 +1,87 @@
+TY  - JOUR
+TI  - The Cut Polytope Inside the Elliptope: The Geometry of Kendall and Pearson Correlation Matrices
+JO  - arXiv
+PY  - 2026
+UR  - https://arxiv.org/abs/2612.47577
+L1  - https://arxiv.org/pdf/2612.47577
+AB  - For $n=2$ variables, every value of Kendall's tau is attainable with a Gaussian copula. We study the restrictions that arise when the $d=n(n-1)/2$ pairwise Kendall correlations of $n$ variables are specified jointly. With unrestricted copulas, the set of attainable matrices is the cut polytope, which is also the set of quadrant correlation matrices. Let $R_n$ denote its volume relative to the elliptope, the set of all $n\times n$ (Pearson) correlation matrices. We show that $R_n$ tends to one, with $1-R_n=o(n^{-α})$ for every $α>0$. The volume ratio is nonmonotone in $n$. It is about $0.54$ for $n=3$, and our smallest Monte Carlo estimate is $0.000617$ at $n=15$. The estimates increase to $0.633$ at $n=40$ and $0.962$ at $n=52$. We also show that the fraction of the elliptope attainable as Kendall correlation matrices of Gaussian copulas is asymptotic to $(2/π)^d e^{n/4}$ and thus tends 
+AU  - Peter Reinhard Hansen
+KW  - cut polytope
+KW  - Gaussian copula
+KW  - Kendall's tau
+KW  - volume ratio
+KW  - asymptotic behavior
+ER  - 
+
+TY  - JOUR
+TI  - The implied volatility smirk of the SPXW options
+JO  - Applied Economics
+PY  - 2026
+DO  - 10.1080/00036846.2026.2777986
+UR  - https://doi.org/10.1080/00036846.2026.2777986
+AU  - Rui Chen
+AU  - Pakorn Aschakulporn
+AU  - Jin E. Zhang
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Sequential Change‐Point Detection From Learned Time‐Series Innovations
+JO  - Journal of Time Series Analysis
+PY  - 2026
+DO  - 10.1111/jtsa.70105
+UR  - https://doi.org/10.1111/jtsa.70105
+AB  - We study Page's CUSUM applied to one‐step prediction residuals when the in‐control conditional mean is nonlinear and is estimated from data. The fitted residual equals the exact innovation plus a prediction defect. If the defect is uniformly bounded by and the residual has conditionally sub‐Gaussian tails with parameter , the in‐control average run length is at least ; under a positive post‐change drift, possibly holding only on average over blocks, the detection delay is logarithmic in the target run length. Signed residual scores target changes in the conditional mean, and squared standardized residuals target changes in dynamics and variance. For recurrent predictors with a contractive state map, including a norm‐constrained RNN and LSTMs satisfying an explicit certificate, the state forgets its initialization geometrically, and a uniform learning condition would verify the drift assu
+AU  - Hui‐Mean Foo
+AU  - Yuan‐chin Ivan Chang
+KW  - sequential change-point detection
+KW  - detection delay
+KW  - average run length
+KW  - stochastic volatility
+KW  - recurrent neural networks
+ER  - 
+
+TY  - JOUR
+TI  - Sequential Change‐Point Detection From Learned Time‐Series Innovations
+JO  - Journal of Time Series Analysis
+PY  - 2026
+DO  - 10.1111/jtsa.70105
+UR  - https://doi.org/10.1111/jtsa.70105
+AB  - We study Page's CUSUM applied to one‐step prediction residuals when the in‐control conditional mean is nonlinear and is estimated from data. The fitted residual equals the exact innovation plus a prediction defect. If the defect is uniformly bounded by and the residual has conditionally sub‐Gaussian tails with parameter , the in‐control average run length is at least ; under a positive post‐change drift, possibly holding only on average over blocks, the detection delay is logarithmic in the target run length. Signed residual scores target changes in the conditional mean, and squared standardized residuals target changes in dynamics and variance. For recurrent predictors with a contractive state map, including a norm‐constrained RNN and LSTMs satisfying an explicit certificate, the state forgets its initialization geometrically, and a uniform learning condition would verify the drift assu
+AU  - Hui‐Mean Foo
+AU  - Yuan‐chin Ivan Chang
+KW  - sequential change-point detection
+KW  - detection delay
+KW  - average run length
+KW  - stochastic volatility
+KW  - recurrent neural networks
+ER  - 
+
+TY  - JOUR
+TI  - Tail Weight Beyond Volatility:The Lepto Ratio of U.S. Daily Stock Returns, 1926-2026
+JO  - arXiv (q-fin.ST)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.48842
+UR  - http://arxiv.org/abs/2612.48842v1
+L1  - https://arxiv.org/pdf/2612.48842.pdf
+AB  - Lepto-regression, a regression tree of a variable on itself, splits sample variance into a macro-variance that no tree of a given depth can exceed and a residual lepto-variance. We study the 1-bit lepto ratio, lepto-variance as a share of total variance, in each of 100 fiscal years of daily U.S. market excess returns, 1926-2026. First, the Gaussian lepto ratio is $1-2/π\approx 36.34\%$, the optimal-grouping constant of Cox (1957), and for any distribution, and exactly in any sample, the lepto ratio is bounded above by $1-G^2$, where $G$ is Geary's ratio. Second, the annual lepto ratio is a scale-free measure of tail weight, explained by log-kurtosis ($R^2=0.81$) and better by $1-G^2$ ($R^2=0.93$), but not by volatility, skewness or time. Third, standardizing returns by ex-ante GARCH and GJR-GARCH-$t$ volatility removes only 25-31% of the within-year excess over the Gaussian benchmark, ag
+AU  - Vassilis Polimenis
+KW  - q-fin.ST
+KW  - econ.EM
+KW  - q-fin.RM
+ER  - 
+
+TY  - JOUR
+TI  - Gaussian Process Covariances for the Prediction Error of Boosted Trees
+JO  - arXiv (stat.ML)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.48777
+UR  - http://arxiv.org/abs/2612.48777v1
+L1  - https://arxiv.org/pdf/2612.48777.pdf
+AB  - Gradient-boosted trees do not report how far a prediction may be from the regression function or how errors at different inputs are related. We model the error of a fitted boosted model as a Gaussian process whose mean is the boosted prediction, whose scale comes from held-out residuals after a noise variance is removed, and whose covariance shape is supplied separately. Boosting through fixed trees and then back through them in reverse order is a block symmetric Gauss--Seidel sweep. It is therefore exactly a Gaussian process posterior mean at every input, with explicit prior and posterior covariances. Because CatBoost computes the forward half of this sweep once its splits are chosen, the covariance can be attached to a fitted CatBoost model. For the scale, the cancellation of shared noise known from comparing models by cross-validation, applied to held-out residuals and a noise estimat
+AU  - Agus Sudjianto
+AU  - Aijun Zhang
+KW  - stat.ML
+KW  - cs.LG
+KW  - q-fin.ST
+ER  - 

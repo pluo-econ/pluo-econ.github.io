@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "count": 208,
   "paper_replications": 167,
   "model_packages": 41,
@@ -13,10 +13,26 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1758,
-      "updated": "2026-12-30",
+      "stars": 1759,
+      "updated": "2026-12-31",
       "topics": [
         "Volatility / GARCH"
+      ],
+      "source": "GitHub"
+    },
+    {
+      "id": "gh:reinhardhansen/oasis-replication",
+      "title": "reinhardhansen/OASIS-Replication",
+      "desc": "Replication code and data for 'Principled Identification of Structural Dynamic Models",
+      "url": "https://github.com/reinhardhansen/OASIS-Replication",
+      "paper_url": "",
+      "author": "reinhardhansen",
+      "category": "Paper Replication",
+      "lang": "Jupyter Notebook",
+      "stars": 0,
+      "updated": "2026-12-31",
+      "topics": [
+        "Financial Econometrics"
       ],
       "source": "GitHub"
     },
@@ -411,22 +427,6 @@
       "lang": "Jupyter Notebook",
       "stars": 0,
       "updated": "2026-05-04",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "GitHub"
-    },
-    {
-      "id": "gh:reinhardhansen/oasis-replication",
-      "title": "reinhardhansen/OASIS-Replication",
-      "desc": "Replication code and data for 'Principled Identification of Structural Dynamic Models",
-      "url": "https://github.com/reinhardhansen/OASIS-Replication",
-      "paper_url": "",
-      "author": "reinhardhansen",
-      "category": "Paper Replication",
-      "lang": "Jupyter Notebook",
-      "stars": 0,
-      "updated": "2026-04-30",
       "topics": [
         "Financial Econometrics"
       ],

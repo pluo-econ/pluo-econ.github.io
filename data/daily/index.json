@@ -1,5 +1,72 @@
 [
   {
+    "date": "2026-12-31",
+    "tier1_count": 1,
+    "tier2_count": 5,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [
+      {
+        "title": "The Cut Polytope Inside the Elliptope: The Geometry of Kendall and Pearson Correlation Matrices",
+        "authors": "Peter Reinhard Hansen",
+        "journal": "arXiv",
+        "url": "https://arxiv.org/abs/2612.47577",
+        "doi": "",
+        "oa": "https://arxiv.org/pdf/2612.47577",
+        "topics": [
+          "相关矩阵 / 依赖",
+          "关注学者"
+        ]
+      }
+    ],
+    "quick_scan": [
+      {
+        "jc": "AE",
+        "journal": "Applied Economics",
+        "title": "The implied volatility smirk of the SPXW options",
+        "url": "https://doi.org/10.1080/00036846.2026.2777986",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "JTSA",
+        "journal": "Journal of Time Series Analysis",
+        "title": "Sequential Change‐Point Detection From Learned Time‐Series Innovations",
+        "url": "https://doi.org/10.1111/jtsa.70105",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "JTSA",
+        "journal": "Journal of Time Series Analysis",
+        "title": "Sequential Change‐Point Detection From Learned Time‐Series Innovations",
+        "url": "https://doi.org/10.1111/jtsa.70105",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (q-fin.ST)",
+        "title": "Tail Weight Beyond Volatility:The Lepto Ratio of U.S. Daily Stock Returns, 1926-2026",
+        "url": "http://arxiv.org/abs/2612.48842v1",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ML)",
+        "title": "Gaussian Process Covariances for the Prediction Error of Boosted Trees",
+        "url": "http://arxiv.org/abs/2612.48777v1",
+        "topics": [
+          "协方差矩阵"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "tier1_count": 0,
     "tier2_count": 4,
