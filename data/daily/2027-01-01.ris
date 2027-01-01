@@ -1,29 +1,67 @@
 TY  - JOUR
-TI  - Return and Volatility Transmission Across Derivative Tokens and Renewable Energy Markets
-JO  - Journal of Forecasting
+TI  - Science and technology insurance and corporate digital transformation: evidence from China
+JO  - Applied Economics
 PY  - 2026
-DO  - 10.1002/for.70248
-UR  - https://doi.org/10.1002/for.70248
-AB  - Derivative tokens are a novel and distinct class of digital instruments that remain optimal for portfolio diversification. Past literature mainly centers on conventional energy‐crypto, renewable energy tokens, and green assets. However, due to their infancy, limited research has been carried out to explore their connectedness with other market/asset classes. Subsequently, the transmission of risk and returns between derivative tokens and other financial markets remains largely unexplored. Therefore, drawing on financial integration advocacy, the key concern of this study is to explore the return and volatility connectedness between renewable energy stocks, renewable energy tokens, and derivative tokens. Based on TVP‐VAR, we analyze daily data ranging from December 29, 2020, to January 31, 2025. Key results of the study indicate that return and volatility transmission between our variable
-AU  - Muhammad Naveed
-AU  - Somaiyah Alalmai
-AU  - Ahmed Imran Hunjra
-AU  - Muzammal Ilyas Sindhu
-KW  - 波动率 / GARCH
-KW  - 组合风险 / 对冲
+DO  - 10.1080/00036846.2026.2785700
+UR  - https://doi.org/10.1080/00036846.2026.2785700
+AB  - Corporate digital transformation involves significant commercialization risk, as the returns to digital investment depend on successful commercial application. This article examines whether science and technology insurance can reduce firms’ exposure to this risk and facilitate corporate digital transformation. Using hand-collected data on Chinese listed firms’ participation in the First-Batch Application Insurance for Key New Materials, which covers losses arising during the first commercial application of new materials, we find that insurance adoption is associated with a 2.3% increase in the digital transformation index. This finding remains robust to alternative identification strategies and tests addressing potential endogeneity. Mechanism analyses indicate that following insurance adoption, firms exhibit lower downside risk, face fewer financing constraints, and increase their inves
+AU  - Shuyan Liu
+AU  - Guan Yan
+AU  - Wuyang Liu
+AU  - Frank Y. Feng
+KW  - enterprise digital transformation
+KW  - digital investment
+KW  - risk transfer
+KW  - market constraints
+KW  - Chinese listed companies
 ER  - 
 
 TY  - JOUR
-TI  - Return and Volatility Transmission Across Derivative Tokens and Renewable Energy Markets
-JO  - Journal of Forecasting
-PY  - 2026
-DO  - 10.1002/for.70248
-UR  - https://doi.org/10.1002/for.70248
-AB  - Derivative tokens are a novel and distinct class of digital instruments that remain optimal for portfolio diversification. Past literature mainly centers on conventional energy‐crypto, renewable energy tokens, and green assets. However, due to their infancy, limited research has been carried out to explore their connectedness with other market/asset classes. Subsequently, the transmission of risk and returns between derivative tokens and other financial markets remains largely unexplored. Therefore, drawing on financial integration advocacy, the key concern of this study is to explore the return and volatility connectedness between renewable energy stocks, renewable energy tokens, and derivative tokens. Based on TVP‐VAR, we analyze daily data ranging from December 29, 2020, to January 31, 2025. Key results of the study indicate that return and volatility transmission between our variable
-AU  - Muhammad Naveed
-AU  - Somaiyah Alalmai
-AU  - Ahmed Imran Hunjra
-AU  - Muzammal Ilyas Sindhu
+TI  - Market Volatility and the Common Contraction of Correlation Distances: A Century of US Industry Returns
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7839878
+UR  - https://doi.org/10.2139/ssrn.7839878
+AB  - Correlations between equity returns rise when markets are volatile. We ask in what form. Using daily returns of US industry portfolios at five levels of aggregation (5 to 49 industries) from 1926 to 2026, we find that, to first order, all correlation distances contract by a common factor: 1 − ρ_ij scales as σ_m^(−κ) in market volatility, with κ between 0.50 and 0.61 across levels and an interquartile range of about ±0.08 across pairs. Within eras the exponent is higher (0.57–0.80). A model in which every standardized return loads on a common factor with the same time-varying weight produces this form exactly and would leave the hierarchy of industries unchanged up to scale. Out of sample, conditional on realized market volatility, the contraction law predicts quarterly correlation matrices better than constant betas with constant idiosyncratic variances, which imply an exponent of 0.9–1.
+AU  - Marcelo Lorande
 KW  - 波动率 / GARCH
-KW  - 组合风险 / 对冲
+KW  - 相关矩阵 / 依赖
+ER  - 
+
+TY  - JOUR
+TI  - Forward Belief Volatility: Evidence from Resolved Prediction Markets
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7840359
+UR  - https://doi.org/10.2139/ssrn.7840359
+AB  - Forward Belief Volatility (FBV) forecasts movement in prediction-market probabilities by allocating a variance budget of p(1−p) over time. Across 4,152 resolved Polymarket contracts, estimated realized variance was close to or above the budget on average. In election markets it was about 1× the budget within two weeks of resolution and about 2× at 60–500 days. In Federal Reserve markets it was about 1.3× the budget. The evidence does not isolate the cause. The daily share of the remaining budget rose sharply near the listed end date, as any allocation that exhausts the budget by that date would predict. Resolution itself may account for part of the increase. At 30 days, a clock with a jump at the listed end date reduced forecast loss by 2–8% relative to the first published clock, with the largest gain in a development sample. An even spread still contributed information alongside the jum
+AU  - James Stewart
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Level, Slope, Curvature and Forward-rate Volatilities from a Parameter-free Correlation Kernel
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7839858
+UR  - https://doi.org/10.2139/ssrn.7839858
+AB  - A companion paper proposes a correlation kernel for interest-rate changes across maturities, ρ_ij = sech^(1/2)(ζ_i − ζ_j) with ζ = ½ ln(A(T)/A_ref), in which nothing is fitted to the yield curve. Here we derive and test two consequences for the cross-section of the curve. The main theoretical result is that the covariance matrix implied by the kernel is strictly totally positive, so by the oscillation theorem its eigenvectors have exactly 0, 1, 2, ... sign changes for any volatility profile: the sign structure of level, slope and curvature is a theorem, not an assumption. That three components dominate is an empirical result: given only the volatilities of zero rates, the kernel reproduces the principal components of rate changes: the variance shares of level, slope and curvature (about 85–89%, 8–10% and 1–3%) and their loadings, with angles to the sample loadings of about 2°, 6–9° and 1
+AU  - Marcelo Lorande
+KW  - 波动率 / GARCH
+KW  - 协方差矩阵
+KW  - 相关矩阵 / 依赖
+ER  - 
+
+TY  - JOUR
+TI  - Does Commodity Tail Risk Exposure Affect Corporate Innovation?
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7839240
+UR  - https://doi.org/10.2139/ssrn.7839240
+AB  - We examine whether firm-level commodity tail risk exposure (CTRE) affects corporate innovation. Using a sample of 22,226 Chinese firm-year observations (3,112 unique firms) over the 1999 to 2022 period, we find a negative association between CTRE and corporate innovation. In additional analysis at the industry level, we show that the impact of CTRE on innovation is concentrated in the Materials and Financials industries. Furthermore, at the commodity level, we find that firm exposure to Brent oil, crude oil, and zinc is negatively associated with corporate innovation. We also show that down-tail risk exposure magnifies the negative association of CTRE on corporate innovation, whereas up-tail risk has no effect. Mechanism analysis finds that the innovation-reduction effect operates through two channels, i.e., heightened financial constraints and forced investment cutbacks. Finally, our cr
+AU  - Zhen Cao
+AU  - Imran Ramzan
+AU  - Grant Richardson
+AU  - Qunzi Zhang
+KW  - VaR / ES / 尾部风险
 ER  - 

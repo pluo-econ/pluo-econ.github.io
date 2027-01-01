@@ -2,28 +2,56 @@
   {
     "date": "2027-01-01",
     "tier1_count": 0,
-    "tier2_count": 2,
-    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "tier2_count": 5,
+    "health": "检查完成：39/39 刊、31/31 学者、4/5 工作论文源（1 项接口异常）",
     "highlights": [],
     "quick_scan": [
       {
-        "jc": "JoF",
-        "journal": "Journal of Forecasting",
-        "title": "Return and Volatility Transmission Across Derivative Tokens and Renewable Energy Markets",
-        "url": "https://doi.org/10.1002/for.70248",
+        "jc": "AE",
+        "journal": "Applied Economics",
+        "title": "Science and technology insurance and corporate digital transformation: evidence from China",
+        "url": "https://doi.org/10.1080/00036846.2026.2785700",
         "topics": [
-          "波动率 / GARCH",
-          "组合风险 / 对冲"
+          "VaR / ES / 尾部风险"
         ]
       },
       {
-        "jc": "JoF",
-        "journal": "Journal of Forecasting",
-        "title": "Return and Volatility Transmission Across Derivative Tokens and Renewable Energy Markets",
-        "url": "https://doi.org/10.1002/for.70248",
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "Market Volatility and the Common Contraction of Correlation Distances: A Century of US Industry Returns",
+        "url": "https://doi.org/10.2139/ssrn.7839878",
         "topics": [
           "波动率 / GARCH",
-          "组合风险 / 对冲"
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "Forward Belief Volatility: Evidence from Resolved Prediction Markets",
+        "url": "https://doi.org/10.2139/ssrn.7840359",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "Level, Slope, Curvature and Forward-rate Volatilities from a Parameter-free Correlation Kernel",
+        "url": "https://doi.org/10.2139/ssrn.7839858",
+        "topics": [
+          "波动率 / GARCH",
+          "协方差矩阵",
+          "相关矩阵 / 依赖"
+        ]
+      },
+      {
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "Does Commodity Tail Risk Exposure Affect Corporate Innovation?",
+        "url": "https://doi.org/10.2139/ssrn.7839240",
+        "topics": [
+          "VaR / ES / 尾部风险"
         ]
       }
     ]

@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-31",
-  "count": 208,
-  "paper_replications": 167,
-  "model_packages": 41,
+  "updated_at": "2027-01-01",
+  "count": 199,
+  "paper_replications": 159,
+  "model_packages": 40,
   "rows": [
     {
       "id": "gh:bashtage/arch",
@@ -13,12 +13,31 @@
       "author": "bashtage",
       "category": "Model Package",
       "lang": "Python",
-      "stars": 1759,
-      "updated": "2026-12-31",
+      "stars": 1762,
+      "updated": "2027-01-01",
       "topics": [
         "Volatility / GARCH"
       ],
       "source": "GitHub"
+    },
+    {
+      "id": "zenodo:25859272",
+      "title": "MacroEconometricModels.jl",
+      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
+      "url": "https://zenodo.org/records/25859272",
+      "paper_url": "",
+      "author": "Chung, Wookyung",
+      "category": "Paper Replication",
+      "lang": "Julia",
+      "stars": null,
+      "updated": "2027-01-01",
+      "topics": [
+        "Volatility / GARCH",
+        "Correlation / Covariance",
+        "VaR / ES / Tail Risk",
+        "Risk Networks"
+      ],
+      "source": "Zenodo"
     },
     {
       "id": "gh:reinhardhansen/oasis-replication",
@@ -49,25 +68,6 @@
       "updated": "2026-12-29",
       "topics": [
         "Volatility / GARCH"
-      ],
-      "source": "Zenodo"
-    },
-    {
-      "id": "zenodo:25685062",
-      "title": "MacroEconometricModels.jl",
-      "desc": "Chung, Wookyung · MacroEconometricModels.jl is a pure-Julia package for empirical and structural macroeconometrics, spanning univariate and multivariate time series, dynamic general-equilibrium modeling, cross-sectional and panel econometrics, hypothesis testing, and input-output",
-      "url": "https://zenodo.org/records/25685062",
-      "paper_url": "",
-      "author": "Chung, Wookyung",
-      "category": "Paper Replication",
-      "lang": "Julia",
-      "stars": null,
-      "updated": "2026-12-27",
-      "topics": [
-        "Volatility / GARCH",
-        "Correlation / Covariance",
-        "VaR / ES / Tail Risk",
-        "Risk Networks"
       ],
       "source": "Zenodo"
     },
@@ -2913,150 +2913,6 @@
         "Financial Econometrics"
       ],
       "source": "reinhardhansen.github.io"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://pypi.org/project/PyTimeVar/",
-      "title": "Download the Python package PyTimeVar using the command pip install PyTimeVar , see...",
-      "desc": "Yicong Lin · Download the Python package PyTimeVar using the command pip install PyTimeVar , see https://pypi.org/project/PyTimeVar/ for more info.",
-      "url": "https://pypi.org/project/PyTimeVar/",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Model Package",
-      "lang": "Python",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://zenodo.org/records/21029056",
-      "title": "Python code and the data for the paper “Estimation and inference for the persistence of extremely high...",
-      "desc": "Yicong Lin · Python code and the data for the paper “Estimation and inference for the persistence of extremely high temperatures.”",
-      "url": "https://zenodo.org/records/21029056",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://github.com/limapprox/FMGLS",
-      "title": "MATLAB code and the data for the paper “ Fully modified GLS estimation for seemingly unrelated...",
-      "desc": "Yicong Lin · MATLAB code and the data for the paper “ Fully modified GLS estimation for seemingly unrelated cointegrating polynomial regressions .”",
-      "url": "https://github.com/limapprox/FMGLS",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://github.com/ywzcode/CS-adv",
-      "title": "Python code for the paper “ Domain adaptation with Cauchy-Schwarz divergence .”",
-      "desc": "Yicong Lin · Python code for the paper “ Domain adaptation with Cauchy-Schwarz divergence .”",
-      "url": "https://github.com/ywzcode/CS-adv",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1XMfgL_Bf-P_10z8DCK_NpV2AjNf-i2aU/view?usp=sharing",
-      "title": "MATLAB code and EUETS dataset for the sieve bootstrap inference proposed in the paper “ Sieve bootstrap...",
-      "desc": "Yicong Lin · MATLAB code and EUETS dataset for the sieve bootstrap inference proposed in the paper “ Sieve bootstrap inference for linear time-varying coefficient models .”",
-      "url": "https://drive.google.com/file/d/1XMfgL_Bf-P_10z8DCK_NpV2AjNf-i2aU/view?usp=sharing",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1ZTq7C2-v2F-OZQdym6yVhjxLlXtTJ8F3/view?usp=sharing",
-      "title": "Python code and macroeconomic data for the estimation method and the autoregressive wild bootstrap used in...",
-      "desc": "Yicong Lin · Python code and macroeconomic data for the estimation method and the autoregressive wild bootstrap used in the paper “ Modelling time-varying relations in housing prices: A semiparametric panel approach .”",
-      "url": "https://drive.google.com/file/d/1ZTq7C2-v2F-OZQdym6yVhjxLlXtTJ8F3/view?usp=sharing",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1pDUn4lDINdmUVf_zg9AkF2Rsc7hcRp5R/view?usp=sharing",
-      "title": "Python code and the data for the bootstrap methods proposed in the paper “ Bootstrap inference for linear...",
-      "desc": "Yicong Lin · Python code and the data for the bootstrap methods proposed in the paper “ Bootstrap inference for linear time-varying coefficient models in locally stationary time series .”",
-      "url": "https://drive.google.com/file/d/1pDUn4lDINdmUVf_zg9AkF2Rsc7hcRp5R/view?usp=sharing",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "Python",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://drive.google.com/file/d/1C232ZKjIBT_mlKfF6EHLr2sLj0JJEKu4/view?usp=drive_link",
-      "title": "MATLAB code and the data for the estimation method and the panel autoregressive wild bootstrap inference...",
-      "desc": "Yicong Lin · MATLAB code and the data for the estimation method and the panel autoregressive wild bootstrap inference established in the paper “Bootstrapping trending time-varying coefficient panel models with missing observations.”",
-      "url": "https://drive.google.com/file/d/1C232ZKjIBT_mlKfF6EHLr2sLj0JJEKu4/view?usp=drive_link",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "MATLAB",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
-    },
-    {
-      "id": "schpage:Yicong Lin:https://github.com/limapprox?tab=repositories",
-      "title": "The code may also be available on my GitHub page.",
-      "desc": "Yicong Lin · The code may also be available on my GitHub page.",
-      "url": "https://github.com/limapprox?tab=repositories",
-      "paper_url": "https://yiconglin.com/code-and-data/",
-      "author": "Yicong Lin",
-      "category": "Paper Replication",
-      "lang": "Multi / Data",
-      "stars": null,
-      "updated": "",
-      "topics": [
-        "Financial Econometrics"
-      ],
-      "source": "yiconglin.com"
     },
     {
       "id": "gascode:0:",

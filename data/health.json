@@ -1,10 +1,12 @@
 {
-  "at": "2026-12-31T22:38:40.291746+00:00",
+  "at": "2027-01-01T14:11:27.607432+00:00",
   "journals_ok": 39,
   "journals_total": 39,
   "scholars_ok": 31,
   "scholars_total": 31,
-  "working_paper_sources_ok": 5,
+  "working_paper_sources_ok": 4,
   "working_paper_sources_total": 5,
-  "errors": []
+  "errors": [
+    "WP arXiv: HTTP Error 429: Too Many Requests"
+  ]
 }
