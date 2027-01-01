@@ -1,5 +1,46 @@
 [
   {
+    "date": "2027-01-02",
+    "tier1_count": 1,
+    "tier2_count": 2,
+    "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
+    "highlights": [
+      {
+        "title": "High-Frequency Integrated Covariance Estimation with Weak Factors and Characteristics Tensor Time Series",
+        "authors": "Liyuan Cui; Guanhao Feng; Yuefeng Han; Jiayan Li",
+        "journal": "arXiv (stat.ME)",
+        "url": "http://arxiv.org/abs/2612.50979v1",
+        "doi": "10.48550/arxiv.2612.50979",
+        "oa": "https://arxiv.org/pdf/2612.50979.pdf",
+        "topics": [
+          "协方差矩阵",
+          "波动率 / GARCH",
+          "组合风险 / 对冲"
+        ]
+      }
+    ],
+    "quick_scan": [
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.CO)",
+        "title": "Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design",
+        "url": "http://arxiv.org/abs/2612.51162v1",
+        "topics": [
+          "VaR / ES / 尾部风险"
+        ]
+      },
+      {
+        "jc": "arXiv",
+        "journal": "arXiv (stat.ML)",
+        "title": "Copulas for Explainable AI -- From Scenario-Specific Sensitivity to Distribution-Based Explainability",
+        "url": "http://arxiv.org/abs/2612.49757v1",
+        "topics": [
+          "相关矩阵 / 依赖"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "tier1_count": 0,
     "tier2_count": 5,

@@ -1,0 +1,46 @@
+TY  - JOUR
+TI  - Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design
+JO  - arXiv (stat.CO)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.51162
+UR  - http://arxiv.org/abs/2612.51162v1
+L1  - https://arxiv.org/pdf/2612.51162.pdf
+AB  - Bayesian optimal experimental design typically maximizes the expected information gain (EIG), which averages the information gain over all possible outcomes. However, a design that is highly informative on average can still have a sizable chance of an uninformative outcome. We propose a risk-aware criterion, the conditional value-at-risk (CVaR) information gain, or CVaR-IG, which averages the information gain over the least informative $1-α$ fraction of outcomes. We show that the CVaR-IG is also the smallest mean information gain over all models obtained from reweighting the prior and likelihood within a bound set by $α$. We develop a nested Monte Carlo estimator with different sample reuse strategies, and we bound its bias from below and its variance from above. Setting $α=0$ also gives an estimator of the EIG. With full sample reuse, our estimator has the same bias as the standard nest
+AU  - Ellen Meyer
+AU  - Caleb Dahlke
+AU  - Xun Huan
+KW  - stat.CO
+KW  - math.OC
+KW  - stat.ME
+ER  - 
+
+TY  - JOUR
+TI  - High-Frequency Integrated Covariance Estimation with Weak Factors and Characteristics Tensor Time Series
+JO  - arXiv (stat.ME)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.50979
+UR  - http://arxiv.org/abs/2612.50979v1
+L1  - https://arxiv.org/pdf/2612.50979.pdf
+AB  - We develop a high-dimensional integrated covariance estimator for noisy, asynchronously observed high-frequency asset returns with weak factors and unknown asset groups. Global factors and microstructure noise can mask group-specific signals. We learn the groups by modeling lower-frequency asset characteristics as a group-structured tensor time series. Group principal component analysis (GPCA) pools intraday returns within groups to reduce idiosyncratic noise and recover weak group factors of heterogeneous strength. Under group separation and regularity conditions, GPCA with the estimated groups attains the convergence rates of the oracle that knows the groups. When the average group size grows faster than the idiosyncratic sparsity, grouping reduces the error bound for weak group factors relative to direct PCA, even when the true global component is removed for the latter. An extension,
+AU  - Liyuan Cui
+AU  - Guanhao Feng
+AU  - Yuefeng Han
+AU  - Jiayan Li
+KW  - stat.ME
+KW  - econ.EM
+KW  - math.ST
+ER  - 
+
+TY  - JOUR
+TI  - Copulas for Explainable AI -- From Scenario-Specific Sensitivity to Distribution-Based Explainability
+JO  - arXiv (stat.ML)
+PY  - 2026
+DO  - 10.48550/arxiv.2612.49757
+UR  - http://arxiv.org/abs/2612.49757v1
+L1  - https://arxiv.org/pdf/2612.49757.pdf
+AB  - Understanding how simultaneous changes in dependent input variables affect the behaviour of artificial intelligence systems remains a central challenge in explainable artificial intelligence (XAI). This paper proposes a model-agnostic framework for global explainability based on a copula representation of the joint input--output distribution of a frozen predictive model. Once estimated from archived input--output observations, this representation supports repeated scenario-specific explanation queries without requiring additional evaluations of the original model, subject to adequate statistical coverage and regularity conditions. The framework enables the analysis of isolated and simultaneous input variations, their effects on output distributions, and the resulting changes in individual decisions. We demonstrate theoretically that reduced input--output distributions and conventional se
+AU  - Vahidin Jeleskovic
+KW  - stat.ML
+KW  - cs.LG
+KW  - stat.ME
+ER  - 
