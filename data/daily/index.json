@@ -2,40 +2,56 @@
   {
     "date": "2027-01-02",
     "tier1_count": 1,
-    "tier2_count": 2,
+    "tier2_count": 4,
     "health": "检查完成：39/39 刊、31/31 学者、5/5 工作论文源",
     "highlights": [
       {
-        "title": "High-Frequency Integrated Covariance Estimation with Weak Factors and Characteristics Tensor Time Series",
-        "authors": "Liyuan Cui; Guanhao Feng; Yuefeng Han; Jiayan Li",
-        "journal": "arXiv (stat.ME)",
-        "url": "http://arxiv.org/abs/2612.50979v1",
-        "doi": "10.48550/arxiv.2612.50979",
-        "oa": "https://arxiv.org/pdf/2612.50979.pdf",
+        "title": "Proxy VARs with Cross-Shock Leakage",
+        "authors": "Neville R. Francis; Peter Reinhard Hansen; Chen Tong",
+        "journal": "arXiv",
+        "url": "https://doi.org/10.48550/arxiv.2612.50860",
+        "doi": "10.48550/arxiv.2612.50860",
+        "oa": "https://arxiv.org/pdf/2612.50860",
         "topics": [
-          "协方差矩阵",
-          "波动率 / GARCH",
-          "组合风险 / 对冲"
+          "关注学者"
         ]
       }
     ],
     "quick_scan": [
       {
-        "jc": "arXiv",
-        "journal": "arXiv (stat.CO)",
-        "title": "Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design",
-        "url": "http://arxiv.org/abs/2612.51162v1",
+        "jc": "JoE",
+        "journal": "Journal of Econometrics",
+        "title": "On the rank condition of tail index regressions and a comparative study with extremal quantile regression",
+        "url": "https://doi.org/10.1016/j.jeconom.2026.106372",
         "topics": [
           "VaR / ES / 尾部风险"
         ]
       },
       {
-        "jc": "arXiv",
-        "journal": "arXiv (stat.ML)",
-        "title": "Copulas for Explainable AI -- From Scenario-Specific Sensitivity to Distribution-Based Explainability",
-        "url": "http://arxiv.org/abs/2612.49757v1",
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "Positive Sharpe, Uninvestable Path: Failure Modes of Published Anomalies in Cryptocurrency Markets and the Limits of Volatility Targeting",
+        "url": "https://doi.org/10.2139/ssrn.7841799",
         "topics": [
-          "相关矩阵 / 依赖"
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "No Single Time Scale: A Multi-scale Test of Rough Volatility on Intraday Data",
+        "url": "https://doi.org/10.2139/ssrn.7841901",
+        "topics": [
+          "波动率 / GARCH"
+        ]
+      },
+      {
+        "jc": "SSRN",
+        "journal": "SSRN Working Paper",
+        "title": "Protecting an S&amp;P 500 Investment in the Currency You Spend: Out-of-Sample Tests of Volatility, Trend and Local-rate Rules across 31 Currencies",
+        "url": "https://doi.org/10.2139/ssrn.7842378",
+        "topics": [
+          "波动率 / GARCH"
         ]
       }
     ]

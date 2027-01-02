@@ -1,46 +1,59 @@
 TY  - JOUR
-TI  - Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design
-JO  - arXiv (stat.CO)
+TI  - Proxy VARs with Cross-Shock Leakage
+JO  - arXiv
 PY  - 2026
-DO  - 10.48550/arxiv.2612.51162
-UR  - http://arxiv.org/abs/2612.51162v1
-L1  - https://arxiv.org/pdf/2612.51162.pdf
-AB  - Bayesian optimal experimental design typically maximizes the expected information gain (EIG), which averages the information gain over all possible outcomes. However, a design that is highly informative on average can still have a sizable chance of an uninformative outcome. We propose a risk-aware criterion, the conditional value-at-risk (CVaR) information gain, or CVaR-IG, which averages the information gain over the least informative $1-α$ fraction of outcomes. We show that the CVaR-IG is also the smallest mean information gain over all models obtained from reweighting the prior and likelihood within a bound set by $α$. We develop a nested Monte Carlo estimator with different sample reuse strategies, and we bound its bias from below and its variance from above. Setting $α=0$ also gives an estimator of the EIG. With full sample reuse, our estimator has the same bias as the standard nest
-AU  - Ellen Meyer
-AU  - Caleb Dahlke
-AU  - Xun Huan
-KW  - stat.CO
-KW  - math.OC
-KW  - stat.ME
+DO  - 10.48550/arxiv.2612.50860
+UR  - https://doi.org/10.48550/arxiv.2612.50860
+L1  - https://arxiv.org/pdf/2612.50860
+AB  - In proxy VARs, the instruments for different structural shocks are often constructed from the same source, or are measures of policies that are decided jointly. We study identification when instruments for one shock may be correlated with other shocks of interest. If instruments are noisy measures of the shocks given the same information, then the relative size of this cross-shock leakage is determined by how much information is available about each shock. Joint policy choice and the weights in our estimator give the same class of restrictions. The responses to a given policy mix can be estimated without separating the shocks, and we characterize when a partial specification of the mix suffices. Under symmetric leakage, a corporate income tax shock has a larger estimated impact on U.S. real GDP than a personal income tax shock. The ranking is reversed if we cut one tax rate and hold the 
+AU  - Neville R. Francis
+AU  - Peter Reinhard Hansen
+AU  - Chen Tong
+KW  - personal income tax
+KW  - corporate income tax
+KW  - instrument correlation
+KW  - tax shocks
 ER  - 
 
 TY  - JOUR
-TI  - High-Frequency Integrated Covariance Estimation with Weak Factors and Characteristics Tensor Time Series
-JO  - arXiv (stat.ME)
-PY  - 2026
-DO  - 10.48550/arxiv.2612.50979
-UR  - http://arxiv.org/abs/2612.50979v1
-L1  - https://arxiv.org/pdf/2612.50979.pdf
-AB  - We develop a high-dimensional integrated covariance estimator for noisy, asynchronously observed high-frequency asset returns with weak factors and unknown asset groups. Global factors and microstructure noise can mask group-specific signals. We learn the groups by modeling lower-frequency asset characteristics as a group-structured tensor time series. Group principal component analysis (GPCA) pools intraday returns within groups to reduce idiosyncratic noise and recover weak group factors of heterogeneous strength. Under group separation and regularity conditions, GPCA with the estimated groups attains the convergence rates of the oracle that knows the groups. When the average group size grows faster than the idiosyncratic sparsity, grouping reduces the error bound for weak group factors relative to direct PCA, even when the true global component is removed for the latter. An extension,
-AU  - Liyuan Cui
-AU  - Guanhao Feng
-AU  - Yuefeng Han
-AU  - Jiayan Li
-KW  - stat.ME
-KW  - econ.EM
-KW  - math.ST
+TI  - On the rank condition of tail index regressions and a comparative study with extremal quantile regression
+JO  - Journal of Econometrics
+PY  - 2027
+DO  - 10.1016/j.jeconom.2026.106372
+UR  - https://doi.org/10.1016/j.jeconom.2026.106372
+AU  - Thomas T. Yang
+KW  - VaR / ES / 尾部风险
 ER  - 
 
 TY  - JOUR
-TI  - Copulas for Explainable AI -- From Scenario-Specific Sensitivity to Distribution-Based Explainability
-JO  - arXiv (stat.ML)
-PY  - 2026
-DO  - 10.48550/arxiv.2612.49757
-UR  - http://arxiv.org/abs/2612.49757v1
-L1  - https://arxiv.org/pdf/2612.49757.pdf
-AB  - Understanding how simultaneous changes in dependent input variables affect the behaviour of artificial intelligence systems remains a central challenge in explainable artificial intelligence (XAI). This paper proposes a model-agnostic framework for global explainability based on a copula representation of the joint input--output distribution of a frozen predictive model. Once estimated from archived input--output observations, this representation supports repeated scenario-specific explanation queries without requiring additional evaluations of the original model, subject to adequate statistical coverage and regularity conditions. The framework enables the analysis of isolated and simultaneous input variations, their effects on output distributions, and the resulting changes in individual decisions. We demonstrate theoretically that reduced input--output distributions and conventional se
-AU  - Vahidin Jeleskovic
-KW  - stat.ML
-KW  - cs.LG
-KW  - stat.ME
+TI  - Positive Sharpe, Uninvestable Path: Failure Modes of Published Anomalies in Cryptocurrency Markets and the Limits of Volatility Targeting
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7841799
+UR  - https://doi.org/10.2139/ssrn.7841799
+AB  - <div> We take eight published anomaly rules, keep their mechanics unchanged, and run them on a liquid 20-coin cryptocurrency universe with daily data from 2023 to 2026. Six of the eight earn a positive gross Sharpe ratio. None of the six is statistically significant once we correct for testing eight rules at once, and six of the eight lose more than 40% peak to trough. The gap between a positive Sharpe ratio and a strategy anyone could hold comes from three distinct places. First, turnover: a Bitcoin overnight rule that earns a gross Sharpe ratio of 0.36 can pay at most 0.6 basis points per unit of turnover before its mean return reaches zero, so ordinary fees erase it. Second, market beta: the two long-only rules with the best raw returns carry Bitcoin betas of 0.96 and 1.20, and their drawdowns are market drawdowns. Third, path volatility: dollar-neutral momentum books with betas near 
+AU  - Jihwan Kim
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - No Single Time Scale: A Multi-scale Test of Rough Volatility on Intraday Data
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7841901
+UR  - https://doi.org/10.2139/ssrn.7841901
+AB  - Chong and Todorov (2025) test rough volatility with a statistic that is immune to spot-volatility estimation error, computed at one block length, and reject "not rough" for SPY. We show that at one block length a smooth model with a single fast mean-reverting factor (half-life 2 to 15 minutes) produces a larger signal than rough volatility with H = 0.1 and can reproduce SPY's statistic. We derive the statistic's mean and variance under any mixture of Ornstein-Uhlenbeck factors and propose a shape test: the same error-free covariance, computed at block lengths from 2 to 80 minutes, must follow one power law under roughness, while each smooth factor leaves a bump. We prove that the covariance contains no estimation-error term at any fixed sampling frequency, give a joint central limit theorem across scales, and show that the minimum-distance test is consistent against every model with one 
+AU  - Alexandre Debeaulieu
+KW  - 波动率 / GARCH
+ER  - 
+
+TY  - JOUR
+TI  - Protecting an S&amp;P 500 Investment in the Currency You Spend: Out-of-Sample Tests of Volatility, Trend and Local-rate Rules across 31 Currencies
+JO  - SSRN Working Paper
+PY  - 2027
+DO  - 10.2139/ssrn.7842378
+UR  - https://doi.org/10.2139/ssrn.7842378
+AB  - A monthly volatility-targeting rule on SPY (GARCH forecast, 15% target, 30–100% exposure) was frozen and tested unchanged on 16 markets. It cut the drawdown in all 16 and, with drifting weights, raised the Calmar ratio in 14, but only tied a same-exposure fixed mix on Sharpe ratio. Two daily circuit breakers failed out of sample. Adding a 210-day trend filter and a Treasury refuge cut the median drawdown in 15 reserved markets from −63.6% to −28.2%, with a median return 0.7 points a year above the monthly rule but 0.6 below buy-and-hold; read monthly, the bond signal beat the monthly rule’s drawdown in 14 of 15 new untouched markets (bootstrap interval above zero; return gain not significant). Measured in the currency the investor spends, signals on SPY in Mexican pesos with a CETES refuge halved the peso drawdown in an exploratory test (−34.5% to −17.6%), but a blind test on seven new c
+AU  - Guillermo Soberon
+KW  - 波动率 / GARCH
 ER  - 
